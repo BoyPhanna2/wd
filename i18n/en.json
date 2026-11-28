@@ -1,9 +1,9 @@
 {
   "lang": "en",
   "meta": {
-    "title": "Wedding Invitation — Sophea & Vireak",
-    "description": "You are warmly invited to celebrate the wedding of Sophea & Vireak on Saturday, May 1, 2027 in Memot, Tbong Khmum, Cambodia.",
-    "ogTitle": "Wedding Invitation — Sophea & Vireak",
+    "title": "Wedding Invitation — Phanna & Sreysor",
+    "description": "You are warmly invited to celebrate the wedding of Phanna & Sreysor on Saturday, May 1, 2027 in Memot, Tbong Khmum, Cambodia.",
+    "ogTitle": "Wedding Invitation — Phanna & Sreysor",
     "ogDescription": "Saturday, May 1, 2027 • Memot District, Tbong Khmum Province, Cambodia"
   },
   "config": {
@@ -15,12 +15,12 @@
     "mapDirectionsUrl": "https://maps.app.goo.gl/rVkdpBRJugaxNgDY8",
     "mapEmbedUrl": "https://www.google.com/maps?q=12.037754,106.043696&z=16&output=embed",
     "bankAccountNumber": "001 234 567",
-    "audioSrc": "",
-    "youtubeVideoId": "1nzv6hem4eQ"
+    "audioSrc": "assets/music.mp3",
+    "youtubeVideoId": ""
   },
   "nav": {
     "skipToContent": "Skip to main content",
-    "brand": "Sophea & Vireak",
+    "brand": "Phanna & Sreysor",
     "story": "Our Story",
     "schedule": "Schedule",
     "venue": "Venue",
@@ -47,14 +47,14 @@
   },
   "hero": {
     "eyebrow": "The Wedding Celebration Of",
-    "brideName": "Sophea",
+    "brideName": "Phanna",
     "ampersand": "&",
-    "groomName": "Vireak",
+    "groomName": "Sreysor",
     "invitationLine": "Together with our families, we joyfully invite you to share in our sacred Khmer ceremony and evening celebration.",
     "dateDisplay": "Saturday, May 1, 2027",
     "timeDisplay": "Ceremony begins at 7:00 AM",
     "venueDisplay": "Memot District, Tbong Khmum Province, Cambodia",
-    "portraitAlt": "Engagement portrait of Sophea and Vireak",
+    "portraitAlt": "Engagement portrait of Phanna and Sreysor",
     "primaryCta": "RSVP Now",
     "secondaryCta": "Add to Calendar",
     "countdown": {
@@ -70,7 +70,7 @@
     "eyebrow": "Love & Heritage",
     "title": "Our Story",
     "subtitle": "From a quiet morning coffee by the riverfront to a lifelong promise",
-    "imageAlt": "Sophea and Vireak smiling together in Phnom Penh",
+    "imageAlt": "Phanna and Sreysor smiling together in Phnom Penh",
     "milestones": [
       {
         "year": "2022",
@@ -277,7 +277,7 @@
   },
   "wishes": {
     "title": "Wedding Guestbook",
-    "subtitle": "Share a heartfelt blessing for Sophea & Vireak",
+    "subtitle": "Share a heartfelt blessing for Phanna & Sreysor",
     "nameLabel": "Your Name *",
     "namePlaceholder": "Your name",
     "relationLabel": "Relation (Optional)",
@@ -354,7 +354,7 @@
   },
   "footer": {
     "quote": "\"True happiness blossoms from devotion, kindness, and walking forward together.\"",
-    "coupleNames": "Sophea & Vireak",
+    "coupleNames": "Phanna & Sreysor",
     "dateLine": "May 1, 2027 • Memot, Tbong Khmum, Cambodia",
     "copyright": "Crafted with love for our wedding celebration.",
     "backToTop": "Back to top"
