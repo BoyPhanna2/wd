@@ -462,7 +462,7 @@
     if (musicBtn) {
       musicBtn.addEventListener('click', () => {
         const dict = window.WeddingI18n.getDict();
-        window.WeddingAnimations.toggleMusic(dict?.config?.audioSrc || '', musicBtn, dict);
+        window.WeddingAnimations.toggleMusic(dict?.config || {}, musicBtn, dict);
       });
     }
 
@@ -609,11 +609,56 @@
     }
   }
 
+  function initSplash() {
+    const splash = document.getElementById('wedding-splash');
+    const openBtn = document.getElementById('splash-open-btn');
+    const quietBtn = document.getElementById('splash-open-quiet');
+    const splashLangBtn = document.getElementById('splash-lang-btn');
+    if (!splash) return;
+
+    document.body.classList.add('splash-locked');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function dismissSplash({ withMusic }) {
+      if (splash.classList.contains('is-opening')) return;
+
+      if (withMusic) {
+        const musicBtn = document.getElementById('music-toggle');
+        const dict = window.WeddingI18n.getDict();
+        if (musicBtn && window.WeddingAnimations && !window.WeddingAnimations.isMusicPlaying()) {
+          window.WeddingAnimations.toggleMusic(dict?.config || {}, musicBtn, dict);
+        }
+      }
+
+      splash.classList.add('is-opening');
+      document.body.classList.remove('splash-locked');
+
+      window.setTimeout(
+        () => {
+          splash.hidden = true;
+          document.querySelector('.nav-brand')?.focus({ preventScroll: true });
+        },
+        reduced ? 180 : 920
+      );
+    }
+
+    openBtn?.addEventListener('click', () => dismissSplash({ withMusic: true }));
+    quietBtn?.addEventListener('click', () => dismissSplash({ withMusic: false }));
+    splashLangBtn?.addEventListener('click', () => window.WeddingI18n.toggle());
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !splash.hidden && !splash.classList.contains('is-opening')) {
+        dismissSplash({ withMusic: false });
+      }
+    });
+  }
+
   document.addEventListener('wedding:langchange', (e) => {
     renderAll(e.detail.dict);
   });
 
   document.addEventListener('DOMContentLoaded', async () => {
+    initSplash();
     setupInteractions();
     window.WeddingAnimations.init();
     try {

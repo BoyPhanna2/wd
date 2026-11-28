@@ -46,7 +46,7 @@ Update both files symmetrically:
    - Create two free forms on [Formspree](https://formspree.io/) (or swap `method="POST"` / `data-netlify="true"` for Netlify Forms).
    - Replace `YOUR_RSVP_FORM_ID` and `YOUR_WISHES_FORM_ID` inside `config.rsvpEndpoint` and `config.wishesEndpoint` in **both** JSON files.
 5. **Social sharing tags:** Update `<title>`, `<meta name="description">`, and the `og:*` tags in `index.html` (and set `og:image` to your full `https://yourdomain.com/images/og-preview.jpg` URL once deployed).
-6. **Optional background music:** Place an MP3 file in `assets/audio/wedding-theme.mp3` and set `"audioSrc": "assets/audio/wedding-theme.mp3"` in `config`. When left empty (`""`), the toggle plays a gentle built-in Web Audio pentatonic chime.
+6. **Optional background music:** Set `config.youtubeVideoId` (currently `"1nzv6hem4eQ"`) to use a YouTube track, or place an MP3 file in `assets/audio/wedding-theme.mp3` and set `"audioSrc": "assets/audio/wedding-theme.mp3"`. If both are empty (`""`), the toggle plays a gentle built-in Web Audio pentatonic chime.
 
 ---
 

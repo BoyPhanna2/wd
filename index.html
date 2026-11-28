@@ -123,6 +123,66 @@
 
   <a class="skip-link" href="#main-content" data-i18n="nav.skipToContent"></a>
 
+  <!-- Royal Khmer Welcome Splash Curtain -->
+  <div
+    id="wedding-splash"
+    class="splash-screen"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="splash-couple-title"
+  >
+    <div class="splash-curtain splash-curtain--left" aria-hidden="true">
+      <div class="hol-border splash-hol-top"></div>
+      <div class="hol-border splash-hol-bottom"></div>
+    </div>
+    <div class="splash-curtain splash-curtain--right" aria-hidden="true">
+      <div class="hol-border splash-hol-top"></div>
+      <div class="hol-border splash-hol-bottom"></div>
+    </div>
+
+    <svg class="splash-angkor" aria-hidden="true"><use href="#angkor-silhouette"/></svg>
+
+    <button type="button" id="splash-lang-btn" class="icon-btn lang-btn splash-lang-btn">
+      <span data-i18n="nav.langToggle"></span>
+      <span class="sr-only" data-i18n="nav.langToggleAria"></span>
+    </button>
+
+    <div class="splash-card">
+      <svg class="khmer-filigree khmer-filigree--tl" aria-hidden="true"><use href="#khmer-filigree-corner"/></svg>
+      <svg class="khmer-filigree khmer-filigree--tr" aria-hidden="true"><use href="#khmer-filigree-corner"/></svg>
+      <svg class="khmer-filigree khmer-filigree--bl" aria-hidden="true"><use href="#khmer-filigree-corner"/></svg>
+      <svg class="khmer-filigree khmer-filigree--br" aria-hidden="true"><use href="#khmer-filigree-corner"/></svg>
+      <svg class="khmer-crest khmer-crest--top" aria-hidden="true"><use href="#khmer-arch-crest"/></svg>
+      <svg class="khmer-crest khmer-crest--bottom" aria-hidden="true"><use href="#khmer-arch-crest"/></svg>
+
+      <div class="splash-seal" aria-hidden="true">
+        <span class="splash-seal-ring"></span>
+        <svg class="splash-seal-lotus"><use href="#lotus-icon"/></svg>
+      </div>
+
+      <p class="splash-eyebrow" data-i18n="splash.eyebrow"></p>
+      <h2 id="splash-couple-title" class="splash-names">
+        <span data-i18n="hero.brideName"></span>
+        <span class="splash-amp" data-i18n="hero.ampersand"></span>
+        <span data-i18n="hero.groomName"></span>
+      </h2>
+      <div class="kanok-divider splash-divider" aria-hidden="true">
+        <svg><use href="#kanok-divider"/></svg>
+      </div>
+      <p class="splash-date" data-i18n="hero.dateDisplay"></p>
+      <p class="splash-venue" data-i18n="hero.venueDisplay"></p>
+
+      <div class="splash-actions">
+        <button type="button" id="splash-open-btn" class="btn btn--gold splash-open-btn">
+          <svg width="18" height="18" aria-hidden="true"><use href="#lotus-icon"/></svg>
+          <span data-i18n="splash.openBtn"></span>
+        </button>
+        <button type="button" id="splash-open-quiet" class="splash-quiet-btn" data-i18n="splash.openQuietBtn"></button>
+      </div>
+      <p class="splash-hint" data-i18n="splash.hint"></p>
+    </div>
+  </div>
+
   <!-- Top Sampot Hol Silk Border -->
   <div class="hol-border" aria-hidden="true"></div>
 

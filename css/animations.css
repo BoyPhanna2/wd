@@ -156,6 +156,43 @@ html:not(.i18n-ready) .hero-animate {
   50% { transform: scale(1.16); }
 }
 
+/* Splash Screen Entrance & Seal Pulse */
+html:not(.i18n-ready) .splash-card {
+  opacity: 0;
+}
+
+.splash-card {
+  animation: splash-card-enter 720ms var(--ease-elegant) both;
+}
+
+@keyframes splash-card-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.splash-seal-ring {
+  animation: splash-ring-spin 22s linear infinite;
+}
+
+@keyframes splash-ring-spin {
+  to { transform: rotate(360deg); }
+}
+
+.splash-seal-lotus {
+  animation: splash-lotus-glow 2.8s ease-in-out infinite;
+}
+
+@keyframes splash-lotus-glow {
+  0%, 100% { transform: scale(1); opacity: 0.92; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+
 /* Respect prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -173,12 +210,19 @@ html:not(.i18n-ready) .hero-animate {
   .kbach-draw .draw-stroke,
   .countdown-value.is-tick,
   .lightbox.is-open .lightbox-img,
-  .icon-btn[aria-pressed="true"] .music-lotus-icon {
+  .icon-btn[aria-pressed="true"] .music-lotus-icon,
+  .splash-card,
+  .splash-seal-ring,
+  .splash-seal-lotus {
     animation: none !important;
     transition: none !important;
     opacity: 1 !important;
     transform: none !important;
     stroke-dashoffset: 0 !important;
+  }
+
+  .splash-curtain {
+    transition: opacity 150ms ease !important;
   }
 
   .card-lift:hover,

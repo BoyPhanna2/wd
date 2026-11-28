@@ -15,7 +15,8 @@
     "mapDirectionsUrl": "https://maps.app.goo.gl/rVkdpBRJugaxNgDY8",
     "mapEmbedUrl": "https://www.google.com/maps?q=12.037754,106.043696&z=16&output=embed",
     "bankAccountNumber": "001 234 567",
-    "audioSrc": ""
+    "audioSrc": "",
+    "youtubeVideoId": "1nzv6hem4eQ"
   },
   "nav": {
     "skipToContent": "Skip to main content",
@@ -36,6 +37,13 @@
     "musicLabel": "Music",
     "menuOpenAria": "Open navigation menu",
     "menuCloseAria": "Close navigation menu"
+  },
+  "splash": {
+    "eyebrow": "You Are Warmly Invited",
+    "welcomeNote": "Wedding Invitation",
+    "openBtn": "Open Invitation",
+    "openQuietBtn": "Open Without Music",
+    "hint": "Tap above to reveal the invitation with gentle music"
   },
   "hero": {
     "eyebrow": "The Wedding Celebration Of",

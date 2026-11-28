@@ -15,7 +15,8 @@
     "mapDirectionsUrl": "https://maps.app.goo.gl/rVkdpBRJugaxNgDY8",
     "mapEmbedUrl": "https://www.google.com/maps?q=12.037754,106.043696&z=16&output=embed",
     "bankAccountNumber": "001 234 567",
-    "audioSrc": ""
+    "audioSrc": "",
+    "youtubeVideoId": "1nzv6hem4eQ"
   },
   "nav": {
     "skipToContent": "រំលងទៅខ្លឹមសារ",
@@ -36,6 +37,13 @@
     "musicLabel": "ភ្លេង",
     "menuOpenAria": "បើកម៉ឺនុយ",
     "menuCloseAria": "បិទម៉ឺនុយ"
+  },
+  "splash": {
+    "eyebrow": "សូមគោរពអញ្ជើញភ្ញៀវកិត្តិយស",
+    "welcomeNote": "សិរីមង្គលអាពាហ៍ពិពាហ៍",
+    "openBtn": "បើកធៀបការ",
+    "openQuietBtn": "បើកដោយគ្មានភ្លេង",
+    "hint": "ចុចប៊ូតុងខាងលើដើម្បីទស្សនាធៀបការ និងបើកភ្លេងប្រពៃណី"
   },
   "hero": {
     "eyebrow": "សិរីមង្គលអាពាហ៍ពិពាហ៍",

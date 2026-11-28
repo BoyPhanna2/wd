@@ -9,6 +9,7 @@
   let audioCtx = null;
   let musicTimer = null;
   let musicEl = null;
+  let ytFrame = null;
   let isPlaying = false;
 
   function observeReveals() {
@@ -110,6 +111,44 @@
     musicTimer = window.setInterval(playNote, 950);
   }
 
+  function sendYtCommand(func) {
+    if (!ytFrame || !ytFrame.contentWindow) return;
+    ytFrame.contentWindow.postMessage(
+      JSON.stringify({ event: 'command', func, args: [] }),
+      'https://www.youtube.com'
+    );
+  }
+
+  function startYoutubeMusic(videoId) {
+    if (!ytFrame) {
+      ytFrame = document.createElement('iframe');
+      ytFrame.id = 'yt-bg-player';
+      ytFrame.title = 'Wedding background music';
+      ytFrame.width = '200';
+      ytFrame.height = '113';
+      ytFrame.allow = 'autoplay; encrypted-media';
+      ytFrame.tabIndex = -1;
+      ytFrame.setAttribute('aria-hidden', 'true');
+      ytFrame.style.cssText = 'position:fixed;left:-9999px;bottom:0;opacity:0.01;pointer-events:none;border:0;';
+
+      const params = new URLSearchParams({
+        autoplay: '1',
+        loop: '1',
+        playlist: videoId,
+        controls: '0',
+        enablejsapi: '1',
+        playsinline: '1',
+      });
+      if (window.location.origin && window.location.origin !== 'null') {
+        params.set('origin', window.location.origin);
+      }
+      ytFrame.src = `https://www.youtube.com/embed/${encodeURIComponent(videoId)}?${params.toString()}`;
+      document.body.appendChild(ytFrame);
+    } else {
+      sendYtCommand('playVideo');
+    }
+  }
+
   function stopMusic() {
     isPlaying = false;
     if (musicTimer) {
@@ -119,9 +158,12 @@
     if (musicEl) {
       musicEl.pause();
     }
+    if (ytFrame) {
+      sendYtCommand('pauseVideo');
+    }
   }
 
-  function toggleMusic(audioSrc, btn, dict) {
+  function toggleMusic(configOrSrc, btn, dict) {
     const srEl = document.getElementById('music-sr-status');
     if (isPlaying) {
       stopMusic();
@@ -134,12 +176,20 @@
     btn.setAttribute('aria-pressed', 'true');
     if (srEl && dict && dict.nav) srEl.textContent = dict.nav.musicOnAria;
 
+    const audioSrc = typeof configOrSrc === 'string' ? configOrSrc : (configOrSrc?.audioSrc || '');
+    const youtubeId = typeof configOrSrc === 'object' && configOrSrc ? (configOrSrc.youtubeVideoId || '') : '';
+
     if (audioSrc) {
       if (!musicEl) {
         musicEl = new Audio(audioSrc);
         musicEl.loop = true;
       }
-      musicEl.play().catch(() => startPentatonicChime());
+      musicEl.play().catch(() => {
+        if (youtubeId) startYoutubeMusic(youtubeId);
+        else startPentatonicChime();
+      });
+    } else if (youtubeId) {
+      startYoutubeMusic(youtubeId);
     } else {
       startPentatonicChime();
     }
