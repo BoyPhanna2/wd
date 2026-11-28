@@ -1,0 +1,193 @@
+/* ==========================================================================
+   Animations (60fps transform/opacity) & prefers-reduced-motion support
+   ========================================================================== */
+
+/* Hero Floating Petals / Gold Motes */
+.petals-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.petal {
+  position: absolute;
+  top: -10%;
+  width: 12px;
+  height: 16px;
+  border-radius: 70% 10% 70% 10%;
+  background: radial-gradient(circle at 30% 30%, var(--color-gold-light), var(--color-gold));
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: petal-fall var(--petal-dur, 12s) linear infinite;
+  animation-delay: var(--petal-delay, 0s);
+}
+
+@keyframes petal-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.55;
+  }
+  85% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(var(--petal-drift, 40px), 105vh, 0) rotate(320deg);
+    opacity: 0;
+  }
+}
+
+/* Hero Initial Entrance (hidden only during ~15ms JSON fetch to keep CLS = 0) */
+html:not(.i18n-ready) .hero-animate {
+  opacity: 0;
+  animation: none;
+}
+
+.hero-animate {
+  opacity: 0.99;
+  transform: translate3d(0, 14px, 0);
+  animation: hero-enter var(--duration-med) var(--ease-elegant) forwards;
+}
+
+.hero-animate--delay-1 { animation-delay: 60ms; }
+.hero-animate--delay-2 { animation-delay: 120ms; }
+.hero-animate--delay-3 { animation-delay: 180ms; }
+
+@keyframes hero-enter {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Scroll Reveal (IntersectionObserver adds .is-visible) */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity var(--duration-med) var(--ease-elegant),
+    transform var(--duration-med) var(--ease-elegant);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Kbach SVG Stroke-Draw Animation */
+.kbach-draw .draw-stroke {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  transition: stroke-dashoffset 1.3s var(--ease-elegant);
+}
+
+.kbach-draw.is-visible .draw-stroke {
+  stroke-dashoffset: 0;
+}
+
+/* Countdown Soft-Glow Tick */
+.countdown-value.is-tick {
+  animation: countdown-glow 450ms var(--ease-elegant);
+}
+
+@keyframes countdown-glow {
+  0% {
+    transform: translate3d(0, -4px, 0) scale(1.06);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Card Hover Lift & Button Gold Shimmer */
+.card-lift {
+  transition: transform var(--duration-fast) var(--ease-elegant), box-shadow var(--duration-fast) var(--ease-elegant);
+}
+
+.card-lift:hover {
+  transform: translate3d(0, -4px, 0);
+  box-shadow: var(--shadow-elevated);
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.35) 50%, transparent 75%);
+  transform: translate3d(-120%, 0, 0);
+  transition: transform 650ms var(--ease-elegant);
+  pointer-events: none;
+}
+
+.btn:hover::after {
+  transform: translate3d(120%, 0, 0);
+}
+
+/* Lightbox Zoom */
+.lightbox.is-open .lightbox-img {
+  animation: lightbox-zoom 260ms var(--ease-elegant);
+}
+
+@keyframes lightbox-zoom {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Music Lotus Pulse when active */
+.icon-btn[aria-pressed="true"] .music-lotus-icon {
+  animation: lotus-breathe 2.4s ease-in-out infinite;
+}
+
+@keyframes lotus-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.16); }
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .petals-layer,
+  .petal {
+    display: none !important;
+    animation: none !important;
+  }
+
+  .hero-animate,
+  .reveal,
+  .kbach-draw .draw-stroke,
+  .countdown-value.is-tick,
+  .lightbox.is-open .lightbox-img,
+  .icon-btn[aria-pressed="true"] .music-lotus-icon {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+
+  .card-lift:hover,
+  .btn:hover,
+  .gallery-trigger:hover img {
+    transform: none !important;
+  }
+
+  .btn::after {
+    display: none !important;
+  }
+}

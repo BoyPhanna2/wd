@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="khmer-gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8A6114"/>
+      <stop offset="28%" stop-color="#E7CA79"/>
+      <stop offset="52%" stop-color="#FFF2C2"/>
+      <stop offset="76%" stop-color="#C9A24B"/>
+      <stop offset="100%" stop-color="#785210"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Khmer Ornate Filigree Photo Corner & Arch Crest -->
+  <symbol id="khmer-filigree-corner" viewBox="0 0 120 120">
+    <path d="M5 118 V58 C5 48 13 42 22 39 C13 33 10 22 14 14 C22 10 33 13 39 22 C42 13 48 5 58 5 H118" fill="none" stroke="url(#khmer-gold-grad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M12 118 V62 C12 53 18 47 28 45 M118 12 H62 C53 12 47 18 45 28" fill="none" stroke="url(#khmer-gold-grad)" stroke-width="1.3" stroke-linecap="round"/>
+    <path d="M22 14 C14 4 30 1 39 9 C44 13 41 21 34 20 C29 19 29 13 33 12" fill="none" stroke="url(#khmer-gold-grad)" stroke-width="2.1" stroke-linecap="round"/>
+    <path d="M14 22 C4 14 1 30 9 39 C13 44 21 41 20 34 C19 29 13 29 12 33" fill="none" stroke="url(#khmer-gold-grad)" stroke-width="2.1" stroke-linecap="round"/>
+    <path d="M46 10 C58 4 72 8 76 18 C70 15 62 15 56 20" fill="none" stroke="url(#khmer-gold-grad)" stroke-width="1.7" stroke-linecap="round"/>
+    <path d="M10 46 C4 58 8 72 18 76 C15 70 15 62 20 56" fill="none" stroke="url(#khmer-gold-grad)" stroke-width="1.7" stroke-linecap="round"/>
+    <path d="M18 18 C29 21 41 31 47 47 C31 41 21 29 18 18 Z" fill="url(#khmer-gold-grad)" stroke="#6B4A0F" stroke-width="0.9"/>
+    <path d="M22 15 C34 15 47 19 54 30 C42 29 31 24 22 15 Z" fill="url(#khmer-gold-grad)" stroke="#6B4A0F" stroke-width="0.8"/>
+    <path d="M15 22 C15 34 19 47 30 54 C29 42 24 31 15 22 Z" fill="url(#khmer-gold-grad)" stroke="#6B4A0F" stroke-width="0.8"/>
+    <circle cx="15" cy="15" r="3" fill="url(#khmer-gold-grad)" stroke="#6B4A0F" stroke-width="0.7"/>
+    <circle cx="54" cy="11" r="1.8" fill="url(#khmer-gold-grad)"/>
+    <circle cx="11" cy="54" r="1.8" fill="url(#khmer-gold-grad)"/>
+  </symbol>
+  <symbol id="khmer-arch-crest" viewBox="0 0 220 34">
+    <path d="M4 24 H54 C74 24 88 10 110 10 C132 10 146 24 166 24 H216" fill="none" stroke="url(#khmer-gold-grad)" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M14 29 H58 C76 29 90 17 110 17 C130 17 144 29 162 29 H206" fill="none" stroke="url(#khmer-gold-grad)" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M110 3 L116 10 L110 16 L104 10 Z" fill="url(#khmer-gold-grad)" stroke="#6B4A0F" stroke-width="0.8"/>
+    <path d="M88 16 C92 10 99 9 103 13 M132 16 C128 10 121 9 117 13" fill="none" stroke="url(#khmer-gold-grad)" stroke-width="1.5" stroke-linecap="round"/>
+  </symbol>
+
+  <!-- 1. Kanok (កនក) Flame Divider -->
+  <symbol id="kanok-divider" viewBox="0 0 320 40">
+    <path class="draw-stroke" d="M12 20 H116 C128 20 132 10 142 10 C150 10 154 18 160 6 C166 18 170 10 178 10 C188 10 192 20 204 20 H308" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="draw-stroke" d="M132 28 C144 28 152 22 160 34 C168 22 176 28 188 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="160" cy="20" r="3.2" fill="currentColor"/>
+    <circle cx="104" cy="20" r="2" fill="currentColor"/>
+    <circle cx="216" cy="20" r="2" fill="currentColor"/>
+  </symbol>
+
+  <!-- 2. Kanok (កនក) Corner Ornament -->
+  <symbol id="kanok-corner" viewBox="0 0 48 48">
+    <path class="draw-stroke" d="M4 44 V14 C4 8 8 4 14 4 H44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <path class="draw-stroke" d="M10 34 C10 21 15 10 28 10 C22 15 18 20 18 27 C21 20 27 16 36 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+  </symbol>
+
+  <!-- 3. Lotus (ផ្កាឈូក) Icon -->
+  <symbol id="lotus-icon" viewBox="0 0 32 32">
+    <path d="M16 4 C19.2 10 19.8 16 16 22 C12.2 16 12.8 10 16 4 Z" fill="currentColor"/>
+    <path d="M11.5 22.5 C6.8 19.5 5 14 6.2 8.8 C10.4 12.2 12.5 16.8 11.5 22.5 Z" fill="currentColor" opacity="0.88"/>
+    <path d="M20.5 22.5 C25.2 19.5 27 14 25.8 8.8 C21.6 12.2 19.5 16.8 20.5 22.5 Z" fill="currentColor" opacity="0.88"/>
+    <path d="M9.5 24 C5.2 23.4 2.5 20.8 1.5 16.8 C5.5 17.8 8.2 20.2 9.5 24 Z" fill="currentColor" opacity="0.72"/>
+    <path d="M22.5 24 C26.8 23.4 29.5 20.8 30.5 16.8 C26.5 17.8 23.8 20.2 22.5 24 Z" fill="currentColor" opacity="0.72"/>
+    <path d="M7 26.5 C10 25 13 24.5 16 24.5 C19 24.5 22 25 25 26.5 C22.5 28.4 19.3 29.2 16 29.2 C12.7 29.2 9.5 28.4 7 26.5 Z" fill="currentColor"/>
+  </symbol>
+
+  <!-- 4. Angkor Wat Silhouette -->
+  <symbol id="angkor-silhouette" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMax meet">
+    <path d="M0 320 V275 H110 V245 H175 V225 H225 L235 182 L245 145 L254 110 L263 145 L273 182 L283 225 H355 V195 H415 L427 145 L438 102 L448 64 L458 102 L469 145 L481 195 H555 V168 L572 115 L586 68 L600 18 L614 68 L628 115 L645 168 V195 H719 L731 145 L742 102 L752 64 L762 102 L773 145 L785 195 H845 V225 H917 L927 182 L937 145 L946 110 L955 145 L965 182 L975 225 H1025 V245 H1090 V275 H1200 V320 Z" fill="currentColor"/>
+    <rect x="60" y="286" width="1080" height="8" fill="currentColor"/>
+  </symbol>
+
+  <!-- 5. Apsara Crown & Graceful Motif (Our Story) -->
+  <symbol id="apsara-motif" viewBox="0 0 80 56">
+    <path class="draw-stroke" d="M40 6 L44 16 L40 22 L36 16 Z M24 22 C28 14 34 12 40 22 C46 12 52 14 56 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="draw-stroke" d="M12 36 C20 26 30 26 40 34 C50 26 60 26 68 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <path class="draw-stroke" d="M22 44 C30 38 36 42 40 48 C44 42 50 38 58 44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="40" cy="27" r="2.5" fill="currentColor"/>
+  </symbol>
+
+  <!-- 6. Naga Crest Motif (Wedding Party) -->
+  <symbol id="naga-crest" viewBox="0 0 120 56">
+    <path class="draw-stroke" d="M60 8 C64 16 64 24 60 30 C56 24 56 16 60 8 Z" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <path class="draw-stroke" d="M60 30 C44 26 34 14 20 18 C12 20 10 28 16 33 C22 38 30 34 36 38 C42 42 50 44 60 44 C70 44 78 42 84 38 C90 34 98 38 104 33 C110 28 108 20 100 18 C86 14 76 26 60 30 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    <path class="draw-stroke" d="M36 16 C42 10 49 12 53 20 M84 16 C78 10 71 12 67 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="21" cy="25" r="1.8" fill="currentColor"/>
+    <circle cx="99" cy="25" r="1.8" fill="currentColor"/>
+  </symbol>
+
+  <!-- UI Icons -->
+  <symbol id="icon-calendar" viewBox="0 0 24 24">
+    <rect x="3" y="4" width="18" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M8 2v4M16 2v4M3 10h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="icon-clock" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="icon-pin" viewBox="0 0 24 24">
+    <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <circle cx="12" cy="10" r="2.3" fill="currentColor"/>
+  </symbol>
+</svg>
