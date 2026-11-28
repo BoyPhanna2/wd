@@ -163,6 +163,16 @@
     }
   }
 
+  let currentTrack = '';
+
+  function pickRandomTrack(playlist, exclude) {
+    if (!Array.isArray(playlist) || playlist.length === 0) return '';
+    if (playlist.length === 1) return playlist[0];
+    const choices = playlist.filter((src) => src !== exclude);
+    const pool = choices.length > 0 ? choices : playlist;
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+
   function toggleMusic(configOrSrc, btn, dict) {
     const srEl = document.getElementById('music-sr-status');
     if (isPlaying) {
@@ -176,13 +186,25 @@
     btn.setAttribute('aria-pressed', 'true');
     if (srEl && dict && dict.nav) srEl.textContent = dict.nav.musicOnAria;
 
-    const audioSrc = typeof configOrSrc === 'string' ? configOrSrc : (configOrSrc?.audioSrc || '');
+    const playlist = Array.isArray(configOrSrc?.audioPlaylist) ? configOrSrc.audioPlaylist.filter(Boolean) : [];
+    const singleSrc = typeof configOrSrc === 'string' ? configOrSrc : (configOrSrc?.audioSrc || '');
+    const tracks = playlist.length > 0 ? playlist : (singleSrc ? [singleSrc] : []);
     const youtubeId = typeof configOrSrc === 'object' && configOrSrc ? (configOrSrc.youtubeVideoId || '') : '';
 
-    if (audioSrc) {
+    if (tracks.length > 0) {
       if (!musicEl) {
-        musicEl = new Audio(audioSrc);
-        musicEl.loop = true;
+        musicEl = new Audio();
+        musicEl.addEventListener('ended', () => {
+          if (!isPlaying || tracks.length <= 1) return;
+          currentTrack = pickRandomTrack(tracks, currentTrack);
+          musicEl.src = currentTrack;
+          musicEl.play().catch(() => {});
+        });
+      }
+      musicEl.loop = tracks.length === 1;
+      if (!currentTrack || !tracks.includes(currentTrack)) {
+        currentTrack = pickRandomTrack(tracks, '');
+        musicEl.src = currentTrack;
       }
       musicEl.play().catch(() => {
         if (youtubeId) startYoutubeMusic(youtubeId);

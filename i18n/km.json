@@ -15,7 +15,14 @@
     "mapDirectionsUrl": "https://maps.app.goo.gl/rVkdpBRJugaxNgDY8",
     "mapEmbedUrl": "https://www.google.com/maps?q=12.037754,106.043696&z=16&output=embed",
     "bankAccountNumber": "001 234 567",
-    "audioSrc": "assets/music.mp3",
+    "audioSrc": "",
+    "audioPlaylist": [
+      "assets/1.mp3",
+      "assets/2.mp3",
+      "assets/3.mp3",
+      "assets/4.mp3",
+      "assets/5.mp3"
+    ],
     "youtubeVideoId": ""
   },
   "nav": {
