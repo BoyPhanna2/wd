@@ -98,8 +98,8 @@
   width: min(100%, var(--shell-max));
   pointer-events: none;
   overflow: hidden;
+  contain: layout style paint;
   z-index: 35;
-  perspective: 700px;
 }
 
 .rose-petal {
@@ -115,7 +115,6 @@
   position: absolute;
   color: var(--color-cream);
   opacity: 0;
-  filter: drop-shadow(0 0 6px var(--color-gold-glow));
   will-change: transform, opacity;
 }
 
@@ -124,7 +123,6 @@
   top: -6%;
   color: var(--color-gold-light);
   opacity: 0;
-  filter: drop-shadow(0 0 7px var(--color-gold-glow));
   will-change: transform, opacity;
 }
 

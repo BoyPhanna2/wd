@@ -666,11 +666,10 @@ a {
   position: relative;
   width: 100%;
   height: 394px;
-  perspective: 1100px;
-  transform-style: preserve-3d;
   overflow: hidden;
+  contain: layout style paint;
   cursor: grab;
-  touch-action: pan-y pinch-zoom;
+  touch-action: pan-y;
   user-select: none;
   outline: none;
   z-index: 1;
@@ -691,18 +690,11 @@ a {
   padding-top: 22px;
   transform-origin: center center;
   will-change: transform, opacity;
-  transition: filter 0.35s ease-out;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   cursor: pointer;
   user-select: none;
   -webkit-user-select: none;
-}
-
-.coverflow-slide.slide-bright {
-  filter: brightness(1);
-}
-
-.coverflow-slide.slide-dim {
-  filter: brightness(0.56);
 }
 
 .angkor-frame-crest {
@@ -714,12 +706,12 @@ a {
   height: 36px;
   pointer-events: none;
   z-index: 4;
-  filter: drop-shadow(0 2px 8px rgba(212, 175, 55, 0.52));
 }
 
 .angkor-frame-crest--lightbox {
   width: 204px;
   height: 42px;
+  filter: drop-shadow(0 2px 8px rgba(212, 175, 55, 0.52));
 }
 
 .coverflow-photo-box {
@@ -728,18 +720,13 @@ a {
   overflow: hidden;
   border: 2px solid rgba(229, 193, 108, 0.72);
   background: var(--color-navy-deep);
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 243, 210, 0.25),
-    0 16px 34px rgba(0, 0, 0, 0.52);
-  transition: border-color 300ms var(--ease-elegant), box-shadow 300ms var(--ease-elegant);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.48);
+  transition: border-color 220ms ease;
 }
 
 .coverflow-slide.is-active .coverflow-photo-box {
   border-color: var(--color-gold-light);
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 243, 210, 0.45),
-    0 18px 38px rgba(0, 0, 0, 0.58),
-    0 0 28px rgba(229, 193, 108, 0.34);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.55), 0 0 18px rgba(229, 193, 108, 0.28);
 }
 
 .coverflow-photo-box::after {
@@ -780,6 +767,9 @@ a {
   height: 34px;
   pointer-events: none;
   z-index: 3;
+}
+
+.lightbox-photo-wrap .angkor-corner {
   filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.65));
 }
 

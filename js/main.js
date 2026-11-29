@@ -10,6 +10,8 @@
   let circleTarget = 0;
   let circleCurrent = 0;
   let orbitRaf = null;
+  let dragRaf = null;
+  let cachedStageWidth = 360;
   let autoScrollEnabled = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let autoScrollTimer = null;
   let isGalleryVisible = false;
@@ -403,8 +405,16 @@
 
     circleTarget = coverflowIndex;
     circleCurrent = coverflowIndex;
+    updateGalleryStageWidth();
     layoutCircularSlides(circleCurrent);
     updateCoverflow();
+  }
+
+  function updateGalleryStageWidth() {
+    const track = document.getElementById('coverflow-track');
+    if (track && track.clientWidth > 0) {
+      cachedStageWidth = track.clientWidth;
+    }
   }
 
   function wrapModularDiff(diff, total) {
@@ -416,14 +426,14 @@
   function layoutCircularSlides(pos) {
     const track = document.getElementById('coverflow-track');
     if (!track) return;
-    const slides = Array.from(track.children);
+    const slides = track.children;
     const total = slides.length;
     if (total === 0) return;
 
-    const stageWidth = track.clientWidth || 360;
-    const rx = Math.min(146, Math.max(106, stageWidth * 0.34));
+    const rx = Math.min(146, Math.max(106, cachedStageWidth * 0.34));
 
-    slides.forEach((slide, idx) => {
+    for (let idx = 0; idx < total; idx += 1) {
+      const slide = slides[idx];
       const diff = wrapModularDiff(idx - pos, total);
       const theta = (diff / total) * Math.PI * 2;
       const cos = Math.cos(theta);
@@ -431,22 +441,29 @@
 
       const x = sin * rx;
       const y = (1 - cos) * 18;
-      const z = (cos - 1) * 112;
-      const rotY = -sin * 26;
+      const rotY = -sin * 24;
       const scale = 0.64 + ((cos + 1) / 2) * 0.36;
-      const opacity = Math.max(0, Math.min(1, (cos + 0.58) / 1.16));
+      const opacity = Math.max(0, Math.min(1, (cos + 0.52) / 1.15));
       const zIndex = Math.round(((cos + 1) / 2) * 20) + 1;
+      const pe = opacity < 0.22 ? 'none' : 'auto';
+      const vis = opacity < 0.04 ? 'hidden' : 'visible';
 
-      slide.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateY(${rotY.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
+      slide.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)}) perspective(950px) rotateY(${rotY.toFixed(1)}deg)`;
       slide.style.opacity = opacity.toFixed(3);
-      slide.style.zIndex = String(zIndex);
-      slide.style.pointerEvents = opacity < 0.22 ? 'none' : 'auto';
 
-      // Use CSS class for brightness instead of per-frame filter
-      const isBright = cos > 0.3;
-      slide.classList.toggle('slide-bright', isBright);
-      slide.classList.toggle('slide-dim', !isBright);
-    });
+      if (slide._z !== zIndex) {
+        slide._z = zIndex;
+        slide.style.zIndex = String(zIndex);
+      }
+      if (slide._pe !== pe) {
+        slide._pe = pe;
+        slide.style.pointerEvents = pe;
+      }
+      if (slide._vis !== vis) {
+        slide._vis = vis;
+        slide.style.visibility = vis;
+      }
+    }
   }
 
   function startOrbitLoop() {
@@ -477,6 +494,11 @@
     const track = document.getElementById('coverflow-track');
     if (!track || track.children.length === 0) return;
     const total = track.children.length;
+
+    if (dragRaf) {
+      window.cancelAnimationFrame(dragRaf);
+      dragRaf = null;
+    }
 
     circleTarget += delta;
     coverflowIndex = ((Math.round(circleTarget) % total) + total) % total;
@@ -793,18 +815,35 @@
     const trackEl = document.getElementById('coverflow-track');
     if (trackEl) {
       let dragStartX = 0;
+      let dragStartY = 0;
       let dragStartTarget = 0;
+      let lastMoveX = 0;
+      let lastMoveTime = 0;
+      let releaseVelocity = 0;
       let isDragging = false;
       let isHorizontalSwipe = false;
       let swipeDecided = false;
 
-      function beginDrag(clientX) {
+      function scheduleDragLayout() {
+        if (dragRaf) return;
+        dragRaf = window.requestAnimationFrame(() => {
+          dragRaf = null;
+          layoutCircularSlides(circleCurrent);
+        });
+      }
+
+      function beginDrag(clientX, clientY) {
+        updateGalleryStageWidth();
         isDragging = true;
         didDragGallery = false;
         isGalleryInteracting = true;
         isHorizontalSwipe = false;
         swipeDecided = false;
         dragStartX = clientX;
+        dragStartY = clientY;
+        lastMoveX = clientX;
+        lastMoveTime = performance.now();
+        releaseVelocity = 0;
         dragStartTarget = circleCurrent;
         if (orbitRaf) {
           window.cancelAnimationFrame(orbitRaf);
@@ -813,36 +852,71 @@
         restartAutoScroll();
       }
 
-      function moveDrag(clientX, clientY, startY, evt) {
+      function moveDrag(clientX, clientY, evt) {
         if (!isDragging) return;
         const dx = clientX - dragStartX;
-        const dy = clientY - startY;
+        const dy = clientY - dragStartY;
 
-        // Decide direction on first significant move
-        if (!swipeDecided && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+        if (!swipeDecided && (Math.abs(dx) > 5 || Math.abs(dy) > 5)) {
           swipeDecided = true;
-          isHorizontalSwipe = Math.abs(dx) > Math.abs(dy);
+          isHorizontalSwipe = Math.abs(dx) >= Math.abs(dy) * 0.85;
+          if (!isHorizontalSwipe) {
+            // Vertical scroll gesture: release immediately so page scrolls natively
+            isDragging = false;
+            isGalleryInteracting = false;
+            trackEl.classList.remove('is-dragging');
+            restartAutoScroll();
+            return;
+          }
+          trackEl.classList.add('is-dragging');
         }
 
-        if (!swipeDecided || !isHorizontalSwipe) return;
+        if (!isHorizontalSwipe) return;
 
-        // Prevent vertical scroll while swiping gallery
         if (evt && evt.cancelable) evt.preventDefault();
 
-        if (Math.abs(dx) > 6) didDragGallery = true;
-        circleTarget = dragStartTarget - dx / 135;
+        const now = performance.now();
+        const elapsed = now - lastMoveTime;
+        if (elapsed >= 8) {
+          releaseVelocity = (clientX - lastMoveX) / elapsed;
+          lastMoveX = clientX;
+          lastMoveTime = now;
+        }
+
+        if (Math.abs(dx) > 5) didDragGallery = true;
+        const dragUnit = Math.max(88, cachedStageWidth * 0.28);
+        circleTarget = dragStartTarget - dx / dragUnit;
         circleCurrent = circleTarget;
-        layoutCircularSlides(circleCurrent);
+        scheduleDragLayout();
       }
 
       function endDrag() {
         if (!isDragging) return;
         isDragging = false;
         isGalleryInteracting = false;
+        trackEl.classList.remove('is-dragging');
+        if (dragRaf) {
+          window.cancelAnimationFrame(dragRaf);
+          dragRaf = null;
+        }
+
+        const total = trackEl.children.length || 1;
+        const deltaTarget = circleTarget - dragStartTarget;
+        let snapped;
+
+        if (isHorizontalSwipe && Math.abs(deltaTarget) > 0.55) {
+          snapped = Math.round(circleTarget);
+        } else if (isHorizontalSwipe && Math.abs(releaseVelocity) > 0.22) {
+          const flickDir = releaseVelocity < 0 ? 1 : -1;
+          snapped = Math.round(dragStartTarget) + flickDir;
+        } else if (isHorizontalSwipe && Math.abs(deltaTarget) > 0.2) {
+          snapped = Math.round(dragStartTarget) + (deltaTarget > 0 ? 1 : -1);
+        } else {
+          snapped = Math.round(circleTarget);
+        }
+
         isHorizontalSwipe = false;
         swipeDecided = false;
-        const snapped = Math.round(circleTarget);
-        const total = trackEl.children.length || 1;
         circleTarget = snapped;
         coverflowIndex = ((snapped % total) + total) % total;
         updateCoverflow();
@@ -852,34 +926,30 @@
       }
 
       // --- Touch events (mobile) ---
-      let touchStartY = 0;
       trackEl.addEventListener('touchstart', (e) => {
         if (e.touches.length !== 1) return;
         const t = e.touches[0];
-        touchStartY = t.clientY;
-        beginDrag(t.clientX);
+        beginDrag(t.clientX, t.clientY);
       }, { passive: true });
 
       trackEl.addEventListener('touchmove', (e) => {
         if (!isDragging || e.touches.length !== 1) return;
         const t = e.touches[0];
-        moveDrag(t.clientX, t.clientY, touchStartY, e);
+        moveDrag(t.clientX, t.clientY, e);
       }, { passive: false });
 
       trackEl.addEventListener('touchend', endDrag, { passive: true });
       trackEl.addEventListener('touchcancel', endDrag, { passive: true });
 
       // --- Mouse events (desktop) ---
-      let mouseStartY = 0;
       trackEl.addEventListener('mousedown', (e) => {
-        mouseStartY = e.clientY;
-        beginDrag(e.clientX);
-        e.preventDefault(); // prevent text selection
+        beginDrag(e.clientX, e.clientY);
+        e.preventDefault();
       });
 
       window.addEventListener('mousemove', (e) => {
         if (!isDragging) return;
-        moveDrag(e.clientX, e.clientY, mouseStartY, e);
+        moveDrag(e.clientX, e.clientY, e);
       });
 
       window.addEventListener('mouseup', endDrag);
@@ -906,6 +976,7 @@
       });
 
       window.addEventListener('resize', () => {
+        updateGalleryStageWidth();
         layoutCircularSlides(circleCurrent);
       }, { passive: true });
     }
@@ -915,6 +986,9 @@
       const galObs = new IntersectionObserver(
         (entries) => {
           isGalleryVisible = entries[0].isIntersecting;
+          if (isGalleryVisible) {
+            updateGalleryStageWidth();
+          }
           restartAutoScroll();
         },
         { threshold: 0.25 }

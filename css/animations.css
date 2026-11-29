@@ -28,30 +28,33 @@
   100% { transform: translate3d(130%, 0, 0); }
 }
 
-/* Falling 3D Rose Petals */
+/* Falling 3D Rose Petals (GPU transform/opacity only — no layout properties) */
 .rose-petal {
-  animation:
-    petal-fall var(--dur, 11s) linear infinite,
-    petal-sway var(--sway-dur, 4.2s) ease-in-out infinite alternate;
+  animation: petal-fall var(--dur, 11s) linear infinite;
   animation-delay: var(--delay, 0s);
 }
 
 @keyframes petal-fall {
   0% {
-    transform: translate3d(0, -8vh, 0) rotateX(0deg) rotateZ(0deg);
+    transform: translate3d(-10px, -8vh, 0) rotateX(0deg) rotateZ(0deg);
     opacity: 0;
   }
-  12% { opacity: 0.72; }
-  85% { opacity: 0.65; }
+  12% {
+    opacity: 0.72;
+  }
+  35% {
+    transform: translate3d(calc(var(--drift, 45px) * 0.35 + 12px), 32vh, 0) rotateX(90deg) rotateZ(70deg);
+  }
+  68% {
+    transform: translate3d(calc(var(--drift, 45px) * 0.7 - 12px), 70vh, 0) rotateX(180deg) rotateZ(145deg);
+  }
+  85% {
+    opacity: 0.65;
+  }
   100% {
     transform: translate3d(var(--drift, 45px), 108vh, 0) rotateX(260deg) rotateZ(210deg);
     opacity: 0;
   }
-}
-
-@keyframes petal-sway {
-  from { margin-left: -14px; }
-  to { margin-left: 14px; }
 }
 
 /* Twinkling 4-Point Stars */
@@ -176,6 +179,11 @@
 .coverflow-slide.is-active .coverflow-photo-viewport img {
   animation: photo-ken-burns 8.5s ease-in-out infinite alternate;
   animation-delay: calc(var(--slide-idx, 0) * -1.4s);
+}
+
+.coverflow-track.is-dragging .coverflow-slide.is-active .coverflow-photo-viewport img,
+.coverflow-track.is-dragging .coverflow-slide.is-active .coverflow-photo-box::after {
+  animation-play-state: paused;
 }
 
 .coverflow-slide:not(.is-active) .coverflow-photo-viewport img {
