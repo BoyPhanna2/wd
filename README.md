@@ -46,7 +46,7 @@ Update both files symmetrically:
    - Create two free forms on [Formspree](https://formspree.io/) (or swap `method="POST"` / `data-netlify="true"` for Netlify Forms).
    - Replace `YOUR_RSVP_FORM_ID` and `YOUR_WISHES_FORM_ID` inside `config.rsvpEndpoint` and `config.wishesEndpoint` in **both** JSON files.
 5. **Social sharing tags:** Update `<title>`, `<meta name="description">`, and the `og:*` tags in `index.html` (and set `og:image` to your full `https://yourdomain.com/images/og-preview.jpg` URL once deployed).
-6. **Optional background music:** `config.audioPlaylist` plays a random track from `assets/1.mp3` through `assets/5.mp3` and shuffles to a new track when each song ends. You can also set a single `config.audioSrc` or `config.youtubeVideoId`. If all are empty, the toggle plays a gentle built-in Web Audio pentatonic chime.
+6. **Optional background music:** `config.audioRange` (`assets/{n}.mp3`, `start: 1`, `end: 15`) randomly shuffles through `assets/1.mp3`–`assets/15.mp3` and picks a new track when each song ends. When adding more numbered songs (e.g. `16.mp3`–`20.mp3`), just update `"end"` in `i18n/km.json` and `i18n/en.json`. You can also use `config.audioPlaylist`, `config.audioSrc`, or `config.youtubeVideoId`. If all are empty, the toggle plays a gentle built-in Web Audio pentatonic chime.
 
 ---
 

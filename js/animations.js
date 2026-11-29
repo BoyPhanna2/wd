@@ -164,6 +164,31 @@
   }
 
   let currentTrack = '';
+  let activeTracks = [];
+
+  function resolveTracks(configOrSrc) {
+    if (typeof configOrSrc === 'string') return configOrSrc ? [configOrSrc] : [];
+    if (!configOrSrc || typeof configOrSrc !== 'object') return [];
+
+    const tracks = [];
+    if (Array.isArray(configOrSrc.audioPlaylist)) {
+      configOrSrc.audioPlaylist.filter(Boolean).forEach((t) => tracks.push(t));
+    }
+
+    const range = configOrSrc.audioRange;
+    if (range && typeof range.pattern === 'string') {
+      const start = Number.isInteger(range.start) ? range.start : 1;
+      const end = Number.isInteger(range.end) ? range.end : start;
+      for (let n = start; n <= end; n += 1) {
+        tracks.push(range.pattern.replace('{n}', String(n)));
+      }
+    }
+
+    if (tracks.length === 0 && configOrSrc.audioSrc) {
+      tracks.push(configOrSrc.audioSrc);
+    }
+    return [...new Set(tracks)];
+  }
 
   function pickRandomTrack(playlist, exclude) {
     if (!Array.isArray(playlist) || playlist.length === 0) return '';
@@ -171,6 +196,13 @@
     const choices = playlist.filter((src) => src !== exclude);
     const pool = choices.length > 0 ? choices : playlist;
     return pool[Math.floor(Math.random() * pool.length)];
+  }
+
+  function playNextTrack() {
+    if (!isPlaying || !musicEl || activeTracks.length === 0) return;
+    currentTrack = pickRandomTrack(activeTracks, currentTrack);
+    musicEl.src = currentTrack;
+    musicEl.play().catch(() => {});
   }
 
   function toggleMusic(configOrSrc, btn, dict) {
@@ -186,24 +218,24 @@
     btn.setAttribute('aria-pressed', 'true');
     if (srEl && dict && dict.nav) srEl.textContent = dict.nav.musicOnAria;
 
-    const playlist = Array.isArray(configOrSrc?.audioPlaylist) ? configOrSrc.audioPlaylist.filter(Boolean) : [];
-    const singleSrc = typeof configOrSrc === 'string' ? configOrSrc : (configOrSrc?.audioSrc || '');
-    const tracks = playlist.length > 0 ? playlist : (singleSrc ? [singleSrc] : []);
+    activeTracks = resolveTracks(configOrSrc);
     const youtubeId = typeof configOrSrc === 'object' && configOrSrc ? (configOrSrc.youtubeVideoId || '') : '';
 
-    if (tracks.length > 0) {
+    if (activeTracks.length > 0) {
       if (!musicEl) {
         musicEl = new Audio();
         musicEl.addEventListener('ended', () => {
-          if (!isPlaying || tracks.length <= 1) return;
-          currentTrack = pickRandomTrack(tracks, currentTrack);
-          musicEl.src = currentTrack;
-          musicEl.play().catch(() => {});
+          if (activeTracks.length > 1) playNextTrack();
+        });
+        musicEl.addEventListener('error', () => {
+          if (!isPlaying || activeTracks.length <= 1) return;
+          activeTracks = activeTracks.filter((src) => src !== currentTrack);
+          playNextTrack();
         });
       }
-      musicEl.loop = tracks.length === 1;
-      if (!currentTrack || !tracks.includes(currentTrack)) {
-        currentTrack = pickRandomTrack(tracks, '');
+      musicEl.loop = activeTracks.length === 1;
+      if (!currentTrack || !activeTracks.includes(currentTrack)) {
+        currentTrack = pickRandomTrack(activeTracks, '');
         musicEl.src = currentTrack;
       }
       musicEl.play().catch(() => {
