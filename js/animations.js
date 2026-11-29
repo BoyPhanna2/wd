@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Animations — Scroll reveals, Kbach stroke-draw, hero parallax, petals & audio
+   Animations — 3D Rose Petals, Twinkling Stars, Scroll Reveal & Music Playlist
    Respects prefers-reduced-motion; animates only transform & opacity.
    ========================================================================== */
 
@@ -11,9 +11,11 @@
   let musicEl = null;
   let ytFrame = null;
   let isPlaying = false;
+  let currentTrack = '';
+  let activeTracks = [];
 
   function observeReveals() {
-    const targets = document.querySelectorAll('.reveal, .kbach-draw');
+    const targets = document.querySelectorAll('.reveal');
     if (prefersReduced.matches || !('IntersectionObserver' in window)) {
       targets.forEach((el) => el.classList.add('is-visible'));
       return;
@@ -29,7 +31,7 @@
             }
           });
         },
-        { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+        { threshold: 0.1, rootMargin: '0px 0px -20px 0px' }
       );
     }
 
@@ -40,50 +42,62 @@
     });
   }
 
-  function initPetals() {
-    const layer = document.getElementById('petals-layer');
+  function initAmbientEffects() {
+    const layer = document.getElementById('ambient-layer');
     if (!layer || prefersReduced.matches || layer.children.length > 0) return;
 
-    const count = 12;
-    for (let i = 0; i < count; i++) {
-      const petal = document.createElement('span');
-      petal.className = 'petal';
-      petal.style.left = `${(i * 8.3 + 4) % 96}%`;
-      petal.style.setProperty('--petal-dur', `${10 + (i % 5) * 2.4}s`);
-      petal.style.setProperty('--petal-delay', `${-(i * 1.4)}s`);
-      petal.style.setProperty('--petal-drift', `${(i % 2 === 0 ? 1 : -1) * (25 + (i % 4) * 14)}px`);
-      layer.appendChild(petal);
+    const petalGradients = [
+      ['#fde6ea', '#d98ba1'],
+      ['#f9d0d9', '#c46783'],
+      ['#ee9fb0', '#97304f'],
+    ];
+
+    for (let i = 0; i < 10; i += 1) {
+      const [c1, c2] = petalGradients[i % petalGradients.length];
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('viewBox', '0 0 24 28');
+      svg.setAttribute('class', 'rose-petal');
+      svg.style.left = `${(i * 9.7 + 4) % 92}%`;
+      svg.style.setProperty('--dur', `${10 + (i % 4) * 2.5}s`);
+      svg.style.setProperty('--sway-dur', `${3.2 + (i % 3) * 0.9}s`);
+      svg.style.setProperty('--delay', `${-(i * 1.3)}s`);
+      svg.style.setProperty('--drift', `${(i % 2 === 0 ? 1 : -1) * (20 + (i % 4) * 10)}px`);
+
+      const gradId = `petal-g-${i}`;
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="${c1}"/>
+            <stop offset="100%" stop-color="${c2}"/>
+          </linearGradient>
+        </defs>
+        <path d="M12 2 C19 6 22 14 18 22 C14 27 8 26 5 20 C2 13 6 5 12 2 Z" fill="url(#${gradId})"/>
+      `;
+      layer.appendChild(svg);
+    }
+
+    for (let s = 0; s < 14; s += 1) {
+      const star = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      const size = 10 + (s % 3) * 4;
+      star.setAttribute('viewBox', '0 0 24 24');
+      star.setAttribute('class', 'twinkle-star');
+      star.style.width = `${size}px`;
+      star.style.height = `${size}px`;
+      star.style.left = `${(s * 17 + 7) % 94}%`;
+      star.style.top = `${(s * 23 + 5) % 92}%`;
+      star.style.setProperty('--star-dur', `${2.4 + (s % 4) * 0.8}s`);
+      star.style.setProperty('--star-delay', `${-(s * 0.6)}s`);
+      star.innerHTML = '<path d="M12 1 L14.5 9.5 L23 12 L14.5 14.5 L12 23 L9.5 14.5 L1 12 L9.5 9.5 Z" fill="currentColor"/>';
+      layer.appendChild(star);
     }
   }
 
-  function initParallax() {
-    const angkor = document.getElementById('hero-angkor');
-    if (!angkor || prefersReduced.matches) return;
-
-    let ticking = false;
-    window.addEventListener(
-      'scroll',
-      () => {
-        if (ticking) return;
-        ticking = true;
-        window.requestAnimationFrame(() => {
-          const y = Math.min(window.scrollY, 450);
-          angkor.style.transform = `translate3d(-50%, ${y * 0.12}px, 0)`;
-          ticking = false;
-        });
-      },
-      { passive: true }
-    );
-  }
-
-  // Gentle Khmer pentatonic ambient chime fallback via Web Audio API (no external audio required)
   function startPentatonicChime() {
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
     if (!AudioContextClass) return;
     if (!audioCtx) audioCtx = new AudioContextClass();
     if (audioCtx.state === 'suspended') audioCtx.resume();
 
-    // Soft Khmer-inspired pentatonic scale frequencies (C5, D5, E5, G5, A5, C6)
     const notes = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
     const pattern = [0, 2, 3, 4, 3, 2, 1, 0, 2, 4, 5, 4];
     let step = 0;
@@ -149,23 +163,6 @@
     }
   }
 
-  function stopMusic() {
-    isPlaying = false;
-    if (musicTimer) {
-      window.clearInterval(musicTimer);
-      musicTimer = null;
-    }
-    if (musicEl) {
-      musicEl.pause();
-    }
-    if (ytFrame) {
-      sendYtCommand('pauseVideo');
-    }
-  }
-
-  let currentTrack = '';
-  let activeTracks = [];
-
   function resolveTracks(configOrSrc) {
     if (typeof configOrSrc === 'string') return configOrSrc ? [configOrSrc] : [];
     if (!configOrSrc || typeof configOrSrc !== 'object') return [];
@@ -205,17 +202,28 @@
     musicEl.play().catch(() => {});
   }
 
-  function toggleMusic(configOrSrc, btn, dict) {
-    const srEl = document.getElementById('music-sr-status');
-    if (isPlaying) {
-      stopMusic();
-      btn.setAttribute('aria-pressed', 'false');
-      if (srEl && dict && dict.nav) srEl.textContent = dict.nav.musicOffAria;
-      return;
+  function stopMusic() {
+    isPlaying = false;
+    if (musicTimer) {
+      window.clearInterval(musicTimer);
+      musicTimer = null;
     }
+    if (musicEl) {
+      musicEl.pause();
+    }
+    if (ytFrame) {
+      sendYtCommand('pauseVideo');
+    }
+  }
+
+  function startMusic(configOrSrc, btn, dict) {
+    if (isPlaying) return;
+    const srEl = document.getElementById('music-sr-status');
+    const hintPill = document.getElementById('audio-hint-pill');
+    if (hintPill) hintPill.classList.add('is-hidden');
 
     isPlaying = true;
-    btn.setAttribute('aria-pressed', 'true');
+    if (btn) btn.setAttribute('aria-pressed', 'true');
     if (srEl && dict && dict.nav) srEl.textContent = dict.nav.musicOnAria;
 
     activeTracks = resolveTracks(configOrSrc);
@@ -249,13 +257,27 @@
     }
   }
 
+  function toggleMusic(configOrSrc, btn, dict) {
+    const srEl = document.getElementById('music-sr-status');
+    const hintPill = document.getElementById('audio-hint-pill');
+    if (hintPill) hintPill.classList.add('is-hidden');
+
+    if (isPlaying) {
+      stopMusic();
+      if (btn) btn.setAttribute('aria-pressed', 'false');
+      if (srEl && dict && dict.nav) srEl.textContent = dict.nav.musicOffAria;
+      return;
+    }
+    startMusic(configOrSrc, btn, dict);
+  }
+
   window.WeddingAnimations = {
     init() {
-      initPetals();
-      initParallax();
+      initAmbientEffects();
       observeReveals();
     },
     refreshReveals: observeReveals,
+    startMusic,
     toggleMusic,
     isMusicPlaying: () => isPlaying,
   };

@@ -3,7 +3,7 @@
   "meta": {
     "title": "Wedding Invitation — Phanna & Sreysor",
     "description": "You are warmly invited to celebrate the wedding of Phanna & Sreysor on Saturday, May 1, 2027 in Memot, Tbong Khmum, Cambodia.",
-    "ogTitle": "Wedding Invitation — Phanna & Sreysor",
+    "ogTitle": "សិរីមង្គលអាពាហ៍ពិពាហ៍ — ផាន់ណា & ស្រីស | Phanna & Sreysor",
     "ogDescription": "Saturday, May 1, 2027 • Memot District, Tbong Khmum Province, Cambodia"
   },
   "config": {
@@ -14,7 +14,8 @@
     "mapQuery": "12.037754,106.043696",
     "mapDirectionsUrl": "https://maps.app.goo.gl/rVkdpBRJugaxNgDY8",
     "mapEmbedUrl": "https://www.google.com/maps?q=12.037754,106.043696&z=16&output=embed",
-    "bankAccountNumber": "001 234 567",
+    "bankAccountUsd": "001 234 567",
+    "bankAccountKhr": "001 234 568",
     "audioSrc": "",
     "audioPlaylist": [],
     "audioRange": {
@@ -27,343 +28,203 @@
   "nav": {
     "skipToContent": "Skip to main content",
     "brand": "Phanna & Sreysor",
-    "story": "Our Story",
+    "home": "Home",
     "schedule": "Schedule",
-    "venue": "Venue",
-    "party": "Wedding Party",
+    "venue": "Location",
     "gallery": "Gallery",
-    "rsvp": "RSVP",
-    "gift": "Gifts & Wishes",
-    "faq": "FAQ",
-    "contact": "Contact",
-    "langToggle": "ខ្មែរ",
+    "khqr": "KHQR",
+    "wishes": "Wishes",
+    "langToggle": "EN",
+    "langToggleAlt": "ខ្មែរ",
     "langToggleAria": "Switch language to Khmer",
+    "musicPrompt": "Tap to play music",
     "musicOnAria": "Pause background music",
-    "musicOffAria": "Play gentle background music",
-    "musicLabel": "Music",
-    "menuOpenAria": "Open navigation menu",
-    "menuCloseAria": "Close navigation menu"
+    "musicOffAria": "Play background music",
+    "backToTopAria": "Back to top"
   },
-  "splash": {
-    "eyebrow": "You Are Warmly Invited",
-    "welcomeNote": "Wedding Invitation",
-    "openBtn": "Open Invitation",
-    "openQuietBtn": "Open Without Music",
-    "hint": "Tap above to reveal the invitation with gentle music"
+  "intro": {
+    "scratchHint": "Scratch here to reveal!",
+    "scratchFallbackBtn": "Or tap here to open",
+    "welcomeHeading": "The Wedding Celebration",
+    "saveTheDate": "Save the Date",
+    "invitePrefix": "Cordially Inviting",
+    "guestLine": "Our Honored Guests",
+    "loadingNote": "Our cherished memories are awaiting you",
+    "continueBtn": "Enter Invitation",
+    "skipBtn": "Skip"
   },
   "hero": {
-    "eyebrow": "The Wedding Celebration Of",
-    "brideName": "Phanna",
+    "eyebrow": "The Wedding Celebration",
+    "groomParentsTitle": "Parents of the Groom",
+    "groomParentsNames": "Mr. [Groom Father] & Mrs. [Groom Mother]",
+    "brideParentsTitle": "Parents of the Bride",
+    "brideParentsNames": "Mr. [Bride Father] & Mrs. [Bride Mother]",
+    "inviteHeading": "We Joyfully Invite You",
+    "invitationLine": "Together with our families, we cordially request the honor of your presence and blessings as we unite in sacred Khmer marriage.",
+    "groomLabel": "Groom",
+    "groomName": "Phanna",
     "ampersand": "&",
-    "groomName": "Sreysor",
-    "invitationLine": "Together with our families, we joyfully invite you to share in our sacred Khmer ceremony and evening celebration.",
-    "dateDisplay": "Saturday, May 1, 2027",
-    "timeDisplay": "Ceremony begins at 7:00 AM",
-    "venueDisplay": "Memot District, Tbong Khmum Province, Cambodia",
-    "portraitAlt": "Engagement portrait of Phanna and Sreysor",
-    "primaryCta": "RSVP Now",
-    "secondaryCta": "Add to Calendar",
-    "countdown": {
-      "label": "Counting down to our wedding day",
-      "days": "Days",
-      "hours": "Hours",
-      "minutes": "Minutes",
-      "seconds": "Seconds",
-      "arrived": "Our wedding day is here! Thank you for celebrating with us."
-    }
+    "brideLabel": "Bride",
+    "brideName": "Sreysor",
+    "dateMonth": "May",
+    "dateWeekday": "Saturday",
+    "dateDay": "01",
+    "dateTime": "7:00 AM",
+    "dateYear": "2027",
+    "venueDisplay": "Memot District, Tbong Khmum Province",
+    "thankYouNote": "Thank You!",
+    "portraitAlt": "Wedding portrait of Phanna and Sreysor"
   },
-  "story": {
-    "eyebrow": "Love & Heritage",
-    "title": "Our Story",
-    "subtitle": "From a quiet morning coffee by the riverfront to a lifelong promise",
-    "imageAlt": "Phanna and Sreysor smiling together in Phnom Penh",
-    "milestones": [
-      {
-        "year": "2022",
-        "title": "The First Meeting",
-        "body": "We first met at an art exhibition and morning coffee along the Chaktomuk riverfront in Phnom Penh. A simple conversation turned into hours of laughter and a deep friendship."
-      },
-      {
-        "year": "2024",
-        "title": "Sunrise at Angkor",
-        "body": "During a peaceful sunrise trip to Siem Reap, watching light touch the lotus towers of Angkor Wat, we knew we wanted to walk through life side by side."
-      },
-      {
-        "year": "2026",
-        "title": "A Traditional Blessing",
-        "body": "Surrounded by both of our families and elders, we celebrated our engagement in traditional Khmer custom and began preparing for this joyous day."
-      }
-    ]
+  "countdown": {
+    "title": "Counting Down",
+    "subtitle": "Saturday, May 1, 2027 at 7:00 AM",
+    "days": "Days",
+    "hours": "Hours",
+    "minutes": "Minutes",
+    "seconds": "Seconds",
+    "arrived": "Our wedding day is here! Thank you for celebrating with us.",
+    "calendarBtn": "Add to Your Calendar"
   },
   "schedule": {
-    "eyebrow": "Wedding Itinerary",
-    "title": "Ceremony & Reception Schedule",
-    "subtitle": "Saturday, May 1, 2027 • Join us for one or all moments of our celebration",
-    "dressCodeLabel": "Dress Code",
-    "dressCodeText": "Traditional Khmer attire or formal evening wear in gold, deep crimson, emerald, or ivory.",
+    "title": "Wedding Schedule",
+    "subtitle": "Saturday, May 1, 2027",
     "events": [
       {
         "time": "7:00 AM",
-        "title": "Groom's Procession (Hae Chomnoon)",
-        "detail": "Welcoming the groom's procession with traditional music, offerings, and family blessings.",
-        "location": "Wedding Pavilion — Memot, Tbong Khmum"
+        "title": "Groom's Procession (Hae Chomnoon) & Guest Welcome"
       },
       {
         "time": "8:30 AM",
-        "title": "Monks' Blessing & Ancestral Tribute",
-        "detail": "Sacred chanting for harmony, longevity, and auspicious beginnings.",
-        "location": "Wedding Pavilion — Memot, Tbong Khmum"
+        "title": "Ancestral Tribute & Monks' Blessing"
       },
       {
         "time": "10:00 AM",
-        "title": "Hair Cutting & Knot-Tying Ceremony",
-        "detail": "Parents, elders, and honored guests tie blessed red silk threads and toss jasmine & palm blossoms.",
-        "location": "Wedding Pavilion — Memot, Tbong Khmum"
+        "title": "Hair Cutting, Popil & Red Thread Knot-Tying"
       },
       {
         "time": "11:30 AM",
-        "title": "Traditional Family Luncheon",
-        "detail": "Midday Khmer feast shared with relatives and morning ceremony guests.",
-        "location": "Dining Pavilion"
+        "title": "Traditional Family & Guest Luncheon"
       },
       {
-        "time": "5:30 PM",
-        "title": "Evening Welcome & Portraits",
-        "detail": "Guest registration, welcome drinks, and photo moments at the lotus archway.",
-        "location": "Main Welcome Arch — Wedding Venue"
+        "time": "5:00 PM",
+        "title": "Evening Reception Welcome & Portraits"
       },
       {
         "time": "6:30 PM",
-        "title": "Dinner Banquet & Traditional Dance",
-        "detail": "Multi-course banquet followed by toasts, live band, and joyful Romvong dancing.",
-        "location": "Evening Reception Pavilion — Memot, Tbong Khmum"
+        "title": "Banquet Dinner & Traditional Dance"
       }
     ]
   },
   "venue": {
-    "eyebrow": "Location & Travel",
-    "title": "Venue & Directions",
-    "subtitle": "Memot District, Tbong Khmum Province",
-    "venueName": "Wedding Venue (Memot, Tbong Khmum)",
-    "address": "Memot District, Tbong Khmum Province, Cambodia (12°02'15.9\"N 106°02'37.3\"E)",
-    "parkingNote": "Convenient parking for cars and motorbikes is available right near the wedding venue.",
-    "directionsBtn": "Get Directions (Google Maps)",
-    "calendarBtn": "Add to Calendar (.ics)",
-    "mapTitle": "Google Map showing the wedding venue in Memot, Tbong Khmum, Cambodia",
-    "mapNote": "Tap Get Directions below to open the exact pinned location in Google Maps."
-  },
-  "party": {
-    "eyebrow": "Family & Friends",
-    "title": "Wedding Party",
-    "subtitle": "With the love and blessing of our cherished parents and dear friends",
-    "brideParentsTitle": "Parents of the Bride",
-    "brideParentsNames": "Mr. [Bride Father Name] & Mrs. [Bride Mother Name]",
-    "groomParentsTitle": "Parents of the Groom",
-    "groomParentsNames": "Mr. [Groom Father Name] & Mrs. [Groom Mother Name]",
-    "members": [
-      {
-        "role": "Maid of Honor",
-        "name": "Chandra Sok",
-        "relation": "Sister of the Bride"
-      },
-      {
-        "role": "Bridesmaid",
-        "name": "Maly Meas",
-        "relation": "Childhood Best Friend"
-      },
-      {
-        "role": "Bridesmaid",
-        "name": "Dany Keo",
-        "relation": "University Friend"
-      },
-      {
-        "role": "Best Man",
-        "name": "Dara Chea",
-        "relation": "Brother of the Groom"
-      },
-      {
-        "role": "Groomsman",
-        "name": "Ratanak Lim",
-        "relation": "Close Friend"
-      },
-      {
-        "role": "Groomsman",
-        "name": "Piseth Nhem",
-        "relation": "Colleague & Friend"
-      }
-    ]
+    "title": "Venue Location",
+    "address": "Memot District, Tbong Khmum Province, Cambodia",
+    "directionsBtn": "Open in Google Maps",
+    "mapTitle": "Google Map showing the wedding venue in Memot, Tbong Khmum, Cambodia"
   },
   "gallery": {
-    "eyebrow": "Captured Moments",
     "title": "Photo Gallery",
-    "subtitle": "Select any photo to view it up close",
-    "lightboxClose": "Close image viewer",
-    "lightboxPrev": "Previous photo",
-    "lightboxNext": "Next photo",
+    "prevAria": "Previous photo",
+    "nextAria": "Next photo",
+    "autoLabel": "Auto Scroll",
+    "scrollHint": "Swipe or scroll horizontally",
+    "lightboxClose": "Close",
     "items": [
+      {
+        "src": "images/hero/couple-hero.webp",
+        "width": 900,
+        "height": 1100,
+        "alt": "Royal Khmer traditional portrait of Phanna and Sreysor",
+        "caption": "Royal Khmer Heritage"
+      },
+      {
+        "src": "images/hero/couple-story.webp",
+        "width": 800,
+        "height": 600,
+        "alt": "Phanna and Sreysor walking hand-in-hand at Angkor",
+        "caption": "Walking Together at Angkor"
+      },
       {
         "src": "images/gallery/gallery-1.webp",
         "width": 800,
         "height": 600,
-        "alt": "Gallery photo 1 — Traditional morning Khmer wedding attire",
-        "caption": "Morning Silk & Heritage Attire"
-      },
-      {
-        "src": "images/gallery/gallery-2.webp",
-        "width": 800,
-        "height": 600,
-        "alt": "Gallery photo 2 — Engagement memories in Siem Reap",
-        "caption": "Sunrise Memories in Siem Reap"
+        "alt": "Morning Khmer ceremony attire",
+        "caption": "Morning Silk Ceremony"
       },
       {
         "src": "images/gallery/gallery-3.webp",
         "width": 800,
         "height": 600,
-        "alt": "Gallery photo 3 — Handwoven Khmer Sampot Hol and gold jewelry",
-        "caption": "Handwoven Sampot Hol & Gold"
-      },
-      {
-        "src": "images/gallery/gallery-4.webp",
-        "width": 800,
-        "height": 600,
-        "alt": "Gallery photo 4 — Lotus blossom blessing ritual",
-        "caption": "The Lotus Blessing"
+        "alt": "Handwoven Sampot Hol and gold Mkot crown",
+        "caption": "Sampot Hol & Gold Crown"
       },
       {
         "src": "images/gallery/gallery-5.webp",
         "width": 800,
         "height": 600,
-        "alt": "Gallery photo 5 — Evening reception celebration",
-        "caption": "Evening Celebration"
+        "alt": "Candid outdoor memory of Phanna and Sreysor",
+        "caption": "Our Candid Moments"
       },
       {
         "src": "images/gallery/gallery-6.webp",
         "width": 800,
         "height": 600,
-        "alt": "Gallery photo 6 — Family and close friends",
-        "caption": "Cherished Family & Friends"
+        "alt": "Close-up portrait of Phanna and Sreysor smiling",
+        "caption": "Joyful Beginning"
       }
     ]
   },
-  "rsvp": {
-    "eyebrow": "Kindly Reply",
-    "title": "RSVP",
-    "subtitle": "Your presence is the greatest gift we could ask for",
-    "deadlineNotice": "Please confirm your attendance by April 15, 2027",
-    "nameLabel": "Full Name *",
-    "namePlaceholder": "e.g. Channa Sok",
-    "attendingLabel": "Will you be attending? *",
-    "attendingYes": "Joyfully Accepts — I will attend",
-    "attendingNo": "Regretfully Declines — Celebrating from afar",
-    "guestsLabel": "Number of Guests",
-    "mealLabel": "Meal / Dietary Notes",
-    "mealPlaceholder": "e.g. Vegetarian, shellfish allergy, or none",
-    "messageLabel": "Note for the Couple",
-    "messagePlaceholder": "Leave a warm note or song request for the Romvong dance...",
-    "submitBtn": "Send RSVP",
-    "submittingBtn": "Sending...",
-    "successMsg": "Thank you! Your RSVP has been received and recorded.",
-    "demoMsg": "Form validated (demo mode): Replace YOUR_RSVP_FORM_ID in i18n/en.json & i18n/km.json with your Formspree ID to store live responses.",
-    "errorMsg": "We could not submit your RSVP right now. Please try again or reach out via the Contact section.",
-    "validationName": "Please enter your full name.",
-    "validationAttending": "Please let us know if you can attend."
+  "gratitude": {
+    "title": "Gratitude & Apology",
+    "body": "Your presence, warm prayers, and blessings are the greatest honor for both of our families. Please accept our sincere apologies in advance for any unintended oversight or if we could not deliver an invitation in person."
   },
   "gift": {
-    "eyebrow": "Gifts & Blessings",
-    "title": "Digital Gift & Guestbook",
-    "subtitle": "For loved ones joining from afar or wishing to send a traditional blessing online",
+    "title": "Digital Gift via KHQR",
+    "usdTab": "USD ($)",
+    "khrTab": "KHR (៛)",
     "qrAlt": "ABA Bank KHQR code image for wedding gifts",
-    "bankName": "ABA Bank (KHQR)",
-    "accountLabel": "Account Number:",
-    "accountHolderLabel": "Account Holder:",
+    "scanCaption": "Scan. Pay. Done.",
     "accountHolder": "PHANNA & SREYSOR",
     "copyBtn": "Copy Account Number",
-    "copiedBtn": "Copied!",
-    "note": "Your prayers, love, and presence mean the world to us."
+    "copiedBtn": "Copied!"
   },
   "wishes": {
-    "title": "Wedding Guestbook",
-    "subtitle": "Share a heartfelt blessing for Phanna & Sreysor",
+    "title": "Wedding Wishes & RSVP",
+    "endNote": "All wishes displayed",
+    "toggleRsvpBtn": "Send RSVP & Blessing",
     "nameLabel": "Your Name *",
-    "namePlaceholder": "Your name",
-    "relationLabel": "Relation (Optional)",
-    "relationPlaceholder": "e.g. Friend, Cousin, Colleague",
+    "namePlaceholder": "e.g. Channa Sok",
+    "attendingLabel": "Attendance",
+    "attendingYes": "Joyfully Accepts",
+    "attendingNo": "Unable to Attend (Sending Wishes)",
+    "guestsLabel": "Guests",
     "messageLabel": "Your Blessing *",
-    "messagePlaceholder": "Wishing you both a lifetime of joy and harmony...",
-    "submitBtn": "Post Blessing",
-    "submittingBtn": "Posting...",
-    "successMsg": "Thank you for your beautiful blessing!",
-    "demoMsg": "Blessing added below (demo mode — connect Formspree ID in i18n JSON to save permanently).",
-    "errorMsg": "Could not send your blessing. Please try again.",
-    "validationRequired": "Please enter both your name and a blessing message.",
+    "messagePlaceholder": "Write your warm wishes for Phanna & Sreysor...",
+    "submitBtn": "Submit Wish & RSVP",
+    "submittingBtn": "Sending...",
+    "successMsg": "Thank you! Your RSVP and blessing have been recorded.",
+    "demoMsg": "Added below (demo mode — connect your Formspree ID in i18n JSON to store permanently).",
+    "errorMsg": "Could not submit right now. Please try again.",
+    "validationRequired": "Please enter your name and blessing message.",
     "initialWishes": [
       {
         "name": "Chandra Sok",
-        "relation": "Sister of the Bride",
-        "message": "Wishing my dear sister and future brother-in-law endless joy, love, and harmony together!",
-        "date": "Nov 26, 2026"
+        "message": "Wishing Phanna & Sreysor endless love, harmony, and joyful years together!",
+        "date": "28-11-2026 | 09:30AM"
       },
       {
         "name": "Dara Chea",
-        "relation": "Brother of the Groom",
-        "message": "Congratulations to you both! May your marriage always shine as brightly as this celebration.",
-        "date": "Nov 27, 2026"
-      }
-    ]
-  },
-  "faq": {
-    "eyebrow": "Helpful Details",
-    "title": "Frequently Asked Questions",
-    "subtitle": "Everything you need to know for a smooth, joyful day",
-    "items": [
-      {
-        "q": "What time should guests arrive?",
-        "a": "The morning ceremony begins at 7:00 AM, and evening reception doors open at 5:30 PM. Arriving 15–20 minutes early leaves plenty of time for parking and photos."
-      },
-      {
-        "q": "Is parking available at the venue?",
-        "a": "Yes, convenient parking for cars and motorbikes is available right near the wedding venue."
-      },
-      {
-        "q": "Are children and additional family members welcome?",
-        "a": "Of course! Please include your total guest count in the RSVP form so we can arrange comfortable seating for your family."
-      },
-      {
-        "q": "Will vegetarian or dietary options be served?",
-        "a": "Yes! Kindly note any vegetarian preferences or food allergies in the RSVP form so our catering team can prepare a dedicated menu."
-      }
-    ]
-  },
-  "contact": {
-    "eyebrow": "Get In Touch",
-    "title": "Family Contacts",
-    "subtitle": "If you need assistance with directions, seating, or accommodations, feel free to reach out",
-    "phoneLabel": "Phone:",
-    "telegramLabel": "Telegram:",
-    "emailLabel": "Email:",
-    "cards": [
-      {
-        "role": "Bride's Family Coordinator",
-        "name": "Chandra Sok",
-        "phone": "+855 12 345 678",
-        "telegram": "@chandra_wedding_contact",
-        "email": "bride.family@example.com"
-      },
-      {
-        "role": "Groom's Family Coordinator",
-        "name": "Dara Chea",
-        "phone": "+855 17 890 123",
-        "telegram": "@dara_wedding_contact",
-        "email": "groom.family@example.com"
+        "message": "Congratulations to you both! May your marriage shine bright forever.",
+        "date": "28-11-2026 | 02:15PM"
       }
     ]
   },
   "footer": {
-    "quote": "\"True happiness blossoms from devotion, kindness, and walking forward together.\"",
-    "coupleNames": "Phanna & Sreysor",
-    "dateLine": "May 1, 2027 • Memot, Tbong Khmum, Cambodia",
-    "copyright": "Crafted with love for our wedding celebration.",
-    "backToTop": "Back to top"
+    "creditLabel": "Digital Wedding Invitation",
+    "coupleLine": "Phanna & Sreysor • May 1, 2027",
+    "contactLabel": "Family Contact",
+    "phoneHref": "tel:+85512345678",
+    "telegramHref": "https://t.me/chandra_wedding_contact",
+    "mapHref": "https://maps.app.goo.gl/rVkdpBRJugaxNgDY8"
   },
   "notFound": {
     "code": "404",

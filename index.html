@@ -6,7 +6,7 @@
   <title>សិរីមង្គលអាពាហ៍ពិពាហ៍ — ផាន់ណា &amp; ស្រីស</title>
   <meta name="description" content="សូមគោរពអញ្ជើញភ្ញៀវកិត្តិយសចូលរួមក្នុងពិធីមង្គលការរបស់ ផាន់ណា និង ស្រីស ថ្ងៃសៅរ៍ ទី០១ ខែឧសភា ឆ្នាំ២០២៧ នៅស្រុកមេមត់ ខេត្តត្បូងឃ្មុំ។" />
 
-  <!-- Open Graph / Social Preview (Telegram, Facebook, Messenger) -->
+  <!-- Open Graph / Social Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="សិរីមង្គលអាពាហ៍ពិពាហ៍ — ផាន់ណា &amp; ស្រីស | Phanna &amp; Sreysor" />
   <meta property="og:description" content="ថ្ងៃសៅរ៍ ទី០១ ខែឧសភា ឆ្នាំ២០២៧ • ស្រុកមេមត់ ខេត្តត្បូងឃ្មុំ" />
@@ -14,17 +14,17 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#7A1F2B" />
+  <meta name="theme-color" content="#0b1a3a" />
 
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
   <link rel="preload" as="image" href="images/hero/couple-hero.webp" fetchpriority="high" />
   <link rel="preload" as="fetch" href="i18n/km.json" crossorigin />
 
-  <!-- Google Fonts: Moul (Khmer display), Battambang (Khmer body), Cormorant Garamond & Lora (English) -->
+  <!-- Google Fonts: Moul, Battambang, Noto Sans Khmer, Great Vibes, Cormorant Garamond & Lora -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Moul&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Cormorant+Garamond:wght@600;700&family=Great+Vibes&family=Lora:wght@400;600;700&family=Moul&family=Noto+Sans+Khmer:wght@400;600;700&display=swap"
     rel="stylesheet"
   />
 
@@ -34,53 +34,17 @@
   <link rel="stylesheet" href="css/animations.css" />
 </head>
 <body id="top">
-  <!-- Reusable Khmer SVG Symbol Sprite -->
+  <!-- Reusable SVG Symbols -->
   <svg class="svg-sprite" aria-hidden="true">
     <defs>
-      <linearGradient id="khmer-gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#8A6114"/>
-        <stop offset="28%" stop-color="#E7CA79"/>
-        <stop offset="52%" stop-color="#FFF2C2"/>
-        <stop offset="76%" stop-color="#C9A24B"/>
-        <stop offset="100%" stop-color="#785210"/>
+      <linearGradient id="gold-oval-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#9e741f"/>
+        <stop offset="30%" stop-color="#f3d98b"/>
+        <stop offset="52%" stop-color="#fff4c8"/>
+        <stop offset="78%" stop-color="#d4af37"/>
+        <stop offset="100%" stop-color="#8a6114"/>
       </linearGradient>
-      <symbol id="khmer-filigree-corner" viewBox="0 0 120 120">
-        <!-- Outer notched shoulder frame -->
-        <path d="M5 118 V58 C5 48 13 42 22 39 C13 33 10 22 14 14 C22 10 33 13 39 22 C42 13 48 5 58 5 H118" fill="none" stroke="url(#khmer-gold-grad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M12 118 V62 C12 53 18 47 28 45 M118 12 H62 C53 12 47 18 45 28" fill="none" stroke="url(#khmer-gold-grad)" stroke-width="1.3" stroke-linecap="round"/>
-        <!-- Corner curling vine scrolls -->
-        <path d="M22 14 C14 4 30 1 39 9 C44 13 41 21 34 20 C29 19 29 13 33 12" fill="none" stroke="url(#khmer-gold-grad)" stroke-width="2.1" stroke-linecap="round"/>
-        <path d="M14 22 C4 14 1 30 9 39 C13 44 21 41 20 34 C19 29 13 29 12 33" fill="none" stroke="url(#khmer-gold-grad)" stroke-width="2.1" stroke-linecap="round"/>
-        <!-- Secondary outer tendrils -->
-        <path d="M46 10 C58 4 72 8 76 18 C70 15 62 15 56 20" fill="none" stroke="url(#khmer-gold-grad)" stroke-width="1.7" stroke-linecap="round"/>
-        <path d="M10 46 C4 58 8 72 18 76 C15 70 15 62 20 56" fill="none" stroke="url(#khmer-gold-grad)" stroke-width="1.7" stroke-linecap="round"/>
-        <!-- Kanok (កនក) central gilded flame-leaf cluster -->
-        <path d="M18 18 C29 21 41 31 47 47 C31 41 21 29 18 18 Z" fill="url(#khmer-gold-grad)" stroke="#6B4A0F" stroke-width="0.9"/>
-        <path d="M22 15 C34 15 47 19 54 30 C42 29 31 24 22 15 Z" fill="url(#khmer-gold-grad)" stroke="#6B4A0F" stroke-width="0.8"/>
-        <path d="M15 22 C15 34 19 47 30 54 C29 42 24 31 15 22 Z" fill="url(#khmer-gold-grad)" stroke="#6B4A0F" stroke-width="0.8"/>
-        <!-- Accent beads -->
-        <circle cx="15" cy="15" r="3" fill="url(#khmer-gold-grad)" stroke="#6B4A0F" stroke-width="0.7"/>
-        <circle cx="54" cy="11" r="1.8" fill="url(#khmer-gold-grad)"/>
-        <circle cx="11" cy="54" r="1.8" fill="url(#khmer-gold-grad)"/>
-      </symbol>
-      <symbol id="khmer-arch-crest" viewBox="0 0 220 34">
-        <path d="M4 24 H54 C74 24 88 10 110 10 C132 10 146 24 166 24 H216" fill="none" stroke="url(#khmer-gold-grad)" stroke-width="2.4" stroke-linecap="round"/>
-        <path d="M14 29 H58 C76 29 90 17 110 17 C130 17 144 29 162 29 H206" fill="none" stroke="url(#khmer-gold-grad)" stroke-width="1.2" stroke-linecap="round"/>
-        <path d="M110 3 L116 10 L110 16 L104 10 Z" fill="url(#khmer-gold-grad)" stroke="#6B4A0F" stroke-width="0.8"/>
-        <path d="M88 16 C92 10 99 9 103 13 M132 16 C128 10 121 9 117 13" fill="none" stroke="url(#khmer-gold-grad)" stroke-width="1.5" stroke-linecap="round"/>
-      </symbol>
-      <symbol id="kanok-divider" viewBox="0 0 320 40">
-        <path class="draw-stroke" d="M12 20 H116 C128 20 132 10 142 10 C150 10 154 18 160 6 C166 18 170 10 178 10 C188 10 192 20 204 20 H308" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-        <path class="draw-stroke" d="M132 28 C144 28 152 22 160 34 C168 22 176 28 188 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-        <circle cx="160" cy="20" r="3.2" fill="currentColor"/>
-        <circle cx="104" cy="20" r="2" fill="currentColor"/>
-        <circle cx="216" cy="20" r="2" fill="currentColor"/>
-      </symbol>
-      <symbol id="kanok-corner" viewBox="0 0 48 48">
-        <path class="draw-stroke" d="M4 44 V14 C4 8 8 4 14 4 H44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        <path class="draw-stroke" d="M10 34 C10 21 15 10 28 10 C22 15 18 20 18 27 C21 20 27 16 36 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-        <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
-      </symbol>
+
       <symbol id="lotus-icon" viewBox="0 0 32 32">
         <path d="M16 4 C19.2 10 19.8 16 16 22 C12.2 16 12.8 10 16 4 Z" fill="currentColor"/>
         <path d="M11.5 22.5 C6.8 19.5 5 14 6.2 8.8 C10.4 12.2 12.5 16.8 11.5 22.5 Z" fill="currentColor" opacity="0.88"/>
@@ -89,715 +53,504 @@
         <path d="M22.5 24 C26.8 23.4 29.5 20.8 30.5 16.8 C26.5 17.8 23.8 20.2 22.5 24 Z" fill="currentColor" opacity="0.72"/>
         <path d="M7 26.5 C10 25 13 24.5 16 24.5 C19 24.5 22 25 25 26.5 C22.5 28.4 19.3 29.2 16 29.2 C12.7 29.2 9.5 28.4 7 26.5 Z" fill="currentColor"/>
       </symbol>
-      <symbol id="angkor-silhouette" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMax meet">
-        <path d="M0 320 V275 H110 V245 H175 V225 H225 L235 182 L245 145 L254 110 L263 145 L273 182 L283 225 H355 V195 H415 L427 145 L438 102 L448 64 L458 102 L469 145 L481 195 H555 V168 L572 115 L586 68 L600 18 L614 68 L628 115 L645 168 V195 H719 L731 145 L742 102 L752 64 L762 102 L773 145 L785 195 H845 V225 H917 L927 182 L937 145 L946 110 L955 145 L965 182 L975 225 H1025 V245 H1090 V275 H1200 V320 Z" fill="currentColor"/>
-        <rect x="60" y="286" width="1080" height="8" fill="currentColor"/>
+
+      <symbol id="butterfly-icon" viewBox="0 0 40 28">
+        <path d="M20 14 C14 4 4 2 4 10 C4 15 11 16 18 15 C11 17 7 22 11 25 C15 27 18 21 20 16 C22 21 25 27 29 25 C33 22 29 17 22 15 C29 16 36 15 36 10 C36 2 26 4 20 14 Z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M20 6 V23" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
       </symbol>
-      <symbol id="apsara-motif" viewBox="0 0 80 56">
-        <path class="draw-stroke" d="M40 6 L44 16 L40 22 L36 16 Z M24 22 C28 14 34 12 40 22 C46 12 52 14 56 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-        <path class="draw-stroke" d="M12 36 C20 26 30 26 40 34 C50 26 60 26 68 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-        <path class="draw-stroke" d="M22 44 C30 38 36 42 40 48 C44 42 50 38 58 44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-        <circle cx="40" cy="27" r="2.5" fill="currentColor"/>
+
+      <symbol id="icon-globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M3 12h18M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18" fill="none" stroke="currentColor" stroke-width="1.6"/>
       </symbol>
-      <symbol id="naga-crest" viewBox="0 0 120 56">
-        <path class="draw-stroke" d="M60 8 C64 16 64 24 60 30 C56 24 56 16 60 8 Z" fill="none" stroke="currentColor" stroke-width="1.8"/>
-        <path class="draw-stroke" d="M60 30 C44 26 34 14 20 18 C12 20 10 28 16 33 C22 38 30 34 36 38 C42 42 50 44 60 44 C70 44 78 42 84 38 C90 34 98 38 104 33 C110 28 108 20 100 18 C86 14 76 26 60 30 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-        <path class="draw-stroke" d="M36 16 C42 10 49 12 53 20 M84 16 C78 10 71 12 67 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-        <circle cx="21" cy="25" r="1.8" fill="currentColor"/>
-        <circle cx="99" cy="25" r="1.8" fill="currentColor"/>
+
+      <symbol id="icon-music" viewBox="0 0 24 24">
+        <path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="6.5" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <circle cx="17.5" cy="16" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
       </symbol>
+
+      <symbol id="icon-home" viewBox="0 0 24 24">
+        <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      </symbol>
+
       <symbol id="icon-calendar" viewBox="0 0 24 24">
         <rect x="3" y="4" width="18" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
         <path d="M8 2v4M16 2v4M3 10h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
       </symbol>
-      <symbol id="icon-clock" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>
-        <path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-      </symbol>
+
       <symbol id="icon-pin" viewBox="0 0 24 24">
         <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.8"/>
-        <circle cx="12" cy="10" r="2.3" fill="currentColor"/>
+        <circle cx="12" cy="10" r="2.2" fill="currentColor"/>
+      </symbol>
+
+      <symbol id="icon-gallery" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <circle cx="8.5" cy="9.5" r="1.5" fill="currentColor"/>
+        <path d="m21 16-5-5-6 6-2-2-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      </symbol>
+
+      <symbol id="icon-qr" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <rect x="14" y="3" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <rect x="3" y="14" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </symbol>
+
+      <symbol id="icon-heart-msg" viewBox="0 0 24 24">
+        <path d="M4 5h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M12 14.5s-3-1.9-3-3.9a1.8 1.8 0 0 1 3-1.3 1.8 1.8 0 0 1 3 1.3c0 2-3 3.9-3 3.9z" fill="currentColor"/>
+      </symbol>
+
+      <symbol id="icon-chevrons-up" viewBox="0 0 24 24">
+        <path d="m17 11-5-5-5 5M17 18l-5-5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+
+      <symbol id="icon-pointer" viewBox="0 0 24 24">
+        <path d="M10 11V4.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V12m0-1a1.5 1.5 0 0 1 3 0v5.5a5.5 5.5 0 0 1-5.5 5.5h-1.2a5 5 0 0 1-4.1-2.2L5.4 16a1.5 1.5 0 0 1 2.2-2l2.4 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+
+      <symbol id="icon-phone" viewBox="0 0 24 24">
+        <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      </symbol>
+
+      <symbol id="icon-send" viewBox="0 0 24 24">
+        <path d="M22 2 11 13M22 2l-7 20-4-9-9-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
       </symbol>
     </defs>
   </svg>
 
-  <a class="skip-link" href="#main-content" data-i18n="nav.skipToContent"></a>
+  <a class="skip-link" href="#main" data-i18n="nav.skipToContent"></a>
 
-  <!-- Royal Khmer Welcome Splash Curtain -->
-  <div
-    id="wedding-splash"
-    class="splash-screen"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="splash-couple-title"
-  >
-    <div class="splash-curtain splash-curtain--left" aria-hidden="true">
-      <div class="hol-border splash-hol-top"></div>
-      <div class="hol-border splash-hol-bottom"></div>
-    </div>
-    <div class="splash-curtain splash-curtain--right" aria-hidden="true">
-      <div class="hol-border splash-hol-top"></div>
-      <div class="hol-border splash-hol-bottom"></div>
-    </div>
+  <!-- Ambient Floating Petals & Stars Layer -->
+  <div id="ambient-layer" class="ambient-layer" aria-hidden="true"></div>
 
-    <svg class="splash-angkor" aria-hidden="true"><use href="#angkor-silhouette"/></svg>
-
-    <button type="button" id="splash-lang-btn" class="icon-btn lang-btn splash-lang-btn">
+  <!-- Floating Top Language & Music Controls -->
+  <div class="floating-bar-top">
+    <button type="button" id="lang-toggle" class="lang-pill">
+      <svg aria-hidden="true"><use href="#icon-globe"/></svg>
       <span data-i18n="nav.langToggle"></span>
+      <span>▾</span>
       <span class="sr-only" data-i18n="nav.langToggleAria"></span>
     </button>
 
-    <div class="splash-card">
-      <svg class="khmer-filigree khmer-filigree--tl" aria-hidden="true"><use href="#khmer-filigree-corner"/></svg>
-      <svg class="khmer-filigree khmer-filigree--tr" aria-hidden="true"><use href="#khmer-filigree-corner"/></svg>
-      <svg class="khmer-filigree khmer-filigree--bl" aria-hidden="true"><use href="#khmer-filigree-corner"/></svg>
-      <svg class="khmer-filigree khmer-filigree--br" aria-hidden="true"><use href="#khmer-filigree-corner"/></svg>
-      <svg class="khmer-crest khmer-crest--top" aria-hidden="true"><use href="#khmer-arch-crest"/></svg>
-      <svg class="khmer-crest khmer-crest--bottom" aria-hidden="true"><use href="#khmer-arch-crest"/></svg>
-
-      <div class="splash-seal" aria-hidden="true">
-        <span class="splash-seal-ring"></span>
-        <svg class="splash-seal-lotus"><use href="#lotus-icon"/></svg>
-      </div>
-
-      <p class="splash-eyebrow" data-i18n="splash.eyebrow"></p>
-      <h2 id="splash-couple-title" class="splash-names">
-        <span data-i18n="hero.brideName"></span>
-        <span class="splash-amp" data-i18n="hero.ampersand"></span>
-        <span data-i18n="hero.groomName"></span>
-      </h2>
-      <div class="kanok-divider splash-divider" aria-hidden="true">
-        <svg><use href="#kanok-divider"/></svg>
-      </div>
-      <p class="splash-date" data-i18n="hero.dateDisplay"></p>
-      <p class="splash-venue" data-i18n="hero.venueDisplay"></p>
-
-      <div class="splash-actions">
-        <button type="button" id="splash-open-btn" class="btn btn--gold splash-open-btn">
-          <svg width="18" height="18" aria-hidden="true"><use href="#lotus-icon"/></svg>
-          <span data-i18n="splash.openBtn"></span>
-        </button>
-        <button type="button" id="splash-open-quiet" class="splash-quiet-btn" data-i18n="splash.openQuietBtn"></button>
-      </div>
-      <p class="splash-hint" data-i18n="splash.hint"></p>
+    <div class="audio-float">
+      <span id="audio-hint-pill" class="audio-hint-pill" data-i18n="nav.musicPrompt"></span>
+      <button type="button" id="music-toggle" class="audio-circle-btn" aria-pressed="false">
+        <svg aria-hidden="true"><use href="#icon-music"/></svg>
+        <span class="sr-only" id="music-sr-status" data-i18n="nav.musicOffAria"></span>
+      </button>
     </div>
   </div>
 
-  <!-- Top Sampot Hol Silk Border -->
-  <div class="hol-border" aria-hidden="true"></div>
+  <!-- ======================================================================
+       3-STAGE INTRO FLOW (Scratch Foil -> Welcome Splash -> Portrait Overlay)
+       ====================================================================== -->
 
-  <!-- Sticky Header & Navigation -->
-  <header class="site-header">
-    <div class="container nav-inner">
-      <a class="nav-brand" href="#top">
-        <svg class="nav-brand-icon" aria-hidden="true"><use href="#lotus-icon"/></svg>
-        <span data-i18n="nav.brand"></span>
-      </a>
+  <!-- Stage 1: Gold Foil Scratch-Off Medallion -->
+  <section id="stage-scratch" class="intro-stage" role="dialog" aria-modal="true" aria-labelledby="scratch-hint-label">
+    <div class="intro-kbach-bg" aria-hidden="true"></div>
+    <div class="scratch-stage-inner">
+      <div id="scratch-burst" class="scratch-burst" aria-hidden="true">
+        <span class="scratch-burst-halo"></span>
+      </div>
+      <div class="scratch-oval-frame">
+        <div class="scratch-oval-window">
+          <img
+            src="images/hero/couple-hero.webp"
+            width="900"
+            height="1100"
+            class="scratch-under-photo"
+            data-i18n-alt="hero.portraitAlt"
+            alt=""
+          />
+          <canvas id="scratch-canvas" class="scratch-canvas" width="214" height="286"></canvas>
+          <div id="scratch-prompt" class="scratch-prompt">
+            <svg class="scratch-hand-icon" aria-hidden="true"><use href="#icon-pointer"/></svg>
+            <p id="scratch-hint-label" class="scratch-hint-text" data-i18n="intro.scratchHint"></p>
+          </div>
+        </div>
+        <img
+          src="images/kbach-frame.png"
+          width="469"
+          height="695"
+          class="scratch-kbach-frame"
+          alt=""
+          aria-hidden="true"
+        />
+      </div>
 
-      <nav aria-label="Primary Navigation">
-        <ul class="nav-links">
-          <li><a href="#story" data-i18n="nav.story"></a></li>
-          <li><a href="#schedule" data-i18n="nav.schedule"></a></li>
-          <li><a href="#venue" data-i18n="nav.venue"></a></li>
-          <li><a href="#party" data-i18n="nav.party"></a></li>
-          <li><a href="#gallery" data-i18n="nav.gallery"></a></li>
-          <li><a href="#rsvp" data-i18n="nav.rsvp"></a></li>
-          <li><a href="#gift" data-i18n="nav.gift"></a></li>
-          <li><a href="#faq" data-i18n="nav.faq"></a></li>
-          <li><a href="#contact" data-i18n="nav.contact"></a></li>
-        </ul>
-      </nav>
+      <button type="button" id="scratch-fallback-btn" class="scratch-fallback-btn" data-i18n="intro.scratchFallbackBtn"></button>
+    </div>
+  </section>
 
-      <div class="nav-actions">
-        <button
-          type="button"
-          id="music-toggle"
-          class="icon-btn"
-          aria-pressed="false"
-        >
-          <svg class="music-lotus-icon" aria-hidden="true"><use href="#lotus-icon"/></svg>
-          <span class="music-label-text" data-i18n="nav.musicLabel"></span>
-          <span class="sr-only" id="music-sr-status" data-i18n="nav.musicOffAria"></span>
+  <!-- Stage 2: Guest Welcome Splash -->
+  <section id="stage-welcome" class="intro-stage" role="dialog" aria-modal="true" aria-labelledby="welcome-heading-el" hidden>
+    <div class="intro-kbach-bg" aria-hidden="true"></div>
+    <div class="welcome-card">
+      <h2 id="welcome-heading-el" class="welcome-title glint-text" data-i18n="intro.welcomeHeading"></h2>
+      <p class="save-date-script" data-i18n="intro.saveTheDate"></p>
+      <svg class="butterfly-motif" aria-hidden="true"><use href="#butterfly-icon"/></svg>
+
+      <div class="diamond-divider" aria-hidden="true"><span>◆</span></div>
+      <p class="section-subtitle" style="margin-bottom: 0.25rem;" data-i18n="intro.invitePrefix"></p>
+      <p class="welcome-guest-name" data-i18n="intro.guestLine"></p>
+
+      <div class="welcome-ring-loader" aria-hidden="true">
+        <svg class="ring" viewBox="0 0 64 64">
+          <circle cx="32" cy="32" r="28" fill="none" stroke="rgba(229,193,108,0.22)" stroke-width="2.5"/>
+          <circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="110 70" stroke-linecap="round"/>
+        </svg>
+        <svg class="lotus"><use href="#lotus-icon"/></svg>
+      </div>
+
+      <p class="welcome-note" data-i18n="intro.loadingNote"></p>
+      <button type="button" id="welcome-continue-btn" class="glint-button glint-button--gold" data-i18n="intro.continueBtn"></button>
+    </div>
+  </section>
+
+  <!-- Stage 3: Couple Portrait Overlay -->
+  <section id="stage-portrait" class="intro-stage portrait-stage" role="dialog" aria-modal="true" aria-label="Couple Portrait Intro" hidden>
+    <div class="portrait-stage-frame">
+      <img
+        src="images/hero/couple-hero.webp"
+        width="900"
+        height="1100"
+        class="portrait-stage-img"
+        data-i18n-alt="hero.portraitAlt"
+        alt=""
+      />
+      <button type="button" id="portrait-skip-btn" class="skip-pill-btn">
+        <span data-i18n="intro.skipBtn"></span>
+        <span>&gt;|</span>
+      </button>
+      <div class="portrait-stage-scrim">
+        <p class="save-date-script" data-i18n="intro.saveTheDate"></p>
+        <div class="diamond-divider" aria-hidden="true"><span>◆</span></div>
+        <p class="welcome-guest-name" style="margin: 0;" data-i18n="nav.brand"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       MAIN MOBILE-WIDTH ROYAL NAVY INVITATION SHELL
+       ====================================================================== -->
+  <div class="invitation-shell">
+    <main id="main">
+      <!-- 1. Hero / Formal Invitation -->
+      <section class="section hero-section" aria-labelledby="main-title">
+        <h1 id="main-title" class="hero-main-title glint-text" data-i18n="hero.eyebrow"></h1>
+        <div class="diamond-divider" aria-hidden="true"><span>◆</span></div>
+
+        <div class="parents-grid reveal">
+          <div class="parent-col">
+            <h2 data-i18n="hero.groomParentsTitle"></h2>
+            <p data-i18n="hero.groomParentsNames"></p>
+          </div>
+          <div class="parent-col">
+            <h2 data-i18n="hero.brideParentsTitle"></h2>
+            <p data-i18n="hero.brideParentsNames"></p>
+          </div>
+        </div>
+
+        <h2 class="invite-heading reveal" data-i18n="hero.inviteHeading"></h2>
+        <div class="diamond-divider reveal" aria-hidden="true"><span>◆</span></div>
+        <p class="invite-body reveal" data-i18n="hero.invitationLine"></p>
+
+        <div class="couple-lockup reveal">
+          <div>
+            <span class="couple-person-label" data-i18n="hero.groomLabel"></span>
+            <span class="couple-person-name glint-text" data-i18n="hero.groomName"></span>
+          </div>
+          <span class="couple-amp" data-i18n="hero.ampersand"></span>
+          <div>
+            <span class="couple-person-label" data-i18n="hero.brideLabel"></span>
+            <span class="couple-person-name glint-text" data-i18n="hero.brideName"></span>
+          </div>
+        </div>
+
+        <div id="date-card" class="date-card reveal">
+          <p class="date-month" data-i18n="hero.dateMonth"></p>
+          <div class="date-center-row">
+            <span class="date-wing" data-i18n="hero.dateWeekday"></span>
+            <span class="date-day-big glint-text" data-i18n="hero.dateDay"></span>
+            <span class="date-wing" data-i18n="hero.dateTime"></span>
+          </div>
+          <p class="date-year" data-i18n="hero.dateYear"></p>
+        </div>
+
+        <p class="hero-venue-line reveal" data-i18n="hero.venueDisplay"></p>
+        <p class="hero-thanks reveal" data-i18n="hero.thankYouNote"></p>
+      </section>
+
+      <!-- 2. Countdown with Circular SVG Progress Rings -->
+      <section id="countdown" class="section" aria-labelledby="countdown-title">
+        <div class="diamond-divider" aria-hidden="true"><span>◆</span></div>
+        <h2 id="countdown-title" class="section-title glint-text reveal" data-i18n="countdown.title"></h2>
+        <p class="section-subtitle reveal" data-i18n="countdown.subtitle"></p>
+
+        <div id="countdown-rings" class="countdown-rings reveal" aria-live="off">
+          <div class="ring-unit">
+            <svg class="ring-svg" viewBox="0 0 72 72">
+              <circle class="ring-track" cx="36" cy="36" r="30"/>
+              <circle id="ring-days" class="ring-progress" cx="36" cy="36" r="30" stroke-dasharray="188.5" stroke-dashoffset="0"/>
+            </svg>
+            <div class="ring-inner">
+              <span class="ring-val" id="cd-days">00</span>
+              <span class="ring-lbl" data-i18n="countdown.days"></span>
+            </div>
+          </div>
+          <span class="ring-sep" aria-hidden="true">◆</span>
+          <div class="ring-unit">
+            <svg class="ring-svg" viewBox="0 0 72 72">
+              <circle class="ring-track" cx="36" cy="36" r="30"/>
+              <circle id="ring-hours" class="ring-progress" cx="36" cy="36" r="30" stroke-dasharray="188.5" stroke-dashoffset="0"/>
+            </svg>
+            <div class="ring-inner">
+              <span class="ring-val" id="cd-hours">00</span>
+              <span class="ring-lbl" data-i18n="countdown.hours"></span>
+            </div>
+          </div>
+          <span class="ring-sep" aria-hidden="true">◆</span>
+          <div class="ring-unit">
+            <svg class="ring-svg" viewBox="0 0 72 72">
+              <circle class="ring-track" cx="36" cy="36" r="30"/>
+              <circle id="ring-minutes" class="ring-progress" cx="36" cy="36" r="30" stroke-dasharray="188.5" stroke-dashoffset="0"/>
+            </svg>
+            <div class="ring-inner">
+              <span class="ring-val" id="cd-minutes">00</span>
+              <span class="ring-lbl" data-i18n="countdown.minutes"></span>
+            </div>
+          </div>
+          <span class="ring-sep" aria-hidden="true">◆</span>
+          <div class="ring-unit">
+            <svg class="ring-svg" viewBox="0 0 72 72">
+              <circle class="ring-track" cx="36" cy="36" r="30"/>
+              <circle id="ring-seconds" class="ring-progress" cx="36" cy="36" r="30" stroke-dasharray="188.5" stroke-dashoffset="0"/>
+            </svg>
+            <div class="ring-inner">
+              <span class="ring-val" id="cd-seconds">00</span>
+              <span class="ring-lbl" data-i18n="countdown.seconds"></span>
+            </div>
+          </div>
+        </div>
+
+        <p id="countdown-arrived" class="countdown-arrived" hidden data-i18n="countdown.arrived"></p>
+
+        <button type="button" id="calendar-btn" class="glint-button reveal">
+          <svg width="16" height="16" aria-hidden="true"><use href="#icon-calendar"/></svg>
+          <span data-i18n="countdown.calendarBtn"></span>
         </button>
+      </section>
 
-        <button
-          type="button"
-          id="lang-toggle"
-          class="icon-btn lang-btn"
-        >
-          <span data-i18n="nav.langToggle"></span>
-          <span class="sr-only" data-i18n="nav.langToggleAria"></span>
-        </button>
+      <!-- 3. Event Schedule (Wavy S-Curve Timeline) -->
+      <section id="schedule" class="section" aria-labelledby="schedule-title">
+        <div class="diamond-divider" aria-hidden="true"><span>◆</span></div>
+        <h2 id="schedule-title" class="section-title glint-text reveal" data-i18n="schedule.title"></h2>
+        <p class="section-subtitle reveal" data-i18n="schedule.subtitle"></p>
 
-        <button
-          type="button"
-          id="hamburger-btn"
-          class="hamburger-btn"
-          aria-expanded="false"
-          aria-controls="mobile-menu"
-          data-i18n-aria="nav.menuOpenAria"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <div class="timeline-wrap">
+          <svg class="timeline-spine" viewBox="0 0 44 600" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M22 0 C38 60 6 120 22 180 C38 240 6 300 22 360 C38 420 6 480 22 540 C30 570 22 585 22 600" fill="none" stroke="currentColor" stroke-width="1.6"/>
           </svg>
-        </button>
-      </div>
-    </div>
+          <div id="timeline-list" class="timeline-list"></div>
+        </div>
+      </section>
 
-    <div id="mobile-menu" class="mobile-menu" hidden>
-      <ul>
-        <li><a href="#story" data-i18n="nav.story"></a></li>
-        <li><a href="#schedule" data-i18n="nav.schedule"></a></li>
-        <li><a href="#venue" data-i18n="nav.venue"></a></li>
-        <li><a href="#party" data-i18n="nav.party"></a></li>
-        <li><a href="#gallery" data-i18n="nav.gallery"></a></li>
-        <li><a href="#rsvp" data-i18n="nav.rsvp"></a></li>
-        <li><a href="#gift" data-i18n="nav.gift"></a></li>
-        <li><a href="#faq" data-i18n="nav.faq"></a></li>
-        <li><a href="#contact" data-i18n="nav.contact"></a></li>
-      </ul>
-    </div>
-  </header>
+      <!-- 4. Venue Location & Google Map -->
+      <section id="location" class="section" aria-labelledby="location-title">
+        <div class="diamond-divider" aria-hidden="true"><span>◆</span></div>
+        <h2 id="location-title" class="section-title glint-text reveal" data-i18n="venue.title"></h2>
+        <p class="section-subtitle reveal" data-i18n="venue.address"></p>
 
-  <main id="main-content">
-    <!-- 1. HERO SECTION -->
-    <section class="section hero hero-hol-frame" aria-labelledby="hero-title">
-      <div class="petals-layer" aria-hidden="true" id="petals-layer"></div>
-      <svg class="angkor-backdrop angkor-backdrop--hero" id="hero-angkor" aria-hidden="true">
-        <use href="#angkor-silhouette"/>
-      </svg>
-
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <p class="hero-eyebrow hero-animate" data-i18n="hero.eyebrow"></p>
-          <h1 id="hero-title" class="hero-names hero-animate hero-animate--delay-1">
-            <span data-i18n="hero.brideName"></span>
-            <span class="hero-amp" data-i18n="hero.ampersand"></span>
-            <span data-i18n="hero.groomName"></span>
-          </h1>
-          <p class="hero-invite hero-animate hero-animate--delay-2" data-i18n="hero.invitationLine"></p>
-
-          <div class="hero-meta hero-animate hero-animate--delay-2">
-            <p class="hero-meta-item">
-              <svg class="hero-meta-icon" aria-hidden="true"><use href="#icon-calendar"/></svg>
-              <span data-i18n="hero.dateDisplay"></span>
-            </p>
-            <p class="hero-meta-item">
-              <svg class="hero-meta-icon" aria-hidden="true"><use href="#icon-clock"/></svg>
-              <span data-i18n="hero.timeDisplay"></span>
-            </p>
-            <p class="hero-meta-item">
-              <svg class="hero-meta-icon" aria-hidden="true"><use href="#icon-pin"/></svg>
-              <span data-i18n="hero.venueDisplay"></span>
-            </p>
-          </div>
-
-          <div class="hero-actions hero-animate hero-animate--delay-3">
-            <a class="btn btn--primary" href="#rsvp" data-i18n="hero.primaryCta"></a>
-            <button type="button" id="hero-calendar-btn" class="btn btn--secondary">
-              <svg width="18" height="18" aria-hidden="true"><use href="#icon-calendar"/></svg>
-              <span data-i18n="hero.secondaryCta"></span>
-            </button>
-          </div>
-
-          <!-- Countdown Timer -->
-          <div class="countdown-wrap hero-animate hero-animate--delay-3" aria-live="off">
-            <p class="countdown-label" data-i18n="hero.countdown.label"></p>
-            <div id="countdown-grid" class="countdown-grid">
-              <div class="countdown-unit">
-                <span class="countdown-value" id="cd-days">00</span>
-                <span class="countdown-name" data-i18n="hero.countdown.days"></span>
-              </div>
-              <div class="countdown-unit">
-                <span class="countdown-value" id="cd-hours">00</span>
-                <span class="countdown-name" data-i18n="hero.countdown.hours"></span>
-              </div>
-              <div class="countdown-unit">
-                <span class="countdown-value" id="cd-minutes">00</span>
-                <span class="countdown-name" data-i18n="hero.countdown.minutes"></span>
-              </div>
-              <div class="countdown-unit">
-                <span class="countdown-value" id="cd-seconds">00</span>
-                <span class="countdown-name" data-i18n="hero.countdown.seconds"></span>
-              </div>
-            </div>
-            <p id="countdown-arrived" class="countdown-arrived" hidden data-i18n="hero.countdown.arrived"></p>
-          </div>
+        <div class="map-card reveal">
+          <iframe
+            id="venue-map-iframe"
+            src="about:blank"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+            data-i18n-title="venue.mapTitle"
+            title="Wedding venue map"
+          ></iframe>
         </div>
 
-        <div class="hero-portrait-frame khmer-photo-frame khmer-photo-frame--royal hero-animate hero-animate--delay-2">
-          <div class="khmer-photo-stage">
-            <img
-              src="images/hero/couple-hero.webp"
-              width="900"
-              height="1100"
-              fetchpriority="high"
-              data-i18n-alt="hero.portraitAlt"
-              alt=""
-            />
-            <div class="khmer-frame-overlay" aria-hidden="true">
-              <svg class="khmer-filigree khmer-filigree--tl"><use href="#khmer-filigree-corner"/></svg>
-              <svg class="khmer-filigree khmer-filigree--tr"><use href="#khmer-filigree-corner"/></svg>
-              <svg class="khmer-filigree khmer-filigree--bl"><use href="#khmer-filigree-corner"/></svg>
-              <svg class="khmer-filigree khmer-filigree--br"><use href="#khmer-filigree-corner"/></svg>
-              <svg class="khmer-crest khmer-crest--top"><use href="#khmer-arch-crest"/></svg>
-              <svg class="khmer-crest khmer-crest--bottom"><use href="#khmer-arch-crest"/></svg>
-            </div>
-          </div>
+        <a
+          id="directions-link"
+          class="glint-button reveal"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg width="16" height="16" aria-hidden="true"><use href="#icon-pin"/></svg>
+          <span data-i18n="venue.directionsBtn"></span>
+        </a>
+      </section>
+
+      <!-- 5. Horizontal Scroll & Auto-Play Photo Gallery -->
+      <section id="gallery" class="section" aria-labelledby="gallery-title">
+        <div class="diamond-divider" aria-hidden="true"><span>◆</span></div>
+        <h2 id="gallery-title" class="section-title glint-text reveal" data-i18n="gallery.title"></h2>
+        <p class="gallery-hint reveal" data-i18n="gallery.scrollHint"></p>
+
+        <div class="coverflow reveal">
+          <div id="coverflow-track" class="coverflow-track" tabindex="0" aria-label="Photo gallery carousel"></div>
         </div>
-      </div>
-    </section>
 
-    <!-- Hero Bottom Sampot Hol Silk Border -->
-    <div class="hol-border" aria-hidden="true"></div>
+        <div class="coverflow-controls">
+          <button type="button" id="gallery-prev" class="circle-arrow-btn" data-i18n-aria="gallery.prevAria">‹</button>
+          <span id="gallery-counter" class="coverflow-counter">1 / 6</span>
+          <button type="button" id="gallery-next" class="circle-arrow-btn" data-i18n-aria="gallery.nextAria">›</button>
+          <button type="button" id="gallery-auto-btn" class="auto-scroll-btn" aria-pressed="true">
+            <span class="auto-dot" aria-hidden="true"></span>
+            <span data-i18n="gallery.autoLabel"></span>
+          </button>
+        </div>
+      </section>
 
-    <!-- 2. OUR STORY -->
-    <section id="story" class="section" aria-labelledby="story-title">
-      <svg class="lotus-bg-accent lotus-bg-accent--left" aria-hidden="true"><use href="#lotus-icon"/></svg>
-      <div class="container">
-        <header class="section-header reveal">
-          <div class="section-motif-badge kbach-draw" aria-hidden="true">
-            <svg width="80" height="56"><use href="#apsara-motif"/></svg>
-          </div>
-          <p class="section-eyebrow">
-            <svg class="lotus-bullet" aria-hidden="true"><use href="#lotus-icon"/></svg>
-            <span data-i18n="story.eyebrow"></span>
+      <!-- 6. Gratitude & Apology -->
+      <section id="gratitude" class="section" aria-labelledby="gratitude-title">
+        <div class="diamond-divider" aria-hidden="true"><span>◆</span></div>
+        <h2 id="gratitude-title" class="section-title glint-text reveal" data-i18n="gratitude.title"></h2>
+        <p class="gratitude-body reveal" data-i18n="gratitude.body"></p>
+      </section>
+
+      <!-- 7. Digital Gift / KHQR -->
+      <section id="khqr" class="section" aria-labelledby="khqr-title">
+        <div class="diamond-divider" aria-hidden="true"><span>◆</span></div>
+        <h2 id="khqr-title" class="section-title glint-text reveal" data-i18n="gift.title"></h2>
+
+        <div class="currency-tabs reveal" role="tablist">
+          <button type="button" id="tab-usd" class="currency-tab is-active" role="tab" aria-selected="true" data-i18n="gift.usdTab"></button>
+          <button type="button" id="tab-khr" class="currency-tab" role="tab" aria-selected="false" data-i18n="gift.khrTab"></button>
+        </div>
+
+        <div class="khqr-white-card reveal">
+          <img
+            src="images/qr/aba-qr.webp"
+            width="600"
+            height="600"
+            loading="lazy"
+            data-i18n-alt="gift.qrAlt"
+            alt=""
+          />
+          <p class="khqr-scan-label" data-i18n="gift.scanCaption"></p>
+          <p class="khqr-account-meta">
+            <strong data-i18n="gift.accountHolder"></strong> • <span id="bank-account-num"></span>
           </p>
-          <h2 id="story-title" class="section-title" data-i18n="story.title"></h2>
-          <div class="kanok-divider kbach-draw" aria-hidden="true">
-            <svg><use href="#kanok-divider"/></svg>
-          </div>
-          <p class="section-subtitle" data-i18n="story.subtitle"></p>
-        </header>
-
-        <div class="story-layout">
-          <div class="story-photo-card khmer-photo-frame khmer-photo-frame--royal reveal">
-            <div class="khmer-photo-stage">
-              <img
-                src="images/hero/couple-story.webp"
-                width="800"
-                height="600"
-                loading="lazy"
-                data-i18n-alt="story.imageAlt"
-                alt=""
-              />
-              <div class="khmer-frame-overlay" aria-hidden="true">
-                <svg class="khmer-filigree khmer-filigree--tl"><use href="#khmer-filigree-corner"/></svg>
-                <svg class="khmer-filigree khmer-filigree--tr"><use href="#khmer-filigree-corner"/></svg>
-                <svg class="khmer-filigree khmer-filigree--bl"><use href="#khmer-filigree-corner"/></svg>
-                <svg class="khmer-filigree khmer-filigree--br"><use href="#khmer-filigree-corner"/></svg>
-                <svg class="khmer-crest khmer-crest--top"><use href="#khmer-arch-crest"/></svg>
-                <svg class="khmer-crest khmer-crest--bottom"><use href="#khmer-arch-crest"/></svg>
-              </div>
-            </div>
-          </div>
-
-          <div id="story-milestones" class="story-timeline"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. SCHEDULE (Gold-Framed Invitation Style) -->
-    <section id="schedule" class="section section--alt" aria-labelledby="schedule-title">
-      <div class="container">
-        <div class="invitation-frame has-kanok-corners">
-          <svg class="kanok-corner kanok-corner--tl kbach-draw" aria-hidden="true"><use href="#kanok-corner"/></svg>
-          <svg class="kanok-corner kanok-corner--tr kbach-draw" aria-hidden="true"><use href="#kanok-corner"/></svg>
-          <svg class="kanok-corner kanok-corner--bl kbach-draw" aria-hidden="true"><use href="#kanok-corner"/></svg>
-          <svg class="kanok-corner kanok-corner--br kbach-draw" aria-hidden="true"><use href="#kanok-corner"/></svg>
-
-          <header class="section-header reveal">
-            <p class="section-eyebrow">
-              <svg class="lotus-bullet" aria-hidden="true"><use href="#lotus-icon"/></svg>
-              <span data-i18n="schedule.eyebrow"></span>
-            </p>
-            <h2 id="schedule-title" class="section-title" data-i18n="schedule.title"></h2>
-            <div class="kanok-divider kbach-draw" aria-hidden="true">
-              <svg><use href="#kanok-divider"/></svg>
-            </div>
-            <p class="section-subtitle" data-i18n="schedule.subtitle"></p>
-          </header>
-
-          <div id="schedule-grid" class="schedule-grid"></div>
-
-          <div class="dress-code-banner reveal">
-            <strong data-i18n="schedule.dressCodeLabel"></strong>:
-            <span data-i18n="schedule.dressCodeText"></span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. VENUE & MAP -->
-    <section id="venue" class="section" aria-labelledby="venue-title">
-      <div class="container">
-        <header class="section-header reveal">
-          <p class="section-eyebrow">
-            <svg class="lotus-bullet" aria-hidden="true"><use href="#lotus-icon"/></svg>
-            <span data-i18n="venue.eyebrow"></span>
-          </p>
-          <h2 id="venue-title" class="section-title" data-i18n="venue.title"></h2>
-          <div class="kanok-divider kbach-draw" aria-hidden="true">
-            <svg><use href="#kanok-divider"/></svg>
-          </div>
-          <p class="section-subtitle" data-i18n="venue.subtitle"></p>
-        </header>
-
-        <div class="venue-grid">
-          <div class="venue-card has-kanok-corners card-lift reveal">
-            <svg class="kanok-corner kanok-corner--tr kbach-draw" aria-hidden="true"><use href="#kanok-corner"/></svg>
-            <div>
-              <h3 data-i18n="venue.venueName"></h3>
-              <p data-i18n="venue.address"></p>
-              <p data-i18n="venue.mapNote"></p>
-              <p data-i18n="venue.parkingNote"></p>
-            </div>
-
-            <div class="venue-actions">
-              <a
-                id="directions-link"
-                class="btn btn--primary"
-                href="#"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-i18n="venue.directionsBtn"
-              ></a>
-              <button type="button" id="venue-calendar-btn" class="btn btn--secondary" data-i18n="venue.calendarBtn"></button>
-            </div>
-          </div>
-
-          <div class="map-frame reveal">
-            <iframe
-              id="venue-map-iframe"
-              src="about:blank"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-              allowfullscreen
-              data-i18n-title="venue.mapTitle"
-              title="Wedding venue map"
-            ></iframe>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. WEDDING PARTY (With Naga Motif) -->
-    <section id="party" class="section section--alt" aria-labelledby="party-title">
-      <svg class="lotus-bg-accent lotus-bg-accent--right" aria-hidden="true"><use href="#lotus-icon"/></svg>
-      <div class="container">
-        <header class="section-header reveal">
-          <div class="naga-crest-wrap kbach-draw" aria-hidden="true">
-            <svg><use href="#naga-crest"/></svg>
-          </div>
-          <p class="section-eyebrow">
-            <svg class="lotus-bullet" aria-hidden="true"><use href="#lotus-icon"/></svg>
-            <span data-i18n="party.eyebrow"></span>
-          </p>
-          <h2 id="party-title" class="section-title" data-i18n="party.title"></h2>
-          <div class="kanok-divider kbach-draw" aria-hidden="true">
-            <svg><use href="#kanok-divider"/></svg>
-          </div>
-          <p class="section-subtitle" data-i18n="party.subtitle"></p>
-        </header>
-
-        <div class="parents-grid">
-          <div class="parent-card has-kanok-corners card-lift reveal">
-            <svg class="kanok-corner kanok-corner--tl kbach-draw" aria-hidden="true"><use href="#kanok-corner"/></svg>
-            <svg class="kanok-corner kanok-corner--tr kbach-draw" aria-hidden="true"><use href="#kanok-corner"/></svg>
-            <h3 data-i18n="party.brideParentsTitle"></h3>
-            <p data-i18n="party.brideParentsNames"></p>
-          </div>
-
-          <div class="parent-card has-kanok-corners card-lift reveal">
-            <svg class="kanok-corner kanok-corner--tl kbach-draw" aria-hidden="true"><use href="#kanok-corner"/></svg>
-            <svg class="kanok-corner kanok-corner--tr kbach-draw" aria-hidden="true"><use href="#kanok-corner"/></svg>
-            <h3 data-i18n="party.groomParentsTitle"></h3>
-            <p data-i18n="party.groomParentsNames"></p>
-          </div>
         </div>
 
-        <div id="party-grid" class="party-grid"></div>
-      </div>
-    </section>
+        <button type="button" id="copy-account-btn" class="glint-button reveal" data-i18n="gift.copyBtn"></button>
+      </section>
 
-    <!-- 6. GALLERY -->
-    <section id="gallery" class="section" aria-labelledby="gallery-title">
-      <div class="container">
-        <header class="section-header reveal">
-          <p class="section-eyebrow">
-            <svg class="lotus-bullet" aria-hidden="true"><use href="#lotus-icon"/></svg>
-            <span data-i18n="gallery.eyebrow"></span>
-          </p>
-          <h2 id="gallery-title" class="section-title" data-i18n="gallery.title"></h2>
-          <div class="kanok-divider kbach-draw" aria-hidden="true">
-            <svg><use href="#kanok-divider"/></svg>
-          </div>
-          <p class="section-subtitle" data-i18n="gallery.subtitle"></p>
-        </header>
+      <!-- 8. Guestbook Wishes & RSVP -->
+      <section id="messages" class="section" aria-labelledby="wishes-title">
+        <div class="diamond-divider" aria-hidden="true"><span>◆</span></div>
+        <h2 id="wishes-title" class="section-title glint-text reveal" data-i18n="wishes.title"></h2>
 
-        <div id="gallery-grid" class="gallery-grid"></div>
-      </div>
-    </section>
+        <div id="wishes-list" class="wishes-scroll-box reveal" aria-live="polite"></div>
+        <p class="wishes-end-note" data-i18n="wishes.endNote"></p>
 
-    <!-- 7. RSVP (Gold-Framed Invitation Style) -->
-    <section id="rsvp" class="section section--crimson" aria-labelledby="rsvp-title">
-      <div class="container">
-        <header class="section-header reveal">
-          <p class="section-eyebrow">
-            <svg class="lotus-bullet" aria-hidden="true"><use href="#lotus-icon"/></svg>
-            <span data-i18n="rsvp.eyebrow"></span>
-          </p>
-          <h2 id="rsvp-title" class="section-title" data-i18n="rsvp.title"></h2>
-          <div class="kanok-divider kbach-draw" aria-hidden="true">
-            <svg><use href="#kanok-divider"/></svg>
-          </div>
-          <p class="section-subtitle" data-i18n="rsvp.subtitle"></p>
-        </header>
-
-        <div class="invitation-frame invitation-frame--dark has-kanok-corners reveal">
-          <svg class="kanok-corner kanok-corner--tl kbach-draw" aria-hidden="true"><use href="#kanok-corner"/></svg>
-          <svg class="kanok-corner kanok-corner--tr kbach-draw" aria-hidden="true"><use href="#kanok-corner"/></svg>
-          <svg class="kanok-corner kanok-corner--bl kbach-draw" aria-hidden="true"><use href="#kanok-corner"/></svg>
-          <svg class="kanok-corner kanok-corner--br kbach-draw" aria-hidden="true"><use href="#kanok-corner"/></svg>
-
-          <p class="section-eyebrow" data-i18n="rsvp.deadlineNotice"></p>
-
-          <form id="rsvp-form" class="form-grid" name="wedding-rsvp" method="POST" novalidate>
+        <div class="rsvp-panel reveal">
+          <form id="wishes-form" class="form-grid" name="wedding-wishes" method="POST" novalidate>
             <div class="form-field">
-              <label for="rsvp-name" data-i18n="rsvp.nameLabel"></label>
-              <input
-                id="rsvp-name"
-                name="name"
-                type="text"
-                class="form-input"
-                required
-                data-i18n-placeholder="rsvp.namePlaceholder"
-              />
+              <label for="wish-name" data-i18n="wishes.nameLabel"></label>
+              <input id="wish-name" name="name" type="text" class="form-input" required data-i18n-placeholder="wishes.namePlaceholder" />
             </div>
-
-            <fieldset class="form-fieldset">
-              <legend class="form-legend" data-i18n="rsvp.attendingLabel"></legend>
-              <div class="radio-group">
-                <label class="radio-option">
-                  <input type="radio" name="attending" value="yes" required />
-                  <span data-i18n="rsvp.attendingYes"></span>
-                </label>
-                <label class="radio-option">
-                  <input type="radio" name="attending" value="no" />
-                  <span data-i18n="rsvp.attendingNo"></span>
-                </label>
-              </div>
-            </fieldset>
 
             <div class="form-field">
-              <label for="rsvp-guests" data-i18n="rsvp.guestsLabel"></label>
-              <select id="rsvp-guests" name="guestCount" class="form-select">
-                <option value="1">1</option>
-                <option value="2">2</option>
-                <option value="3">3</option>
-                <option value="4">4</option>
-                <option value="5">5</option>
+              <label for="wish-attending" data-i18n="wishes.attendingLabel"></label>
+              <select id="wish-attending" name="attending" class="form-select">
+                <option value="yes" data-i18n="wishes.attendingYes"></option>
+                <option value="no" data-i18n="wishes.attendingNo"></option>
               </select>
             </div>
 
             <div class="form-field">
-              <label for="rsvp-meal" data-i18n="rsvp.mealLabel"></label>
-              <input
-                id="rsvp-meal"
-                name="mealNotes"
-                type="text"
-                class="form-input"
-                data-i18n-placeholder="rsvp.mealPlaceholder"
-              />
+              <label for="wish-guests" data-i18n="wishes.guestsLabel"></label>
+              <select id="wish-guests" name="guestCount" class="form-select">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+              </select>
             </div>
 
             <div class="form-field">
-              <label for="rsvp-message" data-i18n="rsvp.messageLabel"></label>
-              <textarea
-                id="rsvp-message"
-                name="message"
-                rows="3"
-                class="form-textarea"
-                data-i18n-placeholder="rsvp.messagePlaceholder"
-              ></textarea>
+              <label for="wish-message" data-i18n="wishes.messageLabel"></label>
+              <textarea id="wish-message" name="message" rows="3" class="form-textarea" required data-i18n-placeholder="wishes.messagePlaceholder"></textarea>
             </div>
 
-            <button type="submit" id="rsvp-submit" class="btn btn--primary" data-i18n="rsvp.submitBtn"></button>
-            <p id="rsvp-status" class="form-status" role="status" aria-live="polite"></p>
+            <button type="submit" id="wishes-submit" class="glint-button glint-button--gold" data-i18n="wishes.submitBtn"></button>
+            <p id="wishes-status" class="form-status" role="status" aria-live="polite"></p>
           </form>
         </div>
+      </section>
+    </main>
+
+    <!-- 9. Footer -->
+    <footer class="site-footer">
+      <div class="diamond-divider" aria-hidden="true"><span>✦</span></div>
+      <p class="section-subtitle" style="margin-bottom: 0.4rem;" data-i18n="footer.creditLabel"></p>
+
+      <div class="footer-credit-pill">
+        <p class="footer-couple" data-i18n="footer.coupleLine"></p>
       </div>
-    </section>
 
-    <!-- 8. DIGITAL GIFT & GUESTBOOK WISHES -->
-    <section id="gift" class="section" aria-labelledby="gift-title">
-      <div class="container">
-        <header class="section-header reveal">
-          <p class="section-eyebrow">
-            <svg class="lotus-bullet" aria-hidden="true"><use href="#lotus-icon"/></svg>
-            <span data-i18n="gift.eyebrow"></span>
-          </p>
-          <h2 id="gift-title" class="section-title" data-i18n="gift.title"></h2>
-          <div class="kanok-divider kbach-draw" aria-hidden="true">
-            <svg><use href="#kanok-divider"/></svg>
-          </div>
-          <p class="section-subtitle" data-i18n="gift.subtitle"></p>
-        </header>
-
-        <div class="gift-wishes-grid">
-          <!-- Gift QR Card -->
-          <div class="gift-card has-kanok-corners card-lift reveal">
-            <svg class="kanok-corner kanok-corner--tl kbach-draw" aria-hidden="true"><use href="#kanok-corner"/></svg>
-            <svg class="kanok-corner kanok-corner--tr kbach-draw" aria-hidden="true"><use href="#kanok-corner"/></svg>
-            <h3 data-i18n="gift.bankName"></h3>
-            <div class="qr-frame">
-              <img
-                src="images/qr/aba-qr.webp"
-                width="600"
-                height="600"
-                loading="lazy"
-                data-i18n-alt="gift.qrAlt"
-                alt=""
-              />
-            </div>
-
-            <div class="account-box">
-              <span data-i18n="gift.accountLabel"></span>
-              <p class="account-number" id="bank-account-num"></p>
-              <p>
-                <span data-i18n="gift.accountHolderLabel"></span>
-                <strong data-i18n="gift.accountHolder"></strong>
-              </p>
-            </div>
-
-            <button type="button" id="copy-account-btn" class="btn btn--gold" data-i18n="gift.copyBtn"></button>
-            <p class="section-subtitle" style="margin-top: 1rem;" data-i18n="gift.note"></p>
-          </div>
-
-          <!-- Guestbook / Wishes Card -->
-          <div class="wishes-card has-kanok-corners reveal">
-            <svg class="kanok-corner kanok-corner--tr kbach-draw" aria-hidden="true"><use href="#kanok-corner"/></svg>
-            <h3 data-i18n="wishes.title"></h3>
-            <p class="section-subtitle" style="margin-bottom: 1.25rem;" data-i18n="wishes.subtitle"></p>
-
-            <form id="wishes-form" class="form-grid" name="wedding-wishes" method="POST" novalidate>
-              <div class="form-field">
-                <label for="wish-name" data-i18n="wishes.nameLabel"></label>
-                <input
-                  id="wish-name"
-                  name="name"
-                  type="text"
-                  class="form-input"
-                  required
-                  data-i18n-placeholder="wishes.namePlaceholder"
-                />
-              </div>
-
-              <div class="form-field">
-                <label for="wish-relation" data-i18n="wishes.relationLabel"></label>
-                <input
-                  id="wish-relation"
-                  name="relation"
-                  type="text"
-                  class="form-input"
-                  data-i18n-placeholder="wishes.relationPlaceholder"
-                />
-              </div>
-
-              <div class="form-field">
-                <label for="wish-message" data-i18n="wishes.messageLabel"></label>
-                <textarea
-                  id="wish-message"
-                  name="message"
-                  rows="3"
-                  class="form-textarea"
-                  required
-                  data-i18n-placeholder="wishes.messagePlaceholder"
-                ></textarea>
-              </div>
-
-              <button type="submit" id="wishes-submit" class="btn btn--primary" data-i18n="wishes.submitBtn"></button>
-              <p id="wishes-status" class="form-status" role="status" aria-live="polite"></p>
-            </form>
-
-            <div id="wishes-list" class="wishes-list" aria-live="polite"></div>
-          </div>
-        </div>
+      <p class="section-subtitle" style="margin-bottom: 0.35rem;" data-i18n="footer.contactLabel"></p>
+      <div class="footer-social-row">
+        <a id="footer-phone" class="social-circle" href="tel:+85512345678" aria-label="Phone">
+          <svg aria-hidden="true"><use href="#icon-phone"/></svg>
+        </a>
+        <a id="footer-telegram" class="social-circle" href="https://t.me/chandra_wedding_contact" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+          <svg aria-hidden="true"><use href="#icon-send"/></svg>
+        </a>
+        <a id="footer-map" class="social-circle" href="https://maps.app.goo.gl/rVkdpBRJugaxNgDY8" target="_blank" rel="noopener noreferrer" aria-label="Google Maps">
+          <svg aria-hidden="true"><use href="#icon-pin"/></svg>
+        </a>
       </div>
-    </section>
 
-    <!-- 9. FAQ -->
-    <section id="faq" class="section section--alt" aria-labelledby="faq-title">
-      <div class="container">
-        <header class="section-header reveal">
-          <p class="section-eyebrow">
-            <svg class="lotus-bullet" aria-hidden="true"><use href="#lotus-icon"/></svg>
-            <span data-i18n="faq.eyebrow"></span>
-          </p>
-          <h2 id="faq-title" class="section-title" data-i18n="faq.title"></h2>
-          <div class="kanok-divider kbach-draw" aria-hidden="true">
-            <svg><use href="#kanok-divider"/></svg>
-          </div>
-          <p class="section-subtitle" data-i18n="faq.subtitle"></p>
-        </header>
+      <p class="diamond-divider" style="margin-top: 0.75rem;" aria-hidden="true"><span>✦ ◆ ✦</span></p>
+    </footer>
+  </div>
 
-        <div id="faq-list" class="faq-list"></div>
-      </div>
-    </section>
+  <!-- Floating Bottom Pill Dock Nav & Scroll-to-Top -->
+  <div class="bottom-dock-wrap">
+    <nav class="bottom-dock" aria-label="Section Navigation">
+      <a class="dock-link is-active" href="#main" data-section="main" data-i18n-aria="nav.home">
+        <svg aria-hidden="true"><use href="#icon-home"/></svg>
+      </a>
+      <a class="dock-link" href="#schedule" data-section="schedule" data-i18n-aria="nav.schedule">
+        <svg aria-hidden="true"><use href="#icon-calendar"/></svg>
+      </a>
+      <a class="dock-link" href="#location" data-section="location" data-i18n-aria="nav.venue">
+        <svg aria-hidden="true"><use href="#icon-pin"/></svg>
+      </a>
+      <a class="dock-link" href="#gallery" data-section="gallery" data-i18n-aria="nav.gallery">
+        <svg aria-hidden="true"><use href="#icon-gallery"/></svg>
+      </a>
+      <a class="dock-link" href="#khqr" data-section="khqr" data-i18n-aria="nav.khqr">
+        <svg aria-hidden="true"><use href="#icon-qr"/></svg>
+      </a>
+      <a class="dock-link" href="#messages" data-section="messages" data-i18n-aria="nav.wishes">
+        <svg aria-hidden="true"><use href="#icon-heart-msg"/></svg>
+      </a>
+    </nav>
 
-    <!-- 10. CONTACT -->
-    <section id="contact" class="section" aria-labelledby="contact-title">
-      <div class="container">
-        <header class="section-header reveal">
-          <p class="section-eyebrow">
-            <svg class="lotus-bullet" aria-hidden="true"><use href="#lotus-icon"/></svg>
-            <span data-i18n="contact.eyebrow"></span>
-          </p>
-          <h2 id="contact-title" class="section-title" data-i18n="contact.title"></h2>
-          <div class="kanok-divider kbach-draw" aria-hidden="true">
-            <svg><use href="#kanok-divider"/></svg>
-          </div>
-          <p class="section-subtitle" data-i18n="contact.subtitle"></p>
-        </header>
-
-        <div id="contact-grid" class="contact-grid"></div>
-      </div>
-    </section>
-  </main>
-
-  <!-- 11. FOOTER -->
-  <footer class="site-footer">
-    <svg class="angkor-backdrop angkor-backdrop--footer" aria-hidden="true">
-      <use href="#angkor-silhouette"/>
-    </svg>
-    <div class="container footer-inner">
-      <p class="footer-quote" data-i18n="footer.quote"></p>
-      <p class="footer-names" data-i18n="footer.coupleNames"></p>
-      <p class="footer-date" data-i18n="footer.dateLine"></p>
-      <p class="footer-copy" data-i18n="footer.copyright"></p>
-      <a class="footer-top-link" href="#top" data-i18n="footer.backToTop"></a>
-    </div>
-  </footer>
-
-  <!-- Bottom Sampot Hol Silk Border -->
-  <div class="hol-border" aria-hidden="true"></div>
+    <button type="button" id="scroll-top-btn" class="scroll-top-btn" data-i18n-aria="nav.backToTopAria">
+      <svg aria-hidden="true"><use href="#icon-chevrons-up"/></svg>
+    </button>
+  </div>
 
   <!-- Gallery Lightbox Modal -->
-  <div
-    id="lightbox"
-    class="lightbox"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="lightbox-caption"
-    hidden
-  >
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
     <div class="lightbox-dialog">
       <img id="lightbox-img" class="lightbox-img" src="" alt="" />
       <p id="lightbox-caption" class="lightbox-caption"></p>
       <div class="lightbox-controls">
-        <button type="button" id="lightbox-prev" class="lightbox-btn" data-i18n="gallery.lightboxPrev"></button>
-        <button type="button" id="lightbox-close" class="lightbox-btn" data-i18n="gallery.lightboxClose"></button>
-        <button type="button" id="lightbox-next" class="lightbox-btn" data-i18n="gallery.lightboxNext"></button>
+        <button type="button" id="lightbox-prev" class="circle-arrow-btn" data-i18n-aria="gallery.prevAria">‹</button>
+        <button type="button" id="lightbox-close" class="glint-button" data-i18n="gallery.lightboxClose"></button>
+        <button type="button" id="lightbox-next" class="circle-arrow-btn" data-i18n-aria="gallery.nextAria">›</button>
       </div>
     </div>
   </div>

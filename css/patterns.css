@@ -1,508 +1,434 @@
 /* ==========================================================================
-   Khmer Patterns (ក្បាច់ខ្មែរ) — SVG Symbols, Silk Borders & Gold Invitation Frames
+   Khmer Patterns, Gold Glint Effects, Dividers & 3-Stage Intro Overlays
    ========================================================================== */
 
-/* 1. Repeating Khmer Silk-Pattern Border (Sampot Hol / សំពត់ហូល) */
-.hol-border {
-  width: 100%;
-  height: 18px;
-  color: var(--color-gold);
-  background-color: var(--color-crimson-dark);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='18' viewBox='0 0 36 18'%3E%3Crect width='36' height='18' fill='%2354121C'/%3E%3Cpath d='M18 1 L26 9 L18 17 L10 9 Z' fill='none' stroke='%23C9A24B' stroke-width='1.3'/%3E%3Cpath d='M18 4.5 L22.5 9 L18 13.5 L13.5 9 Z' fill='%23C9A24B' opacity='0.75'/%3E%3Cpath d='M0 9 L6 3 L6 15 Z M36 9 L30 3 L30 15 Z' fill='%231B4332' stroke='%23C9A24B' stroke-width='0.8'/%3E%3Ccircle cx='9' cy='3' r='1.1' fill='%23E8CF8A'/%3E%3Ccircle cx='27' cy='3' r='1.1' fill='%23E8CF8A'/%3E%3Ccircle cx='9' cy='15' r='1.1' fill='%23E8CF8A'/%3E%3Ccircle cx='27' cy='15' r='1.1' fill='%23E8CF8A'/%3E%3C/svg%3E");
-  background-repeat: repeat-x;
-  background-size: 36px 18px;
-  border-top: 1px solid rgba(232, 207, 138, 0.65);
-  border-bottom: 1px solid rgba(232, 207, 138, 0.65);
-}
-
-.hero-hol-frame {
-  position: relative;
-}
-
-/* 2. Kanok (កនក) Flame Divider */
-.kanok-divider {
+/* Hairline Gold Divider with Centered Diamond ◆ / ✦ */
+.diamond-divider {
   display: flex;
-  justify-content: center;
   align-items: center;
-  margin-inline: auto;
-  margin-bottom: var(--space-4);
-  color: var(--color-gold);
+  justify-content: center;
+  gap: 0.75rem;
+  width: min(260px, 78%);
+  margin: 0.45rem auto 0.9rem;
+  color: var(--color-gold-champagne);
 }
 
-.kanok-divider svg {
-  width: min(300px, 82%);
-  height: 38px;
+.diamond-divider::before,
+.diamond-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-gold-champagne), transparent);
 }
 
-.section--crimson .kanok-divider {
-  color: var(--color-gold-light);
+.diamond-divider span {
+  font-size: 0.72rem;
+  line-height: 1;
 }
 
-/* 3. Corner Kanok Ornaments on Cards */
-.has-kanok-corners {
+/* Glint Metallic Gold Text (extra vertical box prevents Khmer Moul diacritic clipping) */
+.glint-text {
+  background: linear-gradient(
+    110deg,
+    #c89d3c 0%,
+    #f3d98b 30%,
+    #fff6d1 50%,
+    #e5c16c 70%,
+    #c89d3c 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-block: 0.28em;
+  margin-block: -0.22em;
+  line-height: 1.85;
+}
+
+/* Beveled Navy & Gold Glint Button */
+.glint-button {
   position: relative;
-}
-
-.kanok-corner {
-  position: absolute;
-  width: 34px;
-  height: 34px;
-  color: var(--color-gold);
-  pointer-events: none;
-  opacity: 0.9;
-}
-
-.kanok-corner--tl {
-  top: 8px;
-  left: 8px;
-}
-
-.kanok-corner--tr {
-  top: 8px;
-  right: 8px;
-  transform: scaleX(-1);
-}
-
-.kanok-corner--bl {
-  bottom: 8px;
-  left: 8px;
-  transform: scaleY(-1);
-}
-
-.kanok-corner--br {
-  bottom: 8px;
-  right: 8px;
-  transform: scale(-1);
-}
-
-/* 4. Gold-Framed Invitation Card (Schedule & RSVP) */
-.invitation-frame {
-  position: relative;
-  padding: clamp(1.5rem, 4vw, 3rem);
-  background: linear-gradient(180deg, #fffdf8 0%, #fbf3e1 100%);
-  border: 2px solid var(--color-gold);
-  border-radius: var(--radius-lg);
-  box-shadow:
-    inset 0 0 0 6px var(--color-ivory-surface),
-    inset 0 0 0 7.5px rgba(201, 162, 75, 0.55),
-    var(--shadow-elevated);
-}
-
-.invitation-frame--dark {
-  color: var(--color-ink);
-  max-width: 720px;
-  margin-inline: auto;
-}
-
-/* 5. Angkor Wat Silhouette (Hero & Footer) */
-.angkor-backdrop {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  transform: translateX(-50%);
-  width: min(1150px, 120%);
-  height: auto;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.angkor-backdrop--hero {
-  color: var(--color-crimson);
-  opacity: 0.065;
-}
-
-.angkor-backdrop--footer {
-  color: var(--color-gold);
-  opacity: 0.14;
-  bottom: -6px;
-}
-
-/* 6. Apsara & Naga Motifs (Our Story & Wedding Party) */
-.section-motif-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 64px;
-  height: 44px;
-  margin-bottom: var(--space-2);
-  color: var(--color-gold-dark);
-}
-
-.naga-crest-wrap {
-  display: flex;
-  justify-content: center;
-  margin-bottom: var(--space-3);
-  color: var(--color-gold-dark);
-}
-
-.naga-crest-wrap svg {
-  width: 112px;
-  height: 52px;
-}
-
-/* 7. Subtle Lotus Background Accents */
-.lotus-bg-accent {
-  position: absolute;
-  width: 180px;
-  height: 180px;
-  color: var(--color-gold);
-  opacity: 0.08;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.lotus-bg-accent--left {
-  top: 2.5rem;
-  left: -3.5rem;
-}
-
-.lotus-bg-accent--right {
-  bottom: 2.5rem;
-  right: -3.5rem;
-}
-
-/* 8. Animated Music Lotus Icon */
-.music-lotus-icon {
-  transition: transform var(--duration-fast) ease;
-}
-
-.icon-btn[aria-pressed="true"] {
-  background: var(--color-accent);
-  border-color: var(--color-gold);
-  color: var(--color-ivory);
-}
-
-/* 9. Ornate Khmer Gold Filigree Photo Frames */
-.khmer-photo-frame {
-  position: relative;
-  padding: 12px;
-  background: linear-gradient(145deg, #fffdf8 0%, #f5e6c4 50%, #fffdf8 100%);
-  border: 2px solid var(--color-gold);
-  box-shadow:
-    inset 0 0 0 1px rgba(122, 31, 43, 0.16),
-    var(--shadow-card);
-}
-
-.khmer-photo-frame.hero-portrait-frame {
-  padding: 14px;
-  box-shadow:
-    inset 0 0 0 1px rgba(122, 31, 43, 0.18),
-    var(--shadow-elevated);
-}
-
-.khmer-photo-frame.gallery-card {
-  padding: 10px 10px 0;
-}
-
-.khmer-photo-stage {
-  position: relative;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0.7rem 1.75rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--color-gold-champagne);
+  background: linear-gradient(180deg, #132c61 0%, #091736 100%);
+  color: var(--color-cream);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
   overflow: hidden;
-  border-radius: var(--radius-sm);
-  border: 1.5px solid rgba(201, 162, 75, 0.85);
-  box-shadow: inset 0 0 18px rgba(44, 24, 20, 0.22);
+  box-shadow:
+    inset 0 0 0 2px rgba(229, 193, 108, 0.25),
+    0 10px 24px rgba(0, 0, 0, 0.4);
+  transition: transform 200ms var(--ease-elegant), box-shadow 200ms ease;
 }
 
-.khmer-photo-stage img {
-  display: block;
-  width: 100%;
+.glint-button:hover {
+  transform: translateY(-2px);
+  color: var(--color-cream);
+  box-shadow:
+    inset 0 0 0 2px rgba(243, 217, 139, 0.45),
+    0 14px 30px rgba(0, 0, 0, 0.52);
 }
 
-.khmer-frame-overlay {
-  position: absolute;
-  inset: 4px;
-  pointer-events: none;
-  z-index: 3;
-  border: 1px solid rgba(232, 207, 138, 0.55);
-  border-radius: calc(var(--radius-sm) - 2px);
+.glint-button--gold {
+  background: linear-gradient(135deg, #d7b25d 0%, #f3d98b 50%, #c69a3b 100%);
+  color: var(--color-navy-deep);
+  border-color: var(--color-cream);
 }
 
-.khmer-filigree {
-  position: absolute;
-  width: 58px;
-  height: 58px;
-  filter: drop-shadow(0 1px 2px rgba(44, 24, 20, 0.45));
+.glint-button--gold:hover {
+  color: var(--color-navy-deep);
 }
 
-.khmer-photo-frame--royal .khmer-filigree {
-  width: clamp(54px, 14%, 76px);
-  height: clamp(54px, 14%, 76px);
-}
-
-.khmer-photo-frame--gallery .khmer-filigree {
-  width: 48px;
-  height: 48px;
-}
-
-.khmer-filigree--tl {
-  top: -1px;
-  left: -1px;
-}
-
-.khmer-filigree--tr {
-  top: -1px;
-  right: -1px;
-  transform: scaleX(-1);
-}
-
-.khmer-filigree--bl {
-  bottom: -1px;
-  left: -1px;
-  transform: scaleY(-1);
-}
-
-.khmer-filigree--br {
-  bottom: -1px;
-  right: -1px;
-  transform: scale(-1);
-}
-
-.khmer-crest {
-  position: absolute;
+/* Ambient Petals & Sparkle Stars Layer */
+.ambient-layer {
+  position: fixed;
+  top: 0;
+  bottom: 0;
   left: 50%;
-  width: min(56%, 185px);
-  height: 26px;
-  filter: drop-shadow(0 1px 2px rgba(44, 24, 20, 0.45));
-}
-
-.khmer-crest--top {
-  top: -2px;
   transform: translateX(-50%);
-}
-
-.khmer-crest--bottom {
-  bottom: -2px;
-  transform: translateX(-50%) scaleY(-1);
-}
-
-.gallery-card .gallery-caption {
-  padding: var(--space-3) var(--space-2);
-  background: transparent;
-  text-align: center;
-}
-
-/* 10. Royal Khmer Welcome Splash Curtain */
-body.splash-locked {
+  width: min(100%, var(--shell-max));
+  pointer-events: none;
   overflow: hidden;
+  z-index: 35;
+  perspective: 700px;
 }
 
-.splash-screen {
+.rose-petal {
+  position: absolute;
+  top: -8%;
+  width: 18px;
+  height: 22px;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.twinkle-star {
+  position: absolute;
+  color: var(--color-cream);
+  opacity: 0;
+  filter: drop-shadow(0 0 6px var(--color-gold-glow));
+  will-change: transform, opacity;
+}
+
+/* ==========================================================================
+   3-Stage Intro Overlay Flow (#intro-flow)
+   ========================================================================== */
+.intro-stage {
   position: fixed;
   inset: 0;
-  z-index: 3000;
+  z-index: 60;
   display: grid;
   place-items: center;
-  padding: var(--space-4);
-  overflow: hidden;
+  padding: 1rem;
+  background-color: var(--color-navy);
+  transition: opacity 550ms var(--ease-elegant), transform 550ms var(--ease-elegant);
 }
 
-.splash-screen[hidden] {
+.intro-stage[hidden] {
   display: none;
 }
 
-.splash-curtain {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 50.5%;
-  background:
-    radial-gradient(circle at 50% 45%, rgba(201, 162, 75, 0.14), transparent 62%),
-    linear-gradient(165deg, var(--color-crimson) 0%, var(--color-crimson-dark) 75%, #370b12 100%);
-  will-change: transform;
-  transition: transform 880ms var(--ease-elegant);
-}
-
-.splash-curtain--left {
-  left: 0;
-  border-right: 1px solid rgba(232, 207, 138, 0.45);
-}
-
-.splash-curtain--right {
-  right: 0;
-  border-left: 1px solid rgba(232, 207, 138, 0.45);
-}
-
-.splash-hol-top,
-.splash-hol-bottom {
-  position: absolute;
-  left: 0;
-  right: 0;
-}
-
-.splash-hol-top {
-  top: 0;
-}
-
-.splash-hol-bottom {
-  bottom: 0;
-}
-
-.splash-angkor {
-  position: absolute;
-  left: 50%;
-  bottom: 14px;
-  transform: translateX(-50%);
-  width: min(1100px, 130%);
-  height: auto;
-  color: var(--color-gold);
-  opacity: 0.12;
+.intro-stage.is-exiting {
+  opacity: 0;
+  transform: scale(1.06);
   pointer-events: none;
-  transition: opacity 420ms ease;
 }
 
-.splash-lang-btn {
+.intro-kbach-bg {
   position: absolute;
-  top: 28px;
-  right: 16px;
-  z-index: 5;
-  border-color: var(--color-gold-light);
-  transition: opacity 320ms ease;
+  inset: 0;
+  background-image: url("../images/kbach-pattern.png");
+  background-size: 162px 162px;
+  background-position: center center;
+  -webkit-mask-image: radial-gradient(75% 60% at 50% 46%, transparent 34%, rgba(0, 0, 0, 0.72) 100%);
+  mask-image: radial-gradient(75% 60% at 50% 46%, transparent 34%, rgba(0, 0, 0, 0.72) 100%);
+  pointer-events: none;
 }
 
-.splash-card {
+/* Stage 1: Gold Foil Scratch-Off Oval Medallion */
+.scratch-oval-frame {
   position: relative;
-  z-index: 4;
-  width: min(500px, 100%);
-  padding: clamp(2rem, 5vw, 3rem) clamp(1.35rem, 4vw, 2.5rem);
+  width: min(288px, 82vw);
+  aspect-ratio: 469 / 695;
+  margin-inline: auto;
+}
+
+.scratch-kbach-frame {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 16px 36px rgba(0, 0, 0, 0.55));
+}
+
+.scratch-oval-window {
+  position: absolute;
+  top: 50.9%;
+  left: 50.1%;
+  transform: translate(-50%, -50%);
+  width: 73.5%;
+  height: 66.5%;
+  z-index: 2;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.45);
+  background: var(--color-navy-deep);
+}
+
+.scratch-under-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.scratch-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+  transition: opacity 420ms ease, transform 420ms ease;
+}
+
+.scratch-canvas:active {
+  cursor: grabbing;
+}
+
+.scratch-canvas.is-cleared {
+  opacity: 0;
+  transform: scale(1.35);
+  pointer-events: none;
+}
+
+.scratch-prompt {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  pointer-events: none;
   text-align: center;
-  color: var(--color-ivory);
-  background: linear-gradient(180deg, rgba(84, 18, 28, 0.94) 0%, rgba(55, 11, 18, 0.97) 100%);
-  border: 2px solid var(--color-gold);
-  border-radius: var(--radius-lg);
-  box-shadow:
-    inset 0 0 0 6px rgba(201, 162, 75, 0.22),
-    0 28px 70px rgba(0, 0, 0, 0.55);
-  will-change: transform, opacity;
-  transition: transform 550ms var(--ease-elegant), opacity 480ms ease;
+  padding: 1rem;
+  transition: opacity 280ms ease;
 }
 
-.splash-card .khmer-filigree {
-  width: clamp(48px, 13vw, 66px);
-  height: clamp(48px, 13vw, 66px);
+.scratch-prompt.is-hidden {
+  opacity: 0;
 }
 
-.splash-seal {
+.scratch-hand-icon {
+  width: 38px;
+  height: 38px;
+  color: #ffffff;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.65));
+}
+
+.scratch-hint-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+}
+
+.scratch-stage-inner {
   position: relative;
-  width: 78px;
-  height: 78px;
-  margin: 0 auto var(--space-3);
+  z-index: 2;
+  text-align: center;
+  min-height: 452px;
+}
+
+.scratch-oval-frame {
+  transition: transform 620ms var(--ease-elegant), filter 620ms ease;
+}
+
+#stage-scratch.is-revealed .scratch-oval-frame {
+  transform: scale(1.07);
+  filter: drop-shadow(0 0 32px rgba(243, 217, 139, 0.55));
+}
+
+.scratch-burst {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.scratch-burst-halo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 240px;
+  height: 320px;
+  border-radius: 50%;
+  border: 2px solid var(--color-gold-light);
+  box-shadow: 0 0 38px rgba(243, 217, 139, 0.75), inset 0 0 28px rgba(243, 217, 139, 0.35);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.72);
+}
+
+.burst-particle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.scratch-fallback-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  margin-top: 0.85rem;
+  background: transparent;
+  border: 0;
+  color: var(--color-gold-light);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+html:not(.i18n-ready) .invitation-shell {
+  opacity: 0;
+}
+
+/* Stage 2: Guest Welcome Splash */
+.welcome-card {
+  position: relative;
+  z-index: 2;
+  width: min(400px, 100%);
+  text-align: center;
+  padding: 1.5rem 1rem;
+}
+
+.welcome-title {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 4.8vw, 1.7rem);
+  line-height: 1.85;
+  color: var(--color-gold-light);
+}
+
+.save-date-script {
+  margin: 0;
+  font-family: var(--font-script);
+  font-size: 2.3rem;
+  line-height: 1.15;
+  color: var(--color-gold-champagne);
+}
+
+.butterfly-motif {
+  width: 34px;
+  height: 24px;
+  margin: 0.15rem auto 0.6rem;
+  color: var(--color-gold-light);
+}
+
+.welcome-guest-name {
+  margin: 0.5rem 0 1.4rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--color-cream);
+  text-shadow: 0 0 18px rgba(229, 193, 108, 0.48);
+}
+
+.welcome-ring-loader {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 0.9rem;
   display: grid;
   place-items: center;
 }
 
-.splash-seal-ring {
+.welcome-ring-loader svg.ring {
   position: absolute;
   inset: 0;
-  border-radius: 50%;
-  border: 1.5px dashed var(--color-gold-light);
-  box-shadow: 0 0 24px rgba(201, 162, 75, 0.35);
-}
-
-.splash-seal-lotus {
-  width: 38px;
-  height: 38px;
+  width: 100%;
+  height: 100%;
   color: var(--color-gold-light);
 }
 
-.splash-eyebrow {
-  margin: 0 0 var(--space-2);
-  font-size: var(--text-xs);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-gold-light);
-  font-weight: 700;
+.welcome-ring-loader svg.lotus {
+  width: 28px;
+  height: 28px;
+  color: var(--color-gold-champagne);
 }
 
-.splash-names {
-  margin: 0 0 var(--space-2);
-  font-family: var(--font-display);
-  font-size: clamp(1.9rem, 6vw, 2.85rem);
-  font-weight: 400;
-  line-height: 1.3;
+.welcome-note {
+  margin: 0 0 1.35rem;
+  font-size: 0.86rem;
   color: var(--color-ivory);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: baseline;
-  gap: 0.35em;
 }
 
-.splash-amp {
-  font-family: var(--font-en-display);
-  font-style: italic;
-  color: var(--color-gold-light);
+/* Stage 3: Full-Height Couple Portrait Intro Overlay */
+.portrait-stage {
+  padding: 0;
+  background: rgba(7, 18, 42, 0.96);
 }
 
-.splash-divider {
-  margin-bottom: var(--space-3);
-  color: var(--color-gold-light);
+.portrait-stage-frame {
+  position: relative;
+  width: min(100%, var(--shell-max));
+  height: 100vh;
+  overflow: hidden;
 }
 
-.splash-date {
-  margin: 0 0 var(--space-1);
-  font-weight: 700;
-  color: var(--color-gold-light);
+.portrait-stage-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
 }
 
-.splash-venue {
-  margin: 0 0 var(--space-5);
-  font-size: var(--text-sm);
-  color: rgba(251, 246, 234, 0.88);
-}
-
-.splash-actions {
+.portrait-stage-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11, 26, 58, 0.25) 0%, transparent 40%, rgba(11, 26, 58, 0.92) 94%);
   display: flex;
   flex-direction: column;
+  justify-content: flex-end;
   align-items: center;
-  gap: var(--space-2);
+  padding: 2rem 1.25rem 3rem;
+  text-align: center;
 }
 
-.splash-open-btn {
-  min-width: 210px;
-  font-size: var(--text-base);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
-}
-
-.splash-quiet-btn {
-  background: transparent;
-  border: 0;
-  padding: var(--space-2) var(--space-3);
-  color: rgba(251, 246, 234, 0.85);
+.skip-pill-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(11, 26, 58, 0.72);
+  backdrop-filter: blur(10px);
+  color: #ffffff;
   font-family: var(--font-body);
-  font-size: var(--text-xs);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  font-size: 0.8rem;
+  font-weight: 700;
   cursor: pointer;
-}
-
-.splash-quiet-btn:hover {
-  color: var(--color-gold-light);
-}
-
-.splash-hint {
-  margin: var(--space-2) 0 0;
-  font-size: 0.78rem;
-  color: rgba(232, 207, 138, 0.78);
-}
-
-/* Curtain Opening State */
-.splash-screen.is-opening {
-  pointer-events: none;
-}
-
-.splash-screen.is-opening .splash-card {
-  opacity: 0;
-  transform: scale(1.06);
-}
-
-.splash-screen.is-opening .splash-angkor,
-.splash-screen.is-opening .splash-lang-btn {
-  opacity: 0;
-}
-
-.splash-screen.is-opening .splash-curtain--left {
-  transform: translate3d(-102%, 0, 0);
-}
-
-.splash-screen.is-opening .splash-curtain--right {
-  transform: translate3d(102%, 0, 0);
 }

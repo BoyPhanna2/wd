@@ -1,12 +1,20 @@
 /* ==========================================================================
-   Main Application Logic — Rendering, Countdown, .ics Calendar, Gallery, Forms
+   Main Application — 3-Stage Intro, Circular Countdown, S-Timeline,
+   3D Coverflow Gallery, KHQR Tabs, Wishes/RSVP Form & Floating Dock
    ========================================================================== */
 
 (function () {
+  const RING_CIRCUMFERENCE = 188.5;
   let countdownInterval = null;
-  let lastCountdown = { days: null, hours: null, minutes: null, seconds: null };
+  let coverflowIndex = 0;
+  let autoScrollEnabled = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let autoScrollTimer = null;
+  let isGalleryVisible = false;
+  let isGalleryInteracting = false;
+  let didDragGallery = false;
   let lightboxIndex = 0;
   let lastFocusedTrigger = null;
+  let activeCurrency = 'usd';
   const submittedWishes = [];
 
   function escapeHtml(str) {
@@ -18,61 +26,255 @@
       .replace(/'/g, '&#39;');
   }
 
-  function createKanokCorner(posClass) {
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('class', `kanok-corner ${posClass} kbach-draw`);
-    svg.setAttribute('aria-hidden', 'true');
-    const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
-    use.setAttribute('href', '#kanok-corner');
-    svg.appendChild(use);
-    return svg;
-  }
+  /* ------------------------------------------------------------------------
+     3-Stage Intro Reveal Flow (Scratch Foil -> Welcome Splash -> Portrait)
+     ------------------------------------------------------------------------ */
+  function initIntroFlow() {
+    const stageScratch = document.getElementById('stage-scratch');
+    const stageWelcome = document.getElementById('stage-welcome');
+    const stagePortrait = document.getElementById('stage-portrait');
+    const canvas = document.getElementById('scratch-canvas');
+    const promptEl = document.getElementById('scratch-prompt');
+    const fallbackBtn = document.getElementById('scratch-fallback-btn');
+    const continueBtn = document.getElementById('welcome-continue-btn');
+    const skipBtn = document.getElementById('portrait-skip-btn');
 
-  function renderStory(dict) {
-    const container = document.getElementById('story-milestones');
-    if (!container || !dict.story) return;
-    container.innerHTML = '';
+    if (!stageScratch || !stageWelcome || !stagePortrait || !canvas) return;
 
-    dict.story.milestones.forEach((item, idx) => {
-      const card = document.createElement('article');
-      card.className = 'story-item card-lift reveal';
-      card.style.setProperty('--reveal-delay', `${idx * 90}ms`);
+    document.body.classList.add('intro-locked');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let currentStage = 1;
+    let welcomeTimer = null;
+    let portraitTimer = null;
 
-      card.innerHTML = `
-        <div class="story-year">
-          <svg class="lotus-bullet" aria-hidden="true"><use href="#lotus-icon"/></svg>
-          <span>${escapeHtml(item.year)}</span>
-        </div>
-        <h3>${escapeHtml(item.title)}</h3>
-        <p>${escapeHtml(item.body)}</p>
-      `;
-      container.appendChild(card);
+    function triggerAudioOnGesture() {
+      const musicBtn = document.getElementById('music-toggle');
+      const dict = window.WeddingI18n.getDict();
+      if (window.WeddingAnimations && !window.WeddingAnimations.isMusicPlaying()) {
+        window.WeddingAnimations.startMusic(dict?.config || {}, musicBtn, dict);
+      }
+    }
+
+    function paintGoldFoil() {
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      if (!ctx) return;
+      const w = canvas.width;
+      const h = canvas.height;
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, '#9e741f');
+      grad.addColorStop(0.28, '#e5c16c');
+      grad.addColorStop(0.52, '#fff0b3');
+      grad.addColorStop(0.76, '#d4af37');
+      grad.addColorStop(1, '#8a6114');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Brushed metallic foil texture speckles
+      for (let i = 0; i < 900; i += 1) {
+        const x = (i * 97) % w;
+        const y = (i * 53) % h;
+        ctx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.16)' : 'rgba(90,60,10,0.12)';
+        ctx.fillRect(x, y, 2, 1);
+      }
+    }
+
+    function spawnScratchBurst() {
+      const burst = document.getElementById('scratch-burst');
+      if (!burst || reduced) return;
+      const count = 18;
+      for (let i = 0; i < count; i += 1) {
+        const angle = (Math.PI * 2 * i) / count + (i % 2 === 0 ? 0.12 : -0.12);
+        const dist = 115 + (i % 4) * 32;
+        const bx = Math.round(Math.cos(angle) * dist);
+        const by = Math.round(Math.sin(angle) * dist);
+        const isStar = i % 2 === 0;
+
+        const el = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        el.setAttribute('viewBox', '0 0 24 24');
+        el.setAttribute('class', 'burst-particle');
+        const sz = isStar ? 18 : 16;
+        el.style.width = `${sz}px`;
+        el.style.height = `${sz}px`;
+        el.style.color = isStar ? '#fff3d2' : '#f9d0d9';
+        el.style.setProperty('--bx', `${bx}px`);
+        el.style.setProperty('--by', `${by}px`);
+        el.style.setProperty('--brot', `${(i % 2 === 0 ? 1 : -1) * (140 + i * 12)}deg`);
+        el.style.setProperty('--bdur', `${750 + (i % 3) * 140}ms`);
+        el.innerHTML = isStar
+          ? '<path d="M12 1 L14.5 9.5 L23 12 L14.5 14.5 L12 23 L9.5 14.5 L1 12 L9.5 9.5 Z" fill="currentColor"/>'
+          : '<path d="M12 2 C19 6 22 14 18 22 C14 27 8 26 5 20 C2 13 6 5 12 2 Z" fill="currentColor"/>';
+        burst.appendChild(el);
+      }
+    }
+
+    function finishIntro() {
+      if (currentStage >= 4) return;
+      currentStage = 4;
+      window.clearTimeout(welcomeTimer);
+      window.clearTimeout(portraitTimer);
+      stagePortrait.classList.add('is-exiting');
+      stageWelcome.hidden = true;
+      stageScratch.hidden = true;
+      document.body.classList.remove('intro-locked');
+      document.getElementById('main')?.classList.add('is-entering');
+      window.setTimeout(() => {
+        stagePortrait.hidden = true;
+        document.getElementById('main-title')?.focus({ preventScroll: true });
+      }, reduced ? 80 : 520);
+    }
+
+    function goToPortraitStage() {
+      if (currentStage >= 3) return;
+      currentStage = 3;
+      window.clearTimeout(welcomeTimer);
+      stageWelcome.classList.add('is-exiting');
+      stagePortrait.hidden = false;
+      window.setTimeout(() => {
+        stageWelcome.hidden = true;
+      }, reduced ? 60 : 380);
+
+      portraitTimer = window.setTimeout(finishIntro, reduced ? 400 : 1450);
+    }
+
+    function goToWelcomeStage() {
+      if (currentStage >= 2) return;
+      currentStage = 2;
+      triggerAudioOnGesture();
+      canvas.classList.add('is-cleared');
+      if (promptEl) promptEl.classList.add('is-hidden');
+      stageScratch.classList.add('is-revealed');
+      spawnScratchBurst();
+
+      window.setTimeout(() => {
+        stageScratch.classList.add('is-exiting');
+        stageWelcome.hidden = false;
+        window.setTimeout(() => {
+          stageScratch.hidden = true;
+        }, reduced ? 60 : 420);
+      }, reduced ? 40 : 620);
+
+      welcomeTimer = window.setTimeout(goToPortraitStage, reduced ? 400 : 1750);
+    }
+
+    paintGoldFoil();
+
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    let scratching = false;
+    let strokeCount = 0;
+    let lastPt = null;
+    let totalDragDist = 0;
+
+    function isEnoughScratched() {
+      if (!ctx) return false;
+      const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      let cleared = 0;
+      let sampled = 0;
+      for (let i = 3; i < pixels.length; i += 4 * 16) {
+        sampled += 1;
+        if (pixels[i] < 64) cleared += 1;
+      }
+      return sampled > 0 && cleared / sampled >= 0.12;
+    }
+
+    function scratchAt(clientX, clientY) {
+      if (!ctx || currentStage !== 1) return;
+      const rect = canvas.getBoundingClientRect();
+      const x = ((clientX - rect.left) / rect.width) * canvas.width;
+      const y = ((clientY - rect.top) / rect.height) * canvas.height;
+
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 72;
+
+      if (lastPt) {
+        totalDragDist += Math.hypot(x - lastPt.x, y - lastPt.y);
+        ctx.beginPath();
+        ctx.moveTo(lastPt.x, lastPt.y);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+      } else {
+        ctx.beginPath();
+        ctx.arc(x, y, 36, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      lastPt = { x, y };
+
+      strokeCount += 1;
+      if (promptEl && !promptEl.classList.contains('is-hidden')) {
+        promptEl.classList.add('is-hidden');
+      }
+
+      if (strokeCount % 3 === 0 && isEnoughScratched()) {
+        goToWelcomeStage();
+      }
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      scratching = true;
+      lastPt = null;
+      totalDragDist = 0;
+      triggerAudioOnGesture();
+      canvas.setPointerCapture?.(e.pointerId);
+      scratchAt(e.clientX, e.clientY);
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (scratching) scratchAt(e.clientX, e.clientY);
+    });
+
+    window.addEventListener('pointerup', () => {
+      if (!scratching) return;
+      scratching = false;
+      lastPt = null;
+      // Reveal immediately after a quick swipe or simple tap
+      if (currentStage === 1 && (totalDragDist < 8 || isEnoughScratched())) {
+        goToWelcomeStage();
+      }
+    });
+
+    fallbackBtn?.addEventListener('click', () => {
+      triggerAudioOnGesture();
+      finishIntro();
+    });
+    continueBtn?.addEventListener('click', finishIntro);
+    stageWelcome.addEventListener('click', finishIntro);
+    stagePortrait.addEventListener('click', finishIntro);
+    skipBtn?.addEventListener('click', finishIntro);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && currentStage < 4) {
+        finishIntro();
+      }
     });
   }
 
-  function renderSchedule(dict) {
-    const container = document.getElementById('schedule-grid');
+  /* ------------------------------------------------------------------------
+     Section Renderers
+     ------------------------------------------------------------------------ */
+  function renderTimeline(dict) {
+    const container = document.getElementById('timeline-list');
     if (!container || !dict.schedule) return;
     container.innerHTML = '';
 
     dict.schedule.events.forEach((ev, idx) => {
-      const card = document.createElement('article');
-      card.className = 'schedule-item card-lift reveal';
-      card.style.setProperty('--reveal-delay', `${idx * 70}ms`);
+      const side = idx % 2 === 0 ? 'left' : 'right';
+      const row = document.createElement('div');
+      row.className = `timeline-row timeline-row--${side} reveal`;
 
+      const card = document.createElement('article');
+      card.className = 'timeline-card';
       card.innerHTML = `
-        <span class="schedule-time">
-          <svg width="14" height="14" aria-hidden="true"><use href="#icon-clock"/></svg>
-          ${escapeHtml(ev.time)}
-        </span>
-        <h3>${escapeHtml(ev.title)}</h3>
-        <p>${escapeHtml(ev.detail)}</p>
-        <span class="schedule-location">
-          <svg width="14" height="14" aria-hidden="true"><use href="#icon-pin"/></svg>
-          ${escapeHtml(ev.location)}
-        </span>
+        <span class="timeline-time">${escapeHtml(ev.time)}</span>
+        <p class="timeline-title">${escapeHtml(ev.title)}</p>
       `;
-      container.appendChild(card);
+
+      const dot = document.createElement('span');
+      dot.className = 'timeline-dot';
+      dot.setAttribute('aria-hidden', 'true');
+
+      row.append(card, dot);
+      container.appendChild(row);
     });
   }
 
@@ -89,223 +291,209 @@
     }
   }
 
-  function renderParty(dict) {
-    const container = document.getElementById('party-grid');
-    if (!container || !dict.party) return;
-    container.innerHTML = '';
-
-    dict.party.members.forEach((member, idx) => {
-      const card = document.createElement('article');
-      card.className = 'party-card has-kanok-corners card-lift reveal';
-      card.style.setProperty('--reveal-delay', `${idx * 70}ms`);
-      card.appendChild(createKanokCorner('kanok-corner--tl'));
-      card.appendChild(createKanokCorner('kanok-corner--tr'));
-
-      const role = document.createElement('p');
-      role.className = 'party-role';
-      role.textContent = member.role;
-
-      const name = document.createElement('h3');
-      name.textContent = member.name;
-
-      const rel = document.createElement('p');
-      rel.className = 'party-relation';
-      rel.textContent = member.relation;
-
-      card.append(role, name, rel);
-      container.appendChild(card);
-    });
-  }
-
-  function createKhmerFrameOverlay(includeCrest) {
-    const overlay = document.createElement('div');
-    overlay.className = 'khmer-frame-overlay';
-    overlay.setAttribute('aria-hidden', 'true');
-
-    ['tl', 'tr', 'bl', 'br'].forEach((pos) => {
-      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      svg.setAttribute('class', `khmer-filigree khmer-filigree--${pos}`);
-      const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
-      use.setAttribute('href', '#khmer-filigree-corner');
-      svg.appendChild(use);
-      overlay.appendChild(svg);
-    });
-
-    if (includeCrest) {
-      ['top', 'bottom'].forEach((edge) => {
-        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-        svg.setAttribute('class', `khmer-crest khmer-crest--${edge}`);
-        const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
-        use.setAttribute('href', '#khmer-arch-crest');
-        svg.appendChild(use);
-        overlay.appendChild(svg);
-      });
-    }
-
-    return overlay;
-  }
-
   function renderGallery(dict) {
-    const container = document.getElementById('gallery-grid');
-    if (!container || !dict.gallery) return;
-    container.innerHTML = '';
+    const track = document.getElementById('coverflow-track');
+    if (!track || !dict.gallery) return;
+    track.innerHTML = '';
 
-    dict.gallery.items.forEach((item, idx) => {
-      const isFeatured = idx % 2 === 0;
+    const items = dict.gallery.items;
+    if (coverflowIndex >= items.length) coverflowIndex = 0;
+
+    items.forEach((item, idx) => {
       const figure = document.createElement('figure');
-      figure.className = `gallery-card khmer-photo-frame ${isFeatured ? 'khmer-photo-frame--royal' : 'khmer-photo-frame--gallery'} card-lift reveal`;
-      figure.style.setProperty('--reveal-delay', `${idx * 70}ms`);
-
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'gallery-trigger';
-      btn.setAttribute('aria-label', item.caption || item.alt);
-      btn.addEventListener('click', () => openLightbox(idx, btn));
-
-      const stage = document.createElement('div');
-      stage.className = 'khmer-photo-stage';
+      figure.className = 'coverflow-slide';
+      figure.setAttribute('role', 'button');
+      figure.tabIndex = 0;
+      figure.setAttribute('aria-label', item.caption || item.alt);
 
       const img = document.createElement('img');
       img.src = item.src;
       img.width = item.width || 800;
       img.height = item.height || 600;
-      img.loading = 'lazy';
+      img.loading = idx < 3 ? 'eager' : 'lazy';
       img.alt = item.alt;
 
-      stage.append(img, createKhmerFrameOverlay(isFeatured));
+      const cap = document.createElement('figcaption');
+      cap.className = 'coverflow-caption';
+      cap.textContent = item.caption;
 
-      const caption = document.createElement('figcaption');
-      caption.className = 'gallery-caption';
-      caption.textContent = item.caption;
+      figure.append(img, cap);
 
-      btn.append(stage, caption);
-      figure.appendChild(btn);
-      container.appendChild(figure);
+      figure.addEventListener('click', () => {
+        if (didDragGallery) return;
+        if (idx === coverflowIndex) {
+          openLightbox(idx, figure);
+        } else {
+          scrollToSlide(idx, true);
+        }
+      });
+
+      figure.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          if (idx === coverflowIndex) openLightbox(idx, figure);
+          else scrollToSlide(idx, true);
+        }
+      });
+
+      track.appendChild(figure);
     });
+
+    scrollToSlide(coverflowIndex, false);
   }
 
-  function renderGiftAndWishes(dict) {
+  function scrollToSlide(index, smooth = true) {
+    const track = document.getElementById('coverflow-track');
+    if (!track) return;
+    const slides = Array.from(track.children);
+    if (slides.length === 0) return;
+
+    coverflowIndex = (index + slides.length) % slides.length;
+    const slide = slides[coverflowIndex];
+    const targetLeft = slide.offsetLeft - (track.clientWidth - slide.clientWidth) / 2;
+    track.scrollTo({
+      left: Math.max(0, targetLeft),
+      behavior: smooth ? 'smooth' : 'auto',
+    });
+    updateCoverflow();
+  }
+
+  function updateCoverflow() {
+    const track = document.getElementById('coverflow-track');
+    const counter = document.getElementById('gallery-counter');
+    if (!track) return;
+    const slides = Array.from(track.children);
+    const total = slides.length;
+    if (total === 0) return;
+
+    slides.forEach((slide, idx) => {
+      slide.classList.toggle('is-active', idx === coverflowIndex);
+    });
+
+    if (counter) {
+      counter.textContent = `${coverflowIndex + 1} / ${total}`;
+    }
+  }
+
+  function syncActiveSlideFromScroll() {
+    const track = document.getElementById('coverflow-track');
+    if (!track || track.children.length === 0) return;
+    const center = track.scrollLeft + track.clientWidth / 2;
+    let bestIdx = coverflowIndex;
+    let bestDist = Infinity;
+
+    Array.from(track.children).forEach((slide, idx) => {
+      const slideCenter = slide.offsetLeft + slide.clientWidth / 2;
+      const dist = Math.abs(slideCenter - center);
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestIdx = idx;
+      }
+    });
+
+    if (bestIdx !== coverflowIndex) {
+      coverflowIndex = bestIdx;
+      updateCoverflow();
+    }
+  }
+
+  function restartAutoScroll() {
+    if (autoScrollTimer) {
+      window.clearInterval(autoScrollTimer);
+      autoScrollTimer = null;
+    }
+    if (!autoScrollEnabled || !isGalleryVisible || isGalleryInteracting) return;
+
+    autoScrollTimer = window.setInterval(() => {
+      const lb = document.getElementById('lightbox');
+      if (lb && !lb.hidden) return;
+      const total = window.WeddingI18n.getDict()?.gallery?.items?.length || 0;
+      if (total > 1) {
+        scrollToSlide(coverflowIndex + 1, true);
+      }
+    }, 3200);
+  }
+
+  function renderKhqrAndFooter(dict) {
     const acctEl = document.getElementById('bank-account-num');
     if (acctEl && dict.config) {
-      acctEl.textContent = dict.config.bankAccountNumber;
+      acctEl.textContent =
+        activeCurrency === 'khr'
+          ? (dict.config.bankAccountKhr || dict.config.bankAccountUsd)
+          : dict.config.bankAccountUsd;
     }
 
+    if (dict.footer) {
+      const phoneEl = document.getElementById('footer-phone');
+      const tgEl = document.getElementById('footer-telegram');
+      const mapEl = document.getElementById('footer-map');
+      if (phoneEl && dict.footer.phoneHref) phoneEl.href = dict.footer.phoneHref;
+      if (tgEl && dict.footer.telegramHref) tgEl.href = dict.footer.telegramHref;
+      if (mapEl && dict.footer.mapHref) mapEl.href = dict.footer.mapHref;
+    }
+  }
+
+  function renderWishes(dict) {
     const listEl = document.getElementById('wishes-list');
     if (!listEl || !dict.wishes) return;
     listEl.innerHTML = '';
 
     const combined = [...submittedWishes, ...dict.wishes.initialWishes];
     combined.forEach((wish) => {
-      const item = document.createElement('article');
-      item.className = 'wish-item';
-      item.innerHTML = `
-        <div class="wish-header">
-          <span class="wish-author">${escapeHtml(wish.name)}</span>
-          <span class="wish-meta">${escapeHtml([wish.relation, wish.date].filter(Boolean).join(' • '))}</span>
-        </div>
-        <p class="wish-body">${escapeHtml(wish.message)}</p>
-      `;
-      listEl.appendChild(item);
-    });
-  }
-
-  function renderFaq(dict) {
-    const container = document.getElementById('faq-list');
-    if (!container || !dict.faq) return;
-    container.innerHTML = '';
-
-    dict.faq.items.forEach((item, idx) => {
-      const details = document.createElement('details');
-      details.className = 'faq-item reveal';
-      details.style.setProperty('--reveal-delay', `${idx * 60}ms`);
-      if (idx === 0) details.open = true;
-
-      const summary = document.createElement('summary');
-      summary.textContent = item.q;
-
-      const body = document.createElement('p');
-      body.textContent = item.a;
-
-      details.append(summary, body);
-      container.appendChild(details);
-    });
-  }
-
-  function renderContact(dict) {
-    const container = document.getElementById('contact-grid');
-    if (!container || !dict.contact) return;
-    container.innerHTML = '';
-
-    dict.contact.cards.forEach((cardData, idx) => {
       const card = document.createElement('article');
-      card.className = 'contact-card has-kanok-corners card-lift reveal';
-      card.style.setProperty('--reveal-delay', `${idx * 80}ms`);
-      card.appendChild(createKanokCorner('kanok-corner--tl'));
-      card.appendChild(createKanokCorner('kanok-corner--tr'));
-
-      const telHref = `tel:${cardData.phone.replace(/[^+\d]/g, '')}`;
-      const tgHandle = cardData.telegram.replace(/^@/, '');
-
-      const content = document.createElement('div');
-      content.innerHTML = `
-        <p class="contact-role">${escapeHtml(cardData.role)}</p>
-        <h3>${escapeHtml(cardData.name)}</h3>
-        <ul class="contact-details">
-          <li><strong>${escapeHtml(dict.contact.phoneLabel)}</strong> <a href="${escapeHtml(telHref)}">${escapeHtml(cardData.phone)}</a></li>
-          <li><strong>${escapeHtml(dict.contact.telegramLabel)}</strong> <a href="https://t.me/${escapeHtml(tgHandle)}" target="_blank" rel="noopener noreferrer">${escapeHtml(cardData.telegram)}</a></li>
-          <li><strong>${escapeHtml(dict.contact.emailLabel)}</strong> <a href="mailto:${escapeHtml(cardData.email)}">${escapeHtml(cardData.email)}</a></li>
-        </ul>
+      card.className = 'wish-glass-card';
+      card.innerHTML = `
+        <p class="wish-glass-name">${escapeHtml(wish.name)}</p>
+        <div class="wish-glass-rule" aria-hidden="true"></div>
+        <p class="wish-glass-text">“${escapeHtml(wish.message)}”</p>
+        <p class="wish-glass-time">${escapeHtml(wish.date || '')}</p>
       `;
-      card.appendChild(content);
-      container.appendChild(card);
+      listEl.appendChild(card);
     });
   }
 
   function renderAll(dict) {
-    renderStory(dict);
-    renderSchedule(dict);
+    renderTimeline(dict);
     renderVenue(dict);
-    renderParty(dict);
     renderGallery(dict);
-    renderGiftAndWishes(dict);
-    renderFaq(dict);
-    renderContact(dict);
+    renderKhqrAndFooter(dict);
+    renderWishes(dict);
     if (window.WeddingAnimations) {
       window.WeddingAnimations.refreshReveals();
     }
     startCountdown(dict);
   }
 
-  // Countdown Timer
-  function updateUnit(el, valueStr, key) {
-    if (!el) return;
-    if (lastCountdown[key] !== valueStr) {
-      el.textContent = valueStr;
-      el.classList.remove('is-tick');
-      window.requestAnimationFrame(() => el.classList.add('is-tick'));
-      lastCountdown[key] = valueStr;
+  /* ------------------------------------------------------------------------
+     Circular SVG Ring Countdown
+     ------------------------------------------------------------------------ */
+  function setRing(valId, ringId, value, max) {
+    const valEl = document.getElementById(valId);
+    const ringEl = document.getElementById(ringId);
+    const str = String(value).padStart(2, '0');
+    if (valEl && valEl.textContent !== str) valEl.textContent = str;
+    if (ringEl) {
+      const ratio = Math.max(0, Math.min(1, value / max));
+      const offset = RING_CIRCUMFERENCE * (1 - ratio);
+      ringEl.style.strokeDashoffset = String(offset.toFixed(1));
     }
   }
 
   function startCountdown(dict) {
     if (countdownInterval) window.clearInterval(countdownInterval);
     const targetMs = new Date(dict.config.weddingDateIso).getTime();
-    const grid = document.getElementById('countdown-grid');
-    const arrived = document.getElementById('countdown-arrived');
-    const dEl = document.getElementById('cd-days');
-    const hEl = document.getElementById('cd-hours');
-    const mEl = document.getElementById('cd-minutes');
-    const sEl = document.getElementById('cd-seconds');
+    const ringsWrap = document.getElementById('countdown-rings');
+    const arrivedEl = document.getElementById('countdown-arrived');
 
     function tick() {
       const diff = targetMs - Date.now();
       if (Number.isNaN(targetMs) || diff <= 0) {
-        if (grid) grid.hidden = true;
-        if (arrived) arrived.hidden = false;
+        if (ringsWrap) ringsWrap.hidden = true;
+        if (arrivedEl) arrivedEl.hidden = false;
         return;
       }
-      if (grid) grid.hidden = false;
-      if (arrived) arrived.hidden = true;
+      if (ringsWrap) ringsWrap.hidden = false;
+      if (arrivedEl) arrivedEl.hidden = true;
 
       const totalSec = Math.floor(diff / 1000);
       const days = Math.floor(totalSec / 86400);
@@ -313,17 +501,19 @@
       const mins = Math.floor((totalSec % 3600) / 60);
       const secs = totalSec % 60;
 
-      updateUnit(dEl, String(days).padStart(2, '0'), 'days');
-      updateUnit(hEl, String(hours).padStart(2, '0'), 'hours');
-      updateUnit(mEl, String(mins).padStart(2, '0'), 'minutes');
-      updateUnit(sEl, String(secs).padStart(2, '0'), 'seconds');
+      setRing('cd-days', 'ring-days', days, 365);
+      setRing('cd-hours', 'ring-hours', hours, 24);
+      setRing('cd-minutes', 'ring-minutes', mins, 60);
+      setRing('cd-seconds', 'ring-seconds', secs, 60);
     }
 
     tick();
     countdownInterval = window.setInterval(tick, 1000);
   }
 
-  // .ics Add-to-Calendar Generator
+  /* ------------------------------------------------------------------------
+     .ics Calendar Export
+     ------------------------------------------------------------------------ */
   function formatIcsUtc(iso) {
     return new Date(iso).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
   }
@@ -335,7 +525,7 @@
     const start = formatIcsUtc(dict.config.weddingDateIso);
     const end = formatIcsUtc(dict.config.weddingEndIso);
     const stamp = formatIcsUtc(new Date().toISOString());
-    const summary = `${dict.hero.brideName} & ${dict.hero.groomName} — ${dict.hero.eyebrow}`;
+    const summary = `${dict.hero.groomName} & ${dict.hero.brideName} — ${dict.hero.eyebrow}`;
     const location = dict.hero.venueDisplay;
     const description = dict.hero.invitationLine;
 
@@ -367,7 +557,9 @@
     URL.revokeObjectURL(url);
   }
 
-  // Lightbox
+  /* ------------------------------------------------------------------------
+     Gallery Lightbox
+     ------------------------------------------------------------------------ */
   function openLightbox(index, triggerEl) {
     const dict = window.WeddingI18n.getDict();
     if (!dict || !dict.gallery || !dict.gallery.items.length) return;
@@ -378,8 +570,7 @@
 
     updateLightboxContent(dict);
     lightbox.hidden = false;
-    lightbox.classList.add('is-open');
-    document.getElementById('lightbox-close').focus();
+    document.getElementById('lightbox-close')?.focus();
   }
 
   function updateLightboxContent(dict) {
@@ -388,13 +579,12 @@
     const cap = document.getElementById('lightbox-caption');
     img.src = item.src;
     img.alt = item.alt;
-    cap.textContent = `${item.caption} (${lightboxIndex + 1}/${dict.gallery.items.length})`;
+    cap.textContent = `${item.caption} (${lightboxIndex + 1} / ${dict.gallery.items.length})`;
   }
 
   function closeLightbox() {
     const lightbox = document.getElementById('lightbox');
     if (!lightbox || lightbox.hidden) return;
-    lightbox.classList.remove('is-open');
     lightbox.hidden = true;
     if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') {
       lastFocusedTrigger.focus();
@@ -408,120 +598,150 @@
     updateLightboxContent(dict);
   }
 
-  // Form Submissions (Formspree / Demo Fallback)
+  /* ------------------------------------------------------------------------
+     Floating Bottom Dock Active Highlight & Interactions
+     ------------------------------------------------------------------------ */
+  function initDockSpy() {
+    const links = Array.from(document.querySelectorAll('.dock-link'));
+    if (!('IntersectionObserver' in window) || links.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            links.forEach((link) => {
+              link.classList.toggle('is-active', link.dataset.section === id);
+            });
+          }
+        });
+      },
+      { threshold: 0.35 }
+    );
+
+    links.forEach((link) => {
+      const target = document.getElementById(link.dataset.section || '');
+      if (target) observer.observe(target);
+    });
+  }
+
   function showFormStatus(el, message, isError) {
     el.textContent = message;
     el.className = `form-status is-visible ${isError ? 'form-status--error' : 'form-status--success'}`;
   }
 
-  async function handleFormSubmit(form, endpoint, statusEl, submitBtn, textKeys, onDemoOrSuccess) {
-    const dict = window.WeddingI18n.getDict();
-    const strings = dict[textKeys];
-    const isPlaceholder = !endpoint || endpoint.includes('YOUR_');
-
-    submitBtn.disabled = true;
-    submitBtn.textContent = strings.submittingBtn;
-
-    const formData = new FormData(form);
-
-    try {
-      if (isPlaceholder) {
-        showFormStatus(statusEl, strings.demoMsg, false);
-        onDemoOrSuccess(formData);
-        form.reset();
-      } else {
-        const res = await fetch(endpoint, {
-          method: 'POST',
-          body: formData,
-          headers: { Accept: 'application/json' },
-        });
-        if (!res.ok) throw new Error('Submission failed');
-        showFormStatus(statusEl, strings.successMsg, false);
-        onDemoOrSuccess(formData);
-        form.reset();
-      }
-    } catch (err) {
-      showFormStatus(statusEl, strings.errorMsg, true);
-    } finally {
-      submitBtn.disabled = false;
-      submitBtn.textContent = strings.submitBtn;
-    }
-  }
-
   function setupInteractions() {
-    // Language toggle
-    const langBtn = document.getElementById('lang-toggle');
-    if (langBtn) {
-      langBtn.addEventListener('click', () => {
-        window.WeddingI18n.toggle();
-      });
-    }
+    document.getElementById('lang-toggle')?.addEventListener('click', () => {
+      window.WeddingI18n.toggle();
+    });
 
-    // Music toggle
     const musicBtn = document.getElementById('music-toggle');
-    if (musicBtn) {
-      musicBtn.addEventListener('click', () => {
-        const dict = window.WeddingI18n.getDict();
-        window.WeddingAnimations.toggleMusic(dict?.config || {}, musicBtn, dict);
+    musicBtn?.addEventListener('click', () => {
+      const dict = window.WeddingI18n.getDict();
+      window.WeddingAnimations.toggleMusic(dict?.config || {}, musicBtn, dict);
+    });
+
+    document.getElementById('calendar-btn')?.addEventListener('click', downloadCalendarIcs);
+    document.getElementById('scroll-top-btn')?.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Horizontal scroll & auto-scroll gallery controls
+    document.getElementById('gallery-prev')?.addEventListener('click', () => {
+      scrollToSlide(coverflowIndex - 1, true);
+      restartAutoScroll();
+    });
+
+    document.getElementById('gallery-next')?.addEventListener('click', () => {
+      scrollToSlide(coverflowIndex + 1, true);
+      restartAutoScroll();
+    });
+
+    const autoBtn = document.getElementById('gallery-auto-btn');
+    if (autoBtn) {
+      autoBtn.setAttribute('aria-pressed', String(autoScrollEnabled));
+      autoBtn.addEventListener('click', () => {
+        autoScrollEnabled = !autoScrollEnabled;
+        autoBtn.setAttribute('aria-pressed', String(autoScrollEnabled));
+        restartAutoScroll();
       });
     }
 
-    // Mobile hamburger menu
-    const burgerBtn = document.getElementById('hamburger-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    if (burgerBtn && mobileMenu) {
-      burgerBtn.addEventListener('click', () => {
-        const open = burgerBtn.getAttribute('aria-expanded') === 'true';
-        const next = !open;
-        burgerBtn.setAttribute('aria-expanded', String(next));
-        mobileMenu.hidden = !next;
-        mobileMenu.classList.toggle('is-open', next);
-
-        const dict = window.WeddingI18n.getDict();
-        if (dict && dict.nav) {
-          burgerBtn.setAttribute('aria-label', next ? dict.nav.menuCloseAria : dict.nav.menuOpenAria);
-        }
-      });
-
-      mobileMenu.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', () => {
-          burgerBtn.setAttribute('aria-expanded', 'false');
-          mobileMenu.hidden = true;
-          mobileMenu.classList.remove('is-open');
+    const trackEl = document.getElementById('coverflow-track');
+    if (trackEl) {
+      let scrollTicking = false;
+      trackEl.addEventListener('scroll', () => {
+        if (scrollTicking) return;
+        scrollTicking = true;
+        window.requestAnimationFrame(() => {
+          syncActiveSlideFromScroll();
+          scrollTicking = false;
         });
+      }, { passive: true });
+
+      // Mouse drag horizontal scrolling
+      let dragStartX = 0;
+      let dragStartScroll = 0;
+      let isDragging = false;
+
+      trackEl.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'touch') return;
+        isDragging = true;
+        didDragGallery = false;
+        isGalleryInteracting = true;
+        dragStartX = e.clientX;
+        dragStartScroll = trackEl.scrollLeft;
+        trackEl.style.scrollBehavior = 'auto';
+        restartAutoScroll();
       });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - dragStartX;
+        if (Math.abs(dx) > 6) didDragGallery = true;
+        trackEl.scrollLeft = dragStartScroll - dx;
+      });
+
+      window.addEventListener('pointerup', () => {
+        if (!isDragging) return;
+        isDragging = false;
+        isGalleryInteracting = false;
+        trackEl.style.scrollBehavior = '';
+        window.setTimeout(() => { didDragGallery = false; }, 50);
+        restartAutoScroll();
+      });
+
+      trackEl.addEventListener('mouseenter', () => {
+        isGalleryInteracting = true;
+        restartAutoScroll();
+      });
+      trackEl.addEventListener('mouseleave', () => {
+        isGalleryInteracting = false;
+        restartAutoScroll();
+      });
+      trackEl.addEventListener('touchstart', () => {
+        isGalleryInteracting = true;
+        restartAutoScroll();
+      }, { passive: true });
+      trackEl.addEventListener('touchend', () => {
+        isGalleryInteracting = false;
+        restartAutoScroll();
+      }, { passive: true });
     }
 
-    // Calendar buttons
-    document.getElementById('hero-calendar-btn')?.addEventListener('click', downloadCalendarIcs);
-    document.getElementById('venue-calendar-btn')?.addEventListener('click', downloadCalendarIcs);
-
-    // Copy Bank Account Number
-    const copyBtn = document.getElementById('copy-account-btn');
-    if (copyBtn) {
-      copyBtn.addEventListener('click', async () => {
-        const dict = window.WeddingI18n.getDict();
-        const acct = dict?.config?.bankAccountNumber || '';
-        if (!acct) return;
-        try {
-          await navigator.clipboard.writeText(acct);
-        } catch {
-          const temp = document.createElement('input');
-          temp.value = acct;
-          document.body.appendChild(temp);
-          temp.select();
-          document.execCommand('copy');
-          temp.remove();
-        }
-        copyBtn.textContent = dict.gift.copiedBtn;
-        window.setTimeout(() => {
-          const latest = window.WeddingI18n.getDict();
-          copyBtn.textContent = latest?.gift?.copyBtn || dict.gift.copyBtn;
-        }, 2200);
-      });
+    const gallerySection = document.getElementById('gallery');
+    if (gallerySection && 'IntersectionObserver' in window) {
+      const galObs = new IntersectionObserver(
+        (entries) => {
+          isGalleryVisible = entries[0].isIntersecting;
+          restartAutoScroll();
+        },
+        { threshold: 0.25 }
+      );
+      galObs.observe(gallerySection);
     }
 
-    // Lightbox events
+    // Lightbox controls
     document.getElementById('lightbox-close')?.addEventListener('click', closeLightbox);
     document.getElementById('lightbox-prev')?.addEventListener('click', () => stepLightbox(-1));
     document.getElementById('lightbox-next')?.addEventListener('click', () => stepLightbox(1));
@@ -537,118 +757,100 @@
       if (e.key === 'ArrowRight') stepLightbox(1);
     });
 
-    // RSVP form
-    const rsvpForm = document.getElementById('rsvp-form');
-    if (rsvpForm) {
-      rsvpForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const dict = window.WeddingI18n.getDict();
-        const statusEl = document.getElementById('rsvp-status');
-        const submitBtn = document.getElementById('rsvp-submit');
-        const nameVal = rsvpForm.elements.name.value.trim();
-        const attendingVal = rsvpForm.elements.attending.value;
-
-        if (!nameVal) {
-          showFormStatus(statusEl, dict.rsvp.validationName, true);
-          rsvpForm.elements.name.focus();
-          return;
-        }
-        if (!attendingVal) {
-          showFormStatus(statusEl, dict.rsvp.validationAttending, true);
-          return;
-        }
-
-        handleFormSubmit(
-          rsvpForm,
-          dict.config.rsvpEndpoint,
-          statusEl,
-          submitBtn,
-          'rsvp',
-          () => {}
-        );
-      });
+    // KHQR USD / KHR currency toggle
+    const tabUsd = document.getElementById('tab-usd');
+    const tabKhr = document.getElementById('tab-khr');
+    function switchCurrency(curr) {
+      activeCurrency = curr;
+      tabUsd?.classList.toggle('is-active', curr === 'usd');
+      tabUsd?.setAttribute('aria-selected', String(curr === 'usd'));
+      tabKhr?.classList.toggle('is-active', curr === 'khr');
+      tabKhr?.setAttribute('aria-selected', String(curr === 'khr'));
+      const dict = window.WeddingI18n.getDict();
+      if (dict) renderKhqrAndFooter(dict);
     }
+    tabUsd?.addEventListener('click', () => switchCurrency('usd'));
+    tabKhr?.addEventListener('click', () => switchCurrency('khr'));
 
-    // Wishes / Guestbook form
+    // Copy bank account number
+    const copyBtn = document.getElementById('copy-account-btn');
+    copyBtn?.addEventListener('click', async () => {
+      const dict = window.WeddingI18n.getDict();
+      const acct =
+        activeCurrency === 'khr'
+          ? (dict?.config?.bankAccountKhr || dict?.config?.bankAccountUsd || '')
+          : (dict?.config?.bankAccountUsd || '');
+      if (!acct) return;
+      try {
+        await navigator.clipboard.writeText(acct);
+      } catch {
+        const temp = document.createElement('input');
+        temp.value = acct;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        temp.remove();
+      }
+      copyBtn.textContent = dict.gift.copiedBtn;
+      window.setTimeout(() => {
+        const latest = window.WeddingI18n.getDict();
+        copyBtn.textContent = latest?.gift?.copyBtn || dict.gift.copyBtn;
+      }, 2000);
+    });
+
+    // Wishes & RSVP Form
     const wishesForm = document.getElementById('wishes-form');
-    if (wishesForm) {
-      wishesForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const dict = window.WeddingI18n.getDict();
-        const statusEl = document.getElementById('wishes-status');
-        const submitBtn = document.getElementById('wishes-submit');
-        const nameVal = wishesForm.elements.name.value.trim();
-        const msgVal = wishesForm.elements.message.value.trim();
+    wishesForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const dict = window.WeddingI18n.getDict();
+      const statusEl = document.getElementById('wishes-status');
+      const submitBtn = document.getElementById('wishes-submit');
+      const nameVal = wishesForm.elements.name.value.trim();
+      const msgVal = wishesForm.elements.message.value.trim();
 
-        if (!nameVal || !msgVal) {
-          showFormStatus(statusEl, dict.wishes.validationRequired, true);
-          return;
-        }
-
-        handleFormSubmit(
-          wishesForm,
-          dict.config.wishesEndpoint,
-          statusEl,
-          submitBtn,
-          'wishes',
-          (fd) => {
-            submittedWishes.unshift({
-              name: fd.get('name').toString().trim(),
-              relation: fd.get('relation').toString().trim(),
-              message: fd.get('message').toString().trim(),
-              date: new Date().toLocaleDateString(dict.lang === 'km' ? 'km-KH' : 'en-US', {
-                month: 'short',
-                day: 'numeric',
-                year: 'numeric',
-              }),
-            });
-            renderGiftAndWishes(window.WeddingI18n.getDict());
-          }
-        );
-      });
-    }
-  }
-
-  function initSplash() {
-    const splash = document.getElementById('wedding-splash');
-    const openBtn = document.getElementById('splash-open-btn');
-    const quietBtn = document.getElementById('splash-open-quiet');
-    const splashLangBtn = document.getElementById('splash-lang-btn');
-    if (!splash) return;
-
-    document.body.classList.add('splash-locked');
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    function dismissSplash({ withMusic }) {
-      if (splash.classList.contains('is-opening')) return;
-
-      if (withMusic) {
-        const musicBtn = document.getElementById('music-toggle');
-        const dict = window.WeddingI18n.getDict();
-        if (musicBtn && window.WeddingAnimations && !window.WeddingAnimations.isMusicPlaying()) {
-          window.WeddingAnimations.toggleMusic(dict?.config || {}, musicBtn, dict);
-        }
+      if (!nameVal || !msgVal) {
+        showFormStatus(statusEl, dict.wishes.validationRequired, true);
+        return;
       }
 
-      splash.classList.add('is-opening');
-      document.body.classList.remove('splash-locked');
+      const endpoint = dict.config.wishesEndpoint;
+      const isPlaceholder = !endpoint || endpoint.includes('YOUR_');
+      submitBtn.disabled = true;
+      submitBtn.textContent = dict.wishes.submittingBtn;
+      const formData = new FormData(wishesForm);
 
-      window.setTimeout(
-        () => {
-          splash.hidden = true;
-          document.querySelector('.nav-brand')?.focus({ preventScroll: true });
-        },
-        reduced ? 180 : 920
-      );
-    }
+      try {
+        if (isPlaceholder) {
+          showFormStatus(statusEl, dict.wishes.demoMsg, false);
+        } else {
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            body: formData,
+            headers: { Accept: 'application/json' },
+          });
+          if (!res.ok) throw new Error('Submission failed');
+          showFormStatus(statusEl, dict.wishes.successMsg, false);
+        }
 
-    openBtn?.addEventListener('click', () => dismissSplash({ withMusic: true }));
-    quietBtn?.addEventListener('click', () => dismissSplash({ withMusic: false }));
-    splashLangBtn?.addEventListener('click', () => window.WeddingI18n.toggle());
+        const now = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        const h = now.getHours();
+        const ampm = h >= 12 ? 'PM' : 'AM';
+        const h12 = pad(h % 12 || 12);
+        const timestamp = `${pad(now.getDate())}-${pad(now.getMonth() + 1)}-${now.getFullYear()} | ${h12}:${pad(now.getMinutes())}${ampm}`;
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !splash.hidden && !splash.classList.contains('is-opening')) {
-        dismissSplash({ withMusic: false });
+        submittedWishes.unshift({
+          name: nameVal,
+          message: msgVal,
+          date: timestamp,
+        });
+        renderWishes(window.WeddingI18n.getDict());
+        wishesForm.reset();
+      } catch {
+        showFormStatus(statusEl, dict.wishes.errorMsg, true);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = dict.wishes.submitBtn;
       }
     });
   }
@@ -658,8 +860,9 @@
   });
 
   document.addEventListener('DOMContentLoaded', async () => {
-    initSplash();
+    initIntroFlow();
     setupInteractions();
+    initDockSpy();
     window.WeddingAnimations.init();
     try {
       await window.WeddingI18n.init();
