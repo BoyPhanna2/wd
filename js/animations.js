@@ -10,9 +10,13 @@
   let musicTimer = null;
   let musicEl = null;
   let ytFrame = null;
+  const QUEUE_STORAGE_KEY = 'wedding_unplayed_tracks_v1';
   let isPlaying = false;
   let currentTrack = '';
   let activeTracks = [];
+  let unplayedQueue = [];
+  let trackListSignature = '';
+  const failedTracks = new Set();
 
   function observeReveals() {
     const targets = document.querySelectorAll('.reveal');
@@ -229,17 +233,86 @@
     return [...new Set(tracks)];
   }
 
-  function pickRandomTrack(playlist, exclude) {
-    if (!Array.isArray(playlist) || playlist.length === 0) return '';
-    if (playlist.length === 1) return playlist[0];
-    const choices = playlist.filter((src) => src !== exclude);
-    const pool = choices.length > 0 ? choices : playlist;
-    return pool[Math.floor(Math.random() * pool.length)];
+  function loadSavedQueue(validTracks, signature) {
+    try {
+      const raw = window.sessionStorage.getItem(QUEUE_STORAGE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed || parsed.signature !== signature || !Array.isArray(parsed.queue)) return null;
+      const validSet = new Set(validTracks);
+      const filtered = parsed.queue.filter((src) => validSet.has(src) && !failedTracks.has(src));
+      return filtered.length > 0 ? filtered : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function saveQueue(queue, signature) {
+    try {
+      window.sessionStorage.setItem(
+        QUEUE_STORAGE_KEY,
+        JSON.stringify({ signature, queue })
+      );
+    } catch {
+      // Ignore storage failures in restricted browsing modes
+    }
+  }
+
+  function shuffleTracks(playlist, excludeFirst) {
+    const playable = playlist.filter((src) => !failedTracks.has(src));
+    const pool = playable.length > 0 ? [...playable] : [...playlist];
+    if (pool.length <= 1) return pool;
+
+    for (let i = pool.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+
+    if (excludeFirst && pool[0] === excludeFirst) {
+      const swapIdx = pool.findIndex((src) => src !== excludeFirst);
+      if (swapIdx > 0) {
+        [pool[0], pool[swapIdx]] = [pool[swapIdx], pool[0]];
+      }
+    }
+    return pool;
+  }
+
+  function syncTrackQueue(configOrSrc) {
+    const resolved = resolveTracks(configOrSrc);
+    const nextSignature = resolved.join('|');
+    if (nextSignature === trackListSignature && activeTracks.length > 0) return;
+
+    trackListSignature = nextSignature;
+    activeTracks = resolved;
+    failedTracks.clear();
+
+    if (activeTracks.length === 0) {
+      unplayedQueue = [];
+      return;
+    }
+
+    const saved = loadSavedQueue(activeTracks, nextSignature);
+    unplayedQueue = saved || shuffleTracks(activeTracks, currentTrack);
+  }
+
+  function popNextTrack() {
+    if (activeTracks.length === 0) return '';
+    if (activeTracks.length === 1) return activeTracks[0];
+
+    unplayedQueue = unplayedQueue.filter((src) => !failedTracks.has(src));
+    if (unplayedQueue.length === 0) {
+      unplayedQueue = shuffleTracks(activeTracks, currentTrack);
+    }
+
+    const next = unplayedQueue.shift() || activeTracks[0];
+    saveQueue(unplayedQueue, trackListSignature);
+    return next;
   }
 
   function playNextTrack() {
     if (!isPlaying || !musicEl || activeTracks.length === 0) return;
-    currentTrack = pickRandomTrack(activeTracks, currentTrack);
+    currentTrack = popNextTrack();
+    if (!currentTrack) return;
     musicEl.src = currentTrack;
     musicEl.play().catch(() => {});
   }
@@ -268,24 +341,30 @@
     if (btn) btn.setAttribute('aria-pressed', 'true');
     if (srEl && dict && dict.nav) srEl.textContent = dict.nav.musicOnAria;
 
-    activeTracks = resolveTracks(configOrSrc);
+    syncTrackQueue(configOrSrc);
     const youtubeId = typeof configOrSrc === 'object' && configOrSrc ? (configOrSrc.youtubeVideoId || '') : '';
 
     if (activeTracks.length > 0) {
       if (!musicEl) {
         musicEl = new Audio();
+        musicEl.preload = 'auto';
         musicEl.addEventListener('ended', () => {
           if (activeTracks.length > 1) playNextTrack();
         });
         musicEl.addEventListener('error', () => {
-          if (!isPlaying || activeTracks.length <= 1) return;
-          activeTracks = activeTracks.filter((src) => src !== currentTrack);
+          if (!isPlaying || activeTracks.length === 0) return;
+          if (currentTrack) failedTracks.add(currentTrack);
+          if (failedTracks.size >= activeTracks.length) {
+            if (youtubeId) startYoutubeMusic(youtubeId);
+            else startPentatonicChime();
+            return;
+          }
           playNextTrack();
         });
       }
       musicEl.loop = activeTracks.length === 1;
-      if (!currentTrack || !activeTracks.includes(currentTrack)) {
-        currentTrack = pickRandomTrack(activeTracks, '');
+      if (!currentTrack || !activeTracks.includes(currentTrack) || failedTracks.has(currentTrack)) {
+        currentTrack = popNextTrack();
         musicEl.src = currentTrack;
       }
       musicEl.play().catch(() => {
