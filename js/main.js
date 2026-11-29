@@ -46,6 +46,7 @@
     let currentStage = 1;
     let welcomeTimer = null;
     let portraitTimer = null;
+    let portraitSlideInterval = null;
 
     function triggerAudioOnGesture() {
       const musicBtn = document.getElementById('music-toggle');
@@ -107,19 +108,31 @@
       }
     }
 
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+
     function finishIntro() {
       if (currentStage >= 4) return;
       currentStage = 4;
       window.clearTimeout(welcomeTimer);
       window.clearTimeout(portraitTimer);
+      window.clearInterval(portraitSlideInterval);
       stagePortrait.classList.add('is-exiting');
       stageWelcome.hidden = true;
       stageScratch.hidden = true;
       document.body.classList.remove('intro-locked');
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+      window.requestAnimationFrame(() => {
+        window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+      });
+      document.querySelectorAll('.dock-link').forEach((link) => {
+        link.classList.toggle('is-active', link.dataset.section === 'main');
+      });
       document.getElementById('main')?.classList.add('is-entering');
       window.setTimeout(() => {
         stagePortrait.hidden = true;
-        document.getElementById('main-title')?.focus({ preventScroll: true });
       }, reduced ? 80 : 520);
     }
 
@@ -133,7 +146,19 @@
         stageWelcome.hidden = true;
       }, reduced ? 60 : 380);
 
-      portraitTimer = window.setTimeout(finishIntro, reduced ? 400 : 1450);
+      const slides = Array.from(document.querySelectorAll('#portrait-slides > *'));
+      const dots = Array.from(document.querySelectorAll('#portrait-dots span'));
+      let slideIdx = 0;
+
+      if (!reduced && slides.length > 1) {
+        portraitSlideInterval = window.setInterval(() => {
+          slideIdx = (slideIdx + 1) % slides.length;
+          slides.forEach((img, idx) => img.classList.toggle('is-active', idx === slideIdx));
+          dots.forEach((dot, idx) => dot.classList.toggle('is-active', idx === slideIdx));
+        }, 2200);
+      }
+
+      portraitTimer = window.setTimeout(finishIntro, reduced ? 1000 : 11000);
     }
 
     function goToWelcomeStage() {

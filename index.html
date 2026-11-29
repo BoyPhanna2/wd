@@ -209,22 +209,63 @@
     </div>
   </section>
 
-  <!-- Stage 3: Couple Portrait Overlay -->
+  <!-- Stage 3: Couple Portrait Slideshow Overlay (11s multi-photo reveal) -->
   <section id="stage-portrait" class="intro-stage portrait-stage" role="dialog" aria-modal="true" aria-label="Couple Portrait Intro" hidden>
     <div class="portrait-stage-frame">
-      <img
-        src="images/hero/couple-hero.webp"
-        width="900"
-        height="1100"
-        class="portrait-stage-img"
-        data-i18n-alt="hero.portraitAlt"
-        alt=""
-      />
+      <div id="portrait-slides" class="portrait-slides">
+        <img
+          src="images/hero/couple-hero.webp"
+          width="900"
+          height="1100"
+          class="portrait-stage-img is-active"
+          data-i18n-alt="hero.portraitAlt"
+          alt=""
+        />
+        <div class="portrait-stage-card">
+          <img
+            src="images/hero/couple-story.webp"
+            width="800"
+            height="600"
+            data-i18n-alt="hero.portraitAlt"
+            alt=""
+          />
+        </div>
+        <div class="portrait-stage-card">
+          <img
+            src="images/gallery/gallery-1.webp"
+            width="800"
+            height="600"
+            data-i18n-alt="hero.portraitAlt"
+            alt=""
+          />
+        </div>
+        <div class="portrait-stage-card">
+          <img
+            src="images/gallery/gallery-3.webp"
+            width="800"
+            height="600"
+            data-i18n-alt="hero.portraitAlt"
+            alt=""
+          />
+        </div>
+        <div class="portrait-stage-card">
+          <img
+            src="images/gallery/gallery-5.webp"
+            width="800"
+            height="600"
+            data-i18n-alt="hero.portraitAlt"
+            alt=""
+          />
+        </div>
+      </div>
       <button type="button" id="portrait-skip-btn" class="skip-pill-btn">
         <span data-i18n="intro.skipBtn"></span>
         <span>&gt;|</span>
       </button>
       <div class="portrait-stage-scrim">
+        <div id="portrait-dots" class="portrait-dots" aria-hidden="true">
+          <span class="is-active"></span><span></span><span></span><span></span><span></span>
+        </div>
         <p class="save-date-script" data-i18n="intro.saveTheDate"></p>
         <div class="diamond-divider" aria-hidden="true"><span>◆</span></div>
         <p class="welcome-guest-name" style="margin: 0;" data-i18n="nav.brand"></p>

@@ -381,36 +381,110 @@ html:not(.i18n-ready) .invitation-shell {
   color: var(--color-ivory);
 }
 
-/* Stage 3: Full-Height Couple Portrait Intro Overlay */
+/* Stage 3: Full-Height Couple Portrait Slideshow Overlay */
 .portrait-stage {
   padding: 0;
   background: rgba(7, 18, 42, 0.96);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.portrait-stage[hidden] {
+  display: none;
 }
 
 .portrait-stage-frame {
   position: relative;
   width: min(100%, var(--shell-max));
-  height: 100vh;
+  height: 100dvh;
+  margin-inline: auto;
   overflow: hidden;
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.65);
+}
+
+.portrait-slides {
+  position: relative;
+  width: 100%;
+  height: 100%;
 }
 
 .portrait-stage-img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center 20%;
+  opacity: 0;
+  transform: scale(1.08);
+  transition: opacity 550ms ease, transform 2200ms var(--ease-elegant);
+}
+
+.portrait-stage-img.is-active {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 1;
+}
+
+.portrait-stage-card {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 4.5rem 1.25rem 10.5rem;
+  background: radial-gradient(circle at 50% 42%, rgba(229, 193, 108, 0.14), rgba(7, 18, 42, 0.96) 72%);
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity 550ms ease, transform 1400ms var(--ease-elegant);
+}
+
+.portrait-stage-card.is-active {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 1;
+}
+
+.portrait-stage-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--color-gold-champagne);
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.65);
 }
 
 .portrait-stage-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(11, 26, 58, 0.25) 0%, transparent 40%, rgba(11, 26, 58, 0.92) 94%);
+  z-index: 2;
+  background: linear-gradient(180deg, rgba(11, 26, 58, 0.25) 0%, transparent 40%, rgba(11, 26, 58, 0.94) 94%);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   align-items: center;
-  padding: 2rem 1.25rem 3rem;
+  padding: 2rem 1.25rem 4.25rem;
   text-align: center;
+}
+
+.portrait-dots {
+  display: inline-flex;
+  gap: 0.45rem;
+  margin-bottom: 0.75rem;
+}
+
+.portrait-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 243, 210, 0.35);
+  transition: width 250ms ease, background-color 250ms ease;
+}
+
+.portrait-dots span.is-active {
+  width: 20px;
+  border-radius: 999px;
+  background: var(--color-gold-light);
 }
 
 .skip-pill-btn {
