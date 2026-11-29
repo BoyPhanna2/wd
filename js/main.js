@@ -435,20 +435,28 @@
       const rotY = -sin * 26;
       const scale = 0.64 + ((cos + 1) / 2) * 0.36;
       const opacity = Math.max(0, Math.min(1, (cos + 0.58) / 1.16));
-      const brightness = 0.56 + ((cos + 1) / 2) * 0.44;
       const zIndex = Math.round(((cos + 1) / 2) * 20) + 1;
 
       slide.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateY(${rotY.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
       slide.style.opacity = opacity.toFixed(3);
-      slide.style.filter = `brightness(${brightness.toFixed(2)})`;
       slide.style.zIndex = String(zIndex);
       slide.style.pointerEvents = opacity < 0.22 ? 'none' : 'auto';
+
+      // Use CSS class for brightness instead of per-frame filter
+      const isBright = cos > 0.3;
+      slide.classList.toggle('slide-bright', isBright);
+      slide.classList.toggle('slide-dim', !isBright);
     });
   }
 
   function startOrbitLoop() {
     if (orbitRaf) return;
-    function tick() {
+    let lastTime = 0;
+    function tick(now) {
+      if (!lastTime) lastTime = now;
+      const dt = Math.min(now - lastTime, 50); // cap at 50ms to avoid jumps
+      lastTime = now;
+
       const delta = circleTarget - circleCurrent;
       if (Math.abs(delta) < 0.0015) {
         circleCurrent = circleTarget;
@@ -456,7 +464,9 @@
         orbitRaf = null;
         return;
       }
-      circleCurrent += delta * 0.14;
+      // Time-based lerp: smooth across all frame rates
+      const t = 1 - Math.pow(0.00004, dt / 1000);
+      circleCurrent += delta * t;
       layoutCircularSlides(circleCurrent);
       orbitRaf = window.requestAnimationFrame(tick);
     }
@@ -785,33 +795,52 @@
       let dragStartX = 0;
       let dragStartTarget = 0;
       let isDragging = false;
+      let isHorizontalSwipe = false;
+      let swipeDecided = false;
 
-      trackEl.addEventListener('pointerdown', (e) => {
+      function beginDrag(clientX) {
         isDragging = true;
         didDragGallery = false;
         isGalleryInteracting = true;
-        dragStartX = e.clientX;
+        isHorizontalSwipe = false;
+        swipeDecided = false;
+        dragStartX = clientX;
         dragStartTarget = circleCurrent;
         if (orbitRaf) {
           window.cancelAnimationFrame(orbitRaf);
           orbitRaf = null;
         }
         restartAutoScroll();
-      });
+      }
 
-      window.addEventListener('pointermove', (e) => {
+      function moveDrag(clientX, clientY, startY, evt) {
         if (!isDragging) return;
-        const dx = e.clientX - dragStartX;
+        const dx = clientX - dragStartX;
+        const dy = clientY - startY;
+
+        // Decide direction on first significant move
+        if (!swipeDecided && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+          swipeDecided = true;
+          isHorizontalSwipe = Math.abs(dx) > Math.abs(dy);
+        }
+
+        if (!swipeDecided || !isHorizontalSwipe) return;
+
+        // Prevent vertical scroll while swiping gallery
+        if (evt && evt.cancelable) evt.preventDefault();
+
         if (Math.abs(dx) > 6) didDragGallery = true;
         circleTarget = dragStartTarget - dx / 135;
         circleCurrent = circleTarget;
         layoutCircularSlides(circleCurrent);
-      });
+      }
 
       function endDrag() {
         if (!isDragging) return;
         isDragging = false;
         isGalleryInteracting = false;
+        isHorizontalSwipe = false;
+        swipeDecided = false;
         const snapped = Math.round(circleTarget);
         const total = trackEl.children.length || 1;
         circleTarget = snapped;
@@ -822,8 +851,38 @@
         restartAutoScroll();
       }
 
-      window.addEventListener('pointerup', endDrag);
-      window.addEventListener('pointercancel', endDrag);
+      // --- Touch events (mobile) ---
+      let touchStartY = 0;
+      trackEl.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        const t = e.touches[0];
+        touchStartY = t.clientY;
+        beginDrag(t.clientX);
+      }, { passive: true });
+
+      trackEl.addEventListener('touchmove', (e) => {
+        if (!isDragging || e.touches.length !== 1) return;
+        const t = e.touches[0];
+        moveDrag(t.clientX, t.clientY, touchStartY, e);
+      }, { passive: false });
+
+      trackEl.addEventListener('touchend', endDrag, { passive: true });
+      trackEl.addEventListener('touchcancel', endDrag, { passive: true });
+
+      // --- Mouse events (desktop) ---
+      let mouseStartY = 0;
+      trackEl.addEventListener('mousedown', (e) => {
+        mouseStartY = e.clientY;
+        beginDrag(e.clientX);
+        e.preventDefault(); // prevent text selection
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        moveDrag(e.clientX, e.clientY, mouseStartY, e);
+      });
+
+      window.addEventListener('mouseup', endDrag);
 
       trackEl.addEventListener('keydown', (e) => {
         if (e.key === 'ArrowLeft') {
