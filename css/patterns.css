@@ -201,6 +201,11 @@
   pointer-events: none;
 }
 
+.intro-kbach-bg::after {
+  position: absolute;
+  inset: 0;
+}
+
 /* Stage 1: Gold Foil Scratch-Off Oval Medallion */
 .scratch-oval-frame {
   position: relative;

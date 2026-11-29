@@ -28,6 +28,63 @@
   100% { transform: translate3d(130%, 0, 0); }
 }
 
+/* Kbach Pattern Background Aura Light Sheen (6s center-to-outer sweep + 20s wait = 26s cycle) */
+.invitation-shell::after,
+.intro-kbach-bg::after {
+  content: "";
+  background-image: radial-gradient(
+    circle at 50% 50%,
+    transparent 0%,
+    transparent 18%,
+    rgba(229, 193, 108, 0.31) 30%,
+    rgba(243, 217, 139, 0.76) 43%,
+    rgba(255, 248, 224, 0.9) 50%,
+    rgba(243, 217, 139, 0.76) 57%,
+    rgba(229, 193, 108, 0.31) 70%,
+    transparent 82%,
+    transparent 100%
+  );
+  background-size: 10% 10%;
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+  -webkit-mask-image: url("../images/kbach-pattern.png");
+  mask-image: url("../images/kbach-pattern.png");
+  -webkit-mask-size: 162px 162px;
+  mask-size: 162px 162px;
+  -webkit-mask-position: center center;
+  mask-position: center center;
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
+  opacity: 0;
+  pointer-events: none;
+}
+
+body:not(.intro-locked) .invitation-shell::after,
+.intro-kbach-bg::after {
+  animation: kbach-aura-sheen 26s linear infinite;
+}
+
+@keyframes kbach-aura-sheen {
+  0% {
+    opacity: 0;
+    background-size: 10% 10%;
+  }
+  2.8% {
+    opacity: 0.15;
+  }
+  20.3% {
+    opacity: 0.15;
+  }
+  23.08% {
+    opacity: 0;
+    background-size: 400% 400%;
+  }
+  100% {
+    opacity: 0;
+    background-size: 400% 400%;
+  }
+}
+
 /* Falling 3D Rose Petals (GPU transform/opacity only — no layout properties) */
 .rose-petal {
   animation: petal-fall var(--dur, 11s) linear infinite;
@@ -333,6 +390,8 @@
 
   .ambient-layer,
   .scratch-burst,
+  .invitation-shell::after,
+  .intro-kbach-bg::after,
   .glint-button::after,
   .timeline-spine-beam,
   .timeline-spine-orb,

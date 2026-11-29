@@ -116,6 +116,16 @@ a {
   z-index: 0;
 }
 
+.invitation-shell::after {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100%, var(--shell-max));
+  z-index: 0;
+}
+
 .invitation-shell > main,
 .invitation-shell > footer {
   position: relative;
