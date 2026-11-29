@@ -168,6 +168,41 @@
   }
 }
 
+/* Gallery Angkor Frame Shimmer & Animated Pictures */
+.coverflow-orbit-halo {
+  animation: timeline-aura-breathe 4.6s ease-in-out infinite;
+}
+
+.coverflow-photo-viewport img {
+  animation: photo-ken-burns 8.5s ease-in-out infinite alternate;
+  animation-delay: calc(var(--slide-idx, 0) * -1.4s);
+}
+
+@keyframes photo-ken-burns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.06) translate3d(-1.5%, -1%, 0);
+  }
+  100% {
+    transform: scale(1.09) translate3d(1.5%, 0.5%, 0);
+  }
+}
+
+.coverflow-slide.is-active .coverflow-photo-box::after {
+  animation: angkor-frame-sheen 4.4s var(--ease-elegant) infinite;
+}
+
+@keyframes angkor-frame-sheen {
+  0%, 58% {
+    transform: translate3d(-140%, 0, 0);
+  }
+  100% {
+    transform: translate3d(140%, 0, 0);
+  }
+}
+
 /* Scratch Hand Gentle Nudge */
 .scratch-hand-icon {
   animation: hand-nudge 1.6s ease-in-out infinite;
@@ -293,7 +328,8 @@
   .timeline-spine-beam,
   .timeline-spine-orb,
   .timeline-dot::after,
-  .timeline-card::after {
+  .timeline-card::after,
+  .coverflow-slide.is-active .coverflow-photo-box::after {
     display: none !important;
   }
 
@@ -302,6 +338,8 @@
   .butterfly-motif,
   .welcome-ring-loader svg.ring,
   .timeline-wrap::before,
+  .coverflow-orbit-halo,
+  .coverflow-photo-viewport img,
   #stage-welcome:not([hidden]) .welcome-card > *,
   #stage-portrait:not([hidden]) .portrait-stage-img,
   #stage-portrait:not([hidden]) .portrait-stage-scrim > *,

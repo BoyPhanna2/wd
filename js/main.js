@@ -7,6 +7,9 @@
   const RING_CIRCUMFERENCE = 188.5;
   let countdownInterval = null;
   let coverflowIndex = 0;
+  let circleTarget = 0;
+  let circleCurrent = 0;
+  let orbitRaf = null;
   let autoScrollEnabled = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let autoScrollTimer = null;
   let isGalleryVisible = false;
@@ -317,13 +320,28 @@
     }
   }
 
+  function createSvgUse(symbolId, className) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('class', className);
+    svg.setAttribute('aria-hidden', 'true');
+    const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+    use.setAttribute('href', `#${symbolId}`);
+    svg.appendChild(use);
+    return svg;
+  }
+
   function renderGallery(dict) {
     const track = document.getElementById('coverflow-track');
     if (!track || !dict.gallery) return;
     track.innerHTML = '';
 
     const items = dict.gallery.items;
-    if (coverflowIndex >= items.length) coverflowIndex = 0;
+    if (items.length === 0) return;
+    if (coverflowIndex >= items.length) {
+      coverflowIndex = 0;
+      circleTarget = 0;
+      circleCurrent = 0;
+    }
 
     items.forEach((item, idx) => {
       const figure = document.createElement('figure');
@@ -332,25 +350,43 @@
       figure.tabIndex = 0;
       figure.setAttribute('aria-label', item.caption || item.alt);
 
+      const crest = createSvgUse('angkor-crown-crest', 'angkor-frame-crest');
+
+      const box = document.createElement('div');
+      box.className = 'coverflow-photo-box';
+
+      const viewport = document.createElement('div');
+      viewport.className = 'coverflow-photo-viewport';
+
       const img = document.createElement('img');
       img.src = item.src;
       img.width = item.width || 800;
       img.height = item.height || 600;
-      img.loading = idx < 3 ? 'eager' : 'lazy';
+      img.loading = 'eager';
       img.alt = item.alt;
+      img.style.setProperty('--slide-idx', String(idx));
+
+      viewport.append(
+        img,
+        createSvgUse('angkor-kbach-corner', 'angkor-corner angkor-corner--tl'),
+        createSvgUse('angkor-kbach-corner', 'angkor-corner angkor-corner--tr'),
+        createSvgUse('angkor-kbach-corner', 'angkor-corner angkor-corner--bl'),
+        createSvgUse('angkor-kbach-corner', 'angkor-corner angkor-corner--br')
+      );
 
       const cap = document.createElement('figcaption');
       cap.className = 'coverflow-caption';
       cap.textContent = item.caption;
 
-      figure.append(img, cap);
+      box.append(viewport, cap);
+      figure.append(crest, box);
 
       figure.addEventListener('click', () => {
         if (didDragGallery) return;
         if (idx === coverflowIndex) {
           openLightbox(idx, figure);
         } else {
-          scrollToSlide(idx, true);
+          rotateToIndex(idx, true);
         }
       });
 
@@ -358,30 +394,103 @@
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
           if (idx === coverflowIndex) openLightbox(idx, figure);
-          else scrollToSlide(idx, true);
+          else rotateToIndex(idx, true);
         }
       });
 
       track.appendChild(figure);
     });
 
-    scrollToSlide(coverflowIndex, false);
+    circleTarget = coverflowIndex;
+    circleCurrent = coverflowIndex;
+    layoutCircularSlides(circleCurrent);
+    updateCoverflow();
   }
 
-  function scrollToSlide(index, smooth = true) {
+  function wrapModularDiff(diff, total) {
+    let wrapped = ((diff % total) + total) % total;
+    if (wrapped > total / 2) wrapped -= total;
+    return wrapped;
+  }
+
+  function layoutCircularSlides(pos) {
     const track = document.getElementById('coverflow-track');
     if (!track) return;
     const slides = Array.from(track.children);
-    if (slides.length === 0) return;
+    const total = slides.length;
+    if (total === 0) return;
 
-    coverflowIndex = (index + slides.length) % slides.length;
-    const slide = slides[coverflowIndex];
-    const targetLeft = slide.offsetLeft - (track.clientWidth - slide.clientWidth) / 2;
-    track.scrollTo({
-      left: Math.max(0, targetLeft),
-      behavior: smooth ? 'smooth' : 'auto',
+    const stageWidth = track.clientWidth || 360;
+    const rx = Math.min(146, Math.max(106, stageWidth * 0.34));
+
+    slides.forEach((slide, idx) => {
+      const diff = wrapModularDiff(idx - pos, total);
+      const theta = (diff / total) * Math.PI * 2;
+      const cos = Math.cos(theta);
+      const sin = Math.sin(theta);
+
+      const x = sin * rx;
+      const y = (1 - cos) * 18;
+      const z = (cos - 1) * 112;
+      const rotY = -sin * 26;
+      const scale = 0.64 + ((cos + 1) / 2) * 0.36;
+      const opacity = Math.max(0, Math.min(1, (cos + 0.58) / 1.16));
+      const brightness = 0.56 + ((cos + 1) / 2) * 0.44;
+      const zIndex = Math.round(((cos + 1) / 2) * 20) + 1;
+
+      slide.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateY(${rotY.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
+      slide.style.opacity = opacity.toFixed(3);
+      slide.style.filter = `brightness(${brightness.toFixed(2)})`;
+      slide.style.zIndex = String(zIndex);
+      slide.style.pointerEvents = opacity < 0.22 ? 'none' : 'auto';
     });
+  }
+
+  function startOrbitLoop() {
+    if (orbitRaf) return;
+    function tick() {
+      const delta = circleTarget - circleCurrent;
+      if (Math.abs(delta) < 0.0015) {
+        circleCurrent = circleTarget;
+        layoutCircularSlides(circleCurrent);
+        orbitRaf = null;
+        return;
+      }
+      circleCurrent += delta * 0.14;
+      layoutCircularSlides(circleCurrent);
+      orbitRaf = window.requestAnimationFrame(tick);
+    }
+    orbitRaf = window.requestAnimationFrame(tick);
+  }
+
+  function stepCircle(delta, smooth = true) {
+    const track = document.getElementById('coverflow-track');
+    if (!track || track.children.length === 0) return;
+    const total = track.children.length;
+
+    circleTarget += delta;
+    coverflowIndex = ((Math.round(circleTarget) % total) + total) % total;
     updateCoverflow();
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!smooth || reduced) {
+      if (orbitRaf) {
+        window.cancelAnimationFrame(orbitRaf);
+        orbitRaf = null;
+      }
+      circleCurrent = circleTarget;
+      layoutCircularSlides(circleCurrent);
+    } else {
+      startOrbitLoop();
+    }
+  }
+
+  function rotateToIndex(index, smooth = true) {
+    const track = document.getElementById('coverflow-track');
+    if (!track || track.children.length === 0) return;
+    const total = track.children.length;
+    const diff = wrapModularDiff(index - circleTarget, total);
+    stepCircle(diff, smooth);
   }
 
   function updateCoverflow() {
@@ -401,28 +510,6 @@
     }
   }
 
-  function syncActiveSlideFromScroll() {
-    const track = document.getElementById('coverflow-track');
-    if (!track || track.children.length === 0) return;
-    const center = track.scrollLeft + track.clientWidth / 2;
-    let bestIdx = coverflowIndex;
-    let bestDist = Infinity;
-
-    Array.from(track.children).forEach((slide, idx) => {
-      const slideCenter = slide.offsetLeft + slide.clientWidth / 2;
-      const dist = Math.abs(slideCenter - center);
-      if (dist < bestDist) {
-        bestDist = dist;
-        bestIdx = idx;
-      }
-    });
-
-    if (bestIdx !== coverflowIndex) {
-      coverflowIndex = bestIdx;
-      updateCoverflow();
-    }
-  }
-
   function restartAutoScroll() {
     if (autoScrollTimer) {
       window.clearInterval(autoScrollTimer);
@@ -435,9 +522,9 @@
       if (lb && !lb.hidden) return;
       const total = window.WeddingI18n.getDict()?.gallery?.items?.length || 0;
       if (total > 1) {
-        scrollToSlide(coverflowIndex + 1, true);
+        stepCircle(1, true);
       }
-    }, 3200);
+    }, 2800);
   }
 
   function renderKhqrAndFooter(dict) {
@@ -672,14 +759,14 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    // Horizontal scroll & auto-scroll gallery controls
+    // Circular 3D orbit & auto-scroll gallery controls
     document.getElementById('gallery-prev')?.addEventListener('click', () => {
-      scrollToSlide(coverflowIndex - 1, true);
+      stepCircle(-1, true);
       restartAutoScroll();
     });
 
     document.getElementById('gallery-next')?.addEventListener('click', () => {
-      scrollToSlide(coverflowIndex + 1, true);
+      stepCircle(1, true);
       restartAutoScroll();
     });
 
@@ -695,29 +782,20 @@
 
     const trackEl = document.getElementById('coverflow-track');
     if (trackEl) {
-      let scrollTicking = false;
-      trackEl.addEventListener('scroll', () => {
-        if (scrollTicking) return;
-        scrollTicking = true;
-        window.requestAnimationFrame(() => {
-          syncActiveSlideFromScroll();
-          scrollTicking = false;
-        });
-      }, { passive: true });
-
-      // Mouse drag horizontal scrolling
       let dragStartX = 0;
-      let dragStartScroll = 0;
+      let dragStartTarget = 0;
       let isDragging = false;
 
       trackEl.addEventListener('pointerdown', (e) => {
-        if (e.pointerType === 'touch') return;
         isDragging = true;
         didDragGallery = false;
         isGalleryInteracting = true;
         dragStartX = e.clientX;
-        dragStartScroll = trackEl.scrollLeft;
-        trackEl.style.scrollBehavior = 'auto';
+        dragStartTarget = circleCurrent;
+        if (orbitRaf) {
+          window.cancelAnimationFrame(orbitRaf);
+          orbitRaf = null;
+        }
         restartAutoScroll();
       });
 
@@ -725,16 +803,38 @@
         if (!isDragging) return;
         const dx = e.clientX - dragStartX;
         if (Math.abs(dx) > 6) didDragGallery = true;
-        trackEl.scrollLeft = dragStartScroll - dx;
+        circleTarget = dragStartTarget - dx / 135;
+        circleCurrent = circleTarget;
+        layoutCircularSlides(circleCurrent);
       });
 
-      window.addEventListener('pointerup', () => {
+      function endDrag() {
         if (!isDragging) return;
         isDragging = false;
         isGalleryInteracting = false;
-        trackEl.style.scrollBehavior = '';
-        window.setTimeout(() => { didDragGallery = false; }, 50);
+        const snapped = Math.round(circleTarget);
+        const total = trackEl.children.length || 1;
+        circleTarget = snapped;
+        coverflowIndex = ((snapped % total) + total) % total;
+        updateCoverflow();
+        startOrbitLoop();
+        window.setTimeout(() => { didDragGallery = false; }, 60);
         restartAutoScroll();
+      }
+
+      window.addEventListener('pointerup', endDrag);
+      window.addEventListener('pointercancel', endDrag);
+
+      trackEl.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          stepCircle(-1, true);
+          restartAutoScroll();
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          stepCircle(1, true);
+          restartAutoScroll();
+        }
       });
 
       trackEl.addEventListener('mouseenter', () => {
@@ -745,13 +845,9 @@
         isGalleryInteracting = false;
         restartAutoScroll();
       });
-      trackEl.addEventListener('touchstart', () => {
-        isGalleryInteracting = true;
-        restartAutoScroll();
-      }, { passive: true });
-      trackEl.addEventListener('touchend', () => {
-        isGalleryInteracting = false;
-        restartAutoScroll();
+
+      window.addEventListener('resize', () => {
+        layoutCircularSlides(circleCurrent);
       }, { passive: true });
     }
 

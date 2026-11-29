@@ -628,7 +628,7 @@ a {
   border: 0;
 }
 
-/* 5. Horizontal Scroll & Auto-Scroll Coverflow Gallery */
+/* 5. 3D Circular Orbit Loop & Khmer Angkor Framed Gallery */
 .gallery-hint {
   margin: 0 0 0.45rem;
   font-size: 0.78rem;
@@ -637,77 +637,153 @@ a {
 
 .coverflow {
   position: relative;
-  margin: 0.5rem -1.35rem 0.75rem;
+  margin: 0.65rem -1.35rem 0.65rem;
+}
+
+.coverflow-orbit-halo {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  width: 86%;
+  height: 98px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  border: 1px solid rgba(229, 193, 108, 0.32);
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(229, 193, 108, 0.14) 0%,
+    rgba(212, 175, 55, 0.04) 55%,
+    transparent 78%
+  );
+  box-shadow:
+    0 0 28px rgba(229, 193, 108, 0.18),
+    inset 0 0 24px rgba(229, 193, 108, 0.12);
+  pointer-events: none;
+  z-index: 0;
 }
 
 .coverflow-track {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch;
-  padding: 0.65rem calc(50% - 122px) 0.9rem;
+  position: relative;
+  width: 100%;
+  height: 394px;
+  perspective: 1100px;
+  transform-style: preserve-3d;
+  overflow: hidden;
   cursor: grab;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(229, 193, 108, 0.55) rgba(7, 18, 42, 0.45);
+  touch-action: pan-y;
+  user-select: none;
+  outline: none;
+  z-index: 1;
 }
 
 .coverflow-track:active {
   cursor: grabbing;
 }
 
-.coverflow-track::-webkit-scrollbar {
-  height: 5px;
-}
-
-.coverflow-track::-webkit-scrollbar-track {
-  background: rgba(7, 18, 42, 0.45);
-  border-radius: 999px;
-}
-
-.coverflow-track::-webkit-scrollbar-thumb {
-  background: rgba(229, 193, 108, 0.55);
-  border-radius: 999px;
-}
-
 .coverflow-slide {
-  flex: 0 0 244px;
-  scroll-snap-align: center;
-  margin: 0;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  border: 2px solid var(--color-gold-champagne);
-  background: var(--color-navy-deep);
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48);
-  transform: scale(0.86);
-  opacity: 0.56;
-  filter: brightness(0.75);
-  transition: transform 320ms var(--ease-elegant), opacity 320ms ease, filter 320ms ease;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 214px;
+  margin: -162px 0 0 -107px;
+  padding-top: 22px;
+  transform-origin: center center;
+  will-change: transform, opacity, filter;
   cursor: pointer;
   user-select: none;
 }
 
-.coverflow-slide.is-active {
-  transform: scale(1);
-  opacity: 1;
-  filter: brightness(1);
-  z-index: 3;
+.angkor-frame-crest {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 176px;
+  height: 36px;
+  pointer-events: none;
+  z-index: 4;
+  filter: drop-shadow(0 2px 8px rgba(212, 175, 55, 0.52));
 }
 
-.coverflow-slide img {
+.angkor-frame-crest--lightbox {
+  width: 204px;
+  height: 42px;
+}
+
+.coverflow-photo-box {
+  position: relative;
+  border-radius: 14px 14px 12px 12px;
+  overflow: hidden;
+  border: 2px solid rgba(229, 193, 108, 0.72);
+  background: var(--color-navy-deep);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 243, 210, 0.25),
+    0 16px 34px rgba(0, 0, 0, 0.52);
+  transition: border-color 300ms var(--ease-elegant), box-shadow 300ms var(--ease-elegant);
+}
+
+.coverflow-slide.is-active .coverflow-photo-box {
+  border-color: var(--color-gold-light);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 243, 210, 0.45),
+    0 18px 38px rgba(0, 0, 0, 0.58),
+    0 0 28px rgba(229, 193, 108, 0.34);
+}
+
+.coverflow-photo-box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    118deg,
+    transparent 24%,
+    rgba(255, 243, 210, 0.22) 50%,
+    transparent 76%
+  );
+  transform: translate3d(-140%, 0, 0);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.coverflow-photo-viewport {
+  position: relative;
   width: 100%;
-  height: 280px;
+  height: 248px;
+  overflow: hidden;
+  background: var(--color-navy-deep);
+}
+
+.coverflow-photo-viewport img {
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   pointer-events: none;
+  will-change: transform;
 }
 
+.angkor-corner {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  pointer-events: none;
+  z-index: 3;
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.65));
+}
+
+.angkor-corner--tl { top: 4px; left: 4px; }
+.angkor-corner--tr { top: 4px; right: 4px; transform: scaleX(-1); }
+.angkor-corner--bl { bottom: 4px; left: 4px; transform: scaleY(-1); }
+.angkor-corner--br { bottom: 4px; right: 4px; transform: scale(-1, -1); }
+
 .coverflow-caption {
-  padding: 0.45rem 0.6rem;
+  position: relative;
+  z-index: 2;
+  padding: 0.48rem 0.6rem;
   font-size: 0.78rem;
   color: var(--color-cream);
-  background: rgba(7, 18, 42, 0.92);
+  border-top: 1px solid rgba(229, 193, 108, 0.32);
+  background: linear-gradient(180deg, rgba(11, 26, 58, 0.92) 0%, rgba(7, 18, 42, 0.98) 100%);
 }
 
 .coverflow-controls {
@@ -1113,12 +1189,31 @@ a {
   text-align: center;
 }
 
-.lightbox-img {
-  max-height: 74vh;
-  width: auto;
-  margin-inline: auto;
+.lightbox-angkor-frame {
+  position: relative;
+  display: inline-block;
+  padding-top: 24px;
+  max-width: 100%;
+}
+
+.lightbox-photo-wrap {
+  position: relative;
+  display: inline-block;
   border-radius: var(--radius-md);
   border: 2px solid var(--color-gold-champagne);
+  overflow: hidden;
+  background: var(--color-navy-deep);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 243, 210, 0.32),
+    0 0 28px rgba(229, 193, 108, 0.25);
+}
+
+.lightbox-img {
+  display: block;
+  max-height: 70vh;
+  max-width: 100%;
+  width: auto;
+  margin-inline: auto;
 }
 
 .lightbox-caption {
