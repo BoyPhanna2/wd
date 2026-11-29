@@ -748,26 +748,114 @@
      ------------------------------------------------------------------------ */
   function initDockSpy() {
     const links = Array.from(document.querySelectorAll('.dock-link'));
-    if (!('IntersectionObserver' in window) || links.length === 0) return;
+    if (links.length === 0) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const id = entry.target.id;
-            links.forEach((link) => {
-              link.classList.toggle('is-active', link.dataset.section === id);
-            });
-          }
-        });
-      },
-      { threshold: 0.35 }
-    );
+    const sections = links
+      .map((link) => {
+        const id = link.dataset.section || '';
+        const el =
+          id === 'main'
+            ? document.querySelector('#main .hero-section') || document.getElementById('main')
+            : document.getElementById(id);
+        return el ? { id, el } : null;
+      })
+      .filter(Boolean);
+
+    if (sections.length === 0) return;
+
+    let pendingTarget = '';
+    let pendingTimer = 0;
+
+    const setActive = (id) => {
+      if (!id) return;
+      links.forEach((link) => {
+        link.classList.toggle('is-active', link.dataset.section === id);
+      });
+    };
+
+    const getScrollActiveId = () => {
+      if (window.scrollY <= 16) return sections[0].id;
+
+      const docEl = document.documentElement;
+      if (window.innerHeight + window.scrollY >= docEl.scrollHeight - 24) {
+        return sections[sections.length - 1].id;
+      }
+
+      const triggerY = Math.min(window.innerHeight * 0.38, 280);
+      let currentId = sections[0].id;
+
+      for (const { id, el } of sections) {
+        if (el.getBoundingClientRect().top <= triggerY) {
+          currentId = id;
+        } else {
+          break;
+        }
+      }
+
+      return currentId;
+    };
+
+    const clearPending = () => {
+      pendingTarget = '';
+      window.clearTimeout(pendingTimer);
+    };
+
+    const updateActiveFromScroll = () => {
+      const currentId = getScrollActiveId();
+      if (pendingTarget) {
+        if (currentId === pendingTarget) {
+          clearPending();
+        } else {
+          return;
+        }
+      }
+      setActive(currentId);
+    };
+
+    const lockUntilTarget = (id) => {
+      if (!id) return;
+      setActive(id);
+      pendingTarget = id;
+      window.clearTimeout(pendingTimer);
+      pendingTimer = window.setTimeout(() => {
+        pendingTarget = '';
+        updateActiveFromScroll();
+      }, 1200);
+    };
+
+    let rafPending = false;
+    const onScroll = () => {
+      if (rafPending) return;
+      rafPending = true;
+      window.requestAnimationFrame(() => {
+        rafPending = false;
+        updateActiveFromScroll();
+      });
+    };
 
     links.forEach((link) => {
-      const target = document.getElementById(link.dataset.section || '');
-      if (target) observer.observe(target);
+      link.addEventListener('click', () => {
+        lockUntilTarget(link.dataset.section || '');
+      });
     });
+
+    document.getElementById('scroll-top-btn')?.addEventListener('click', () => {
+      lockUntilTarget(sections[0].id);
+    });
+
+    const cancelPendingOnManualScroll = () => {
+      if (!pendingTarget) return;
+      clearPending();
+      onScroll();
+    };
+
+    window.addEventListener('wheel', cancelPendingOnManualScroll, { passive: true });
+    window.addEventListener('touchstart', cancelPendingOnManualScroll, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    document.addEventListener('wedding:langchange', onScroll);
+
+    updateActiveFromScroll();
   }
 
   function showFormStatus(el, message, isError) {
