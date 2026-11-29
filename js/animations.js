@@ -90,6 +90,48 @@
       star.innerHTML = '<path d="M12 1 L14.5 9.5 L23 12 L14.5 14.5 L12 23 L9.5 14.5 L1 12 L9.5 9.5 Z" fill="currentColor"/>';
       layer.appendChild(star);
     }
+
+    for (let f = 0; f < 10; f += 1) {
+      const fstar = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      const size = 8 + (f % 3) * 3;
+      fstar.setAttribute('viewBox', '0 0 24 24');
+      fstar.setAttribute('class', 'falling-star');
+      fstar.style.width = `${size}px`;
+      fstar.style.height = `${size}px`;
+      fstar.style.left = `${(f * 11.3 + 5) % 93}%`;
+      fstar.style.setProperty('--fall-dur', `${10.5 + (f % 4) * 2.2}s`);
+      fstar.style.setProperty('--fall-twinkle', `${2.1 + (f % 3) * 0.7}s`);
+      fstar.style.setProperty('--fall-delay', `${-(f * 1.15)}s`);
+      fstar.style.setProperty('--fall-drift', `${(f % 2 === 0 ? 1 : -1) * (18 + (f % 3) * 12)}px`);
+      fstar.innerHTML = '<path d="M12 1 L14.5 9.5 L23 12 L14.5 14.5 L12 23 L9.5 14.5 L1 12 L9.5 9.5 Z" fill="currentColor"/>';
+      layer.appendChild(fstar);
+    }
+
+    const shootingPresets = [
+      { left: '8%', top: '12%', angle: '28deg', len: '96px', dist: '280px', dur: '6.2s', delay: '-1.2s' },
+      { left: '42%', top: '6%', angle: '36deg', len: '112px', dist: '250px', dur: '7.4s', delay: '-3.8s' },
+      { left: '4%', top: '34%', angle: '24deg', len: '88px', dist: '300px', dur: '8.1s', delay: '-5.6s' },
+      { left: '54%', top: '24%', angle: '40deg', len: '104px', dist: '240px', dur: '6.8s', delay: '-2.5s' },
+      { left: '16%', top: '56%', angle: '31deg', len: '92px', dist: '270px', dur: '7.9s', delay: '-4.7s' },
+    ];
+
+    shootingPresets.forEach((cfg) => {
+      const shooter = document.createElement('span');
+      shooter.className = 'shooting-star';
+      shooter.style.left = cfg.left;
+      shooter.style.top = cfg.top;
+      shooter.style.setProperty('--shoot-angle', cfg.angle);
+
+      const streak = document.createElement('span');
+      streak.className = 'shooting-star-streak';
+      streak.style.setProperty('--shoot-len', cfg.len);
+      streak.style.setProperty('--shoot-dist', cfg.dist);
+      streak.style.setProperty('--shoot-dur', cfg.dur);
+      streak.style.setProperty('--shoot-delay', cfg.delay);
+
+      shooter.appendChild(streak);
+      layer.appendChild(shooter);
+    });
   }
 
   function startPentatonicChime() {

@@ -65,6 +65,109 @@
   50% { opacity: 0.92; transform: scale(1.18); }
 }
 
+/* Gentle Falling Gold Stars */
+.falling-star {
+  animation:
+    star-fall var(--fall-dur, 12s) linear infinite,
+    star-twinkle var(--fall-twinkle, 2.8s) ease-in-out infinite;
+  animation-delay: var(--fall-delay, 0s), var(--fall-delay, 0s);
+}
+
+@keyframes star-fall {
+  0% {
+    transform: translate3d(0, -6vh, 0) scale(0.75) rotate(0deg);
+    opacity: 0;
+  }
+  12% { opacity: 0.88; }
+  84% { opacity: 0.78; }
+  100% {
+    transform: translate3d(var(--fall-drift, 32px), 108vh, 0) scale(1.05) rotate(135deg);
+    opacity: 0;
+  }
+}
+
+/* Shooting Stars Across Night Sky */
+.shooting-star-streak {
+  animation: shoot-star var(--shoot-dur, 7.5s) var(--ease-elegant) infinite;
+  animation-delay: var(--shoot-delay, 0s);
+}
+
+@keyframes shoot-star {
+  0% {
+    opacity: 0;
+    transform: translate3d(-36px, 0, 0) scaleX(0.45);
+  }
+  4% {
+    opacity: 0.96;
+    transform: translate3d(20px, 0, 0) scaleX(1);
+  }
+  18% {
+    opacity: 0.84;
+    transform: translate3d(calc(var(--shoot-dist, 280px) * 0.78), 0, 0) scaleX(1.06);
+  }
+  25%, 100% {
+    opacity: 0;
+    transform: translate3d(var(--shoot-dist, 280px), 0, 0) scaleX(0.55);
+  }
+}
+
+/* Illuminated Wedding Plan Roadmap (S-Curve Timeline) */
+.timeline-wrap::before {
+  animation: timeline-aura-breathe 5.2s ease-in-out infinite;
+}
+
+@keyframes timeline-aura-breathe {
+  0%, 100% { opacity: 0.58; }
+  50% { opacity: 1; }
+}
+
+.timeline-spine-beam {
+  animation: spine-beam-flow 5.2s linear infinite;
+}
+
+@keyframes spine-beam-flow {
+  0% { stroke-dashoffset: 95; }
+  100% { stroke-dashoffset: -540; }
+}
+
+.timeline-dot::after {
+  animation: timeline-dot-pulse 5.2s ease-out infinite;
+  animation-delay: calc(var(--step-idx, 0) * 0.85s);
+}
+
+@keyframes timeline-dot-pulse {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  6% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+  26% {
+    opacity: 0;
+    transform: scale(2.15);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.15);
+  }
+}
+
+.timeline-card::after {
+  animation: timeline-card-sheen 5.2s var(--ease-elegant) infinite;
+  animation-delay: calc(var(--step-idx, 0) * 0.85s);
+}
+
+@keyframes timeline-card-sheen {
+  0%, 72% {
+    transform: translate3d(-135%, 0, 0);
+  }
+  100% {
+    transform: translate3d(135%, 0, 0);
+  }
+}
+
 /* Scratch Hand Gentle Nudge */
 .scratch-hand-icon {
   animation: hand-nudge 1.6s ease-in-out infinite;
@@ -186,7 +289,11 @@
 
   .ambient-layer,
   .scratch-burst,
-  .glint-button::after {
+  .glint-button::after,
+  .timeline-spine-beam,
+  .timeline-spine-orb,
+  .timeline-dot::after,
+  .timeline-card::after {
     display: none !important;
   }
 
@@ -194,6 +301,7 @@
   .scratch-hand-icon,
   .butterfly-motif,
   .welcome-ring-loader svg.ring,
+  .timeline-wrap::before,
   #stage-welcome:not([hidden]) .welcome-card > *,
   #stage-portrait:not([hidden]) .portrait-stage-img,
   #stage-portrait:not([hidden]) .portrait-stage-scrim > *,

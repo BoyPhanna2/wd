@@ -437,7 +437,27 @@
 
         <div class="timeline-wrap">
           <svg class="timeline-spine" viewBox="0 0 44 600" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M22 0 C38 60 6 120 22 180 C38 240 6 300 22 360 C38 420 6 480 22 540 C30 570 22 585 22 600" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <defs>
+              <linearGradient id="timeline-beam-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#f3d98b" stop-opacity="0"/>
+                <stop offset="45%" stop-color="#fff4c8" stop-opacity="0.95"/>
+                <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
+              </linearGradient>
+              <radialGradient id="timeline-orb-grad">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+                <stop offset="35%" stop-color="#fff3d2" stop-opacity="0.92"/>
+                <stop offset="70%" stop-color="#e5c16c" stop-opacity="0.4"/>
+                <stop offset="100%" stop-color="#e5c16c" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <path class="timeline-spine-base" d="M22 0 C38 60 6 120 22 180 C38 240 6 300 22 360 C38 420 6 480 22 540 C30 570 22 585 22 600" fill="none" stroke="rgba(229, 193, 108, 0.3)" stroke-width="1.5"/>
+            <path class="timeline-spine-glow" d="M22 0 C38 60 6 120 22 180 C38 240 6 300 22 360 C38 420 6 480 22 540 C30 570 22 585 22 600" fill="none" stroke="rgba(243, 217, 139, 0.32)" stroke-width="4.5" stroke-linecap="round"/>
+            <path id="timeline-spine-path" class="timeline-spine-beam" d="M22 0 C38 60 6 120 22 180 C38 240 6 300 22 360 C38 420 6 480 22 540 C30 570 22 585 22 600" fill="none" stroke="url(#timeline-beam-grad)" stroke-width="2.6" stroke-linecap="round"/>
+            <circle class="timeline-spine-orb" r="6.5" fill="url(#timeline-orb-grad)">
+              <animateMotion dur="5.2s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear">
+                <mpath href="#timeline-spine-path"/>
+              </animateMotion>
+            </circle>
           </svg>
           <div id="timeline-list" class="timeline-list"></div>
         </div>

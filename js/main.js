@@ -286,6 +286,7 @@
       const side = idx % 2 === 0 ? 'left' : 'right';
       const row = document.createElement('div');
       row.className = `timeline-row timeline-row--${side} reveal`;
+      row.style.setProperty('--step-idx', String(idx));
 
       const card = document.createElement('article');
       card.className = 'timeline-card';

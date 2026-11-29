@@ -119,6 +119,55 @@
   will-change: transform, opacity;
 }
 
+.falling-star {
+  position: absolute;
+  top: -6%;
+  color: var(--color-gold-light);
+  opacity: 0;
+  filter: drop-shadow(0 0 7px var(--color-gold-glow));
+  will-change: transform, opacity;
+}
+
+.shooting-star {
+  position: absolute;
+  width: 0;
+  height: 0;
+  transform: rotate(var(--shoot-angle, 30deg));
+  pointer-events: none;
+}
+
+.shooting-star-streak {
+  position: relative;
+  width: var(--shoot-len, 96px);
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(229, 193, 108, 0) 0%,
+    rgba(229, 193, 108, 0.4) 52%,
+    rgba(255, 243, 210, 0.95) 92%,
+    #ffffff 100%
+  );
+  box-shadow: 0 0 10px rgba(255, 228, 170, 0.75);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.shooting-star-streak::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  background: #ffffff;
+  box-shadow:
+    0 0 8px 2px #fff8dc,
+    0 0 18px 4px rgba(243, 217, 139, 0.85);
+}
+
 /* ==========================================================================
    3-Stage Intro Overlay Flow (#intro-flow)
    ========================================================================== */
