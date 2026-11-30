@@ -17,6 +17,7 @@
   let unplayedQueue = [];
   let trackListSignature = '';
   const failedTracks = new Set();
+  let pendingUnlockCleanup = null;
 
   function observeReveals() {
     const targets = document.querySelectorAll('.reveal');
@@ -317,7 +318,32 @@
     musicEl.play().catch(() => {});
   }
 
+  function clearPendingAutoplayUnlock() {
+    if (pendingUnlockCleanup) {
+      pendingUnlockCleanup();
+      pendingUnlockCleanup = null;
+    }
+  }
+
+  function armAutoplayUnlock(configOrSrc, btn, dict) {
+    clearPendingAutoplayUnlock();
+    const onUnlock = (e) => {
+      clearPendingAutoplayUnlock();
+      if (btn && (e.target === btn || btn.contains(e.target))) {
+        return;
+      }
+      startMusic(configOrSrc, btn, dict);
+    };
+    document.addEventListener('pointerdown', onUnlock, { capture: true, passive: true });
+    document.addEventListener('keydown', onUnlock, { capture: true });
+    pendingUnlockCleanup = () => {
+      document.removeEventListener('pointerdown', onUnlock, { capture: true });
+      document.removeEventListener('keydown', onUnlock, { capture: true });
+    };
+  }
+
   function stopMusic() {
+    clearPendingAutoplayUnlock();
     isPlaying = false;
     if (musicTimer) {
       window.clearInterval(musicTimer);
@@ -333,6 +359,7 @@
 
   function startMusic(configOrSrc, btn, dict) {
     if (isPlaying) return;
+    clearPendingAutoplayUnlock();
     const srEl = document.getElementById('music-sr-status');
     const hintPill = document.getElementById('audio-hint-pill');
     if (hintPill) hintPill.classList.add('is-hidden');
@@ -367,7 +394,16 @@
         currentTrack = popNextTrack();
         musicEl.src = currentTrack;
       }
-      musicEl.play().catch(() => {
+      musicEl.play().catch((err) => {
+        if (!isPlaying) return;
+        if (err && err.name === 'NotAllowedError') {
+          isPlaying = false;
+          if (btn) btn.setAttribute('aria-pressed', 'false');
+          if (srEl && dict && dict.nav) srEl.textContent = dict.nav.musicOffAria;
+          if (hintPill) hintPill.classList.remove('is-hidden');
+          armAutoplayUnlock(configOrSrc, btn, dict);
+          return;
+        }
         if (youtubeId) startYoutubeMusic(youtubeId);
         else startPentatonicChime();
       });

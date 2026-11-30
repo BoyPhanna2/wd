@@ -48,10 +48,14 @@
 
     document.body.classList.add('intro-locked');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const AUTO_SCRATCH_IDLE_MS = 6000;
     let currentStage = 1;
     let welcomeTimer = null;
     let portraitTimer = null;
     let portraitSlideInterval = null;
+    let autoScratchTimer = null;
+    let autoScratchRaf = null;
+    let isAutoScratching = false;
 
     function triggerAudioOnGesture() {
       const musicBtn = document.getElementById('music-toggle');
@@ -118,9 +122,20 @@
     }
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
 
+    function cancelAutoScratch() {
+      window.clearTimeout(autoScratchTimer);
+      autoScratchTimer = null;
+      if (autoScratchRaf) {
+        window.cancelAnimationFrame(autoScratchRaf);
+        autoScratchRaf = null;
+      }
+      isAutoScratching = false;
+    }
+
     function finishIntro() {
       if (currentStage >= 4) return;
       currentStage = 4;
+      cancelAutoScratch();
       window.clearTimeout(welcomeTimer);
       window.clearTimeout(portraitTimer);
       window.clearInterval(portraitSlideInterval);
@@ -169,6 +184,7 @@
     function goToWelcomeStage() {
       if (currentStage >= 2) return;
       currentStage = 2;
+      cancelAutoScratch();
       triggerAudioOnGesture();
       canvas.classList.add('is-cleared');
       if (promptEl) promptEl.classList.add('is-hidden');
@@ -206,12 +222,8 @@
       return sampled > 0 && cleared / sampled >= 0.12;
     }
 
-    function scratchAt(clientX, clientY) {
+    function eraseStrokePoint(x, y) {
       if (!ctx || currentStage !== 1) return;
-      const rect = canvas.getBoundingClientRect();
-      const x = ((clientX - rect.left) / rect.width) * canvas.width;
-      const y = ((clientY - rect.top) / rect.height) * canvas.height;
-
       ctx.globalCompositeOperation = 'destination-out';
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
@@ -230,17 +242,93 @@
       }
       lastPt = { x, y };
 
-      strokeCount += 1;
       if (promptEl && !promptEl.classList.contains('is-hidden')) {
         promptEl.classList.add('is-hidden');
       }
+    }
+
+    function scratchAt(clientX, clientY) {
+      if (!ctx || currentStage !== 1) return;
+      const rect = canvas.getBoundingClientRect();
+      const x = ((clientX - rect.left) / rect.width) * canvas.width;
+      const y = ((clientY - rect.top) / rect.height) * canvas.height;
+
+      eraseStrokePoint(x, y);
+      strokeCount += 1;
 
       if (strokeCount % 3 === 0 && isEnoughScratched()) {
         goToWelcomeStage();
       }
     }
 
+    function runAutoScratch() {
+      if (currentStage !== 1 || scratching || isAutoScratching) return;
+      if (reduced || !ctx) {
+        goToWelcomeStage();
+        return;
+      }
+
+      isAutoScratching = true;
+      lastPt = null;
+      const w = canvas.width;
+      const h = canvas.height;
+      const points = [
+        { x: w * 0.26, y: h * 0.24 },
+        { x: w * 0.74, y: h * 0.30 },
+        { x: w * 0.22, y: h * 0.46 },
+        { x: w * 0.78, y: h * 0.54 },
+        { x: w * 0.26, y: h * 0.70 },
+        { x: w * 0.74, y: h * 0.78 },
+      ];
+      const segCount = points.length - 1;
+      const duration = 950;
+      let startTime = null;
+      let lastSegIdx = 0;
+
+      eraseStrokePoint(points[0].x, points[0].y);
+
+      function step(now) {
+        if (currentStage !== 1 || !isAutoScratching) return;
+        if (startTime === null) startTime = now;
+        const progress = Math.min(1, (now - startTime) / duration);
+        const segFloat = progress * segCount;
+        const segIdx = Math.min(Math.floor(segFloat), segCount - 1);
+        const localT = progress === 1 ? 1 : segFloat - segIdx;
+
+        // Ensure intermediate vertices are hit if a frame skipped across segments
+        while (lastSegIdx < segIdx) {
+          lastSegIdx += 1;
+          eraseStrokePoint(points[lastSegIdx].x, points[lastSegIdx].y);
+        }
+
+        const p0 = points[segIdx];
+        const p1 = points[segIdx + 1];
+        eraseStrokePoint(p0.x + (p1.x - p0.x) * localT, p0.y + (p1.y - p0.y) * localT);
+
+        if (progress < 1) {
+          autoScratchRaf = window.requestAnimationFrame(step);
+        } else {
+          isAutoScratching = false;
+          autoScratchRaf = null;
+          lastPt = null;
+          goToWelcomeStage();
+        }
+      }
+
+      autoScratchRaf = window.requestAnimationFrame(step);
+    }
+
+    function scheduleAutoScratch() {
+      window.clearTimeout(autoScratchTimer);
+      autoScratchTimer = null;
+      if (currentStage !== 1 || isAutoScratching || scratching) return;
+      autoScratchTimer = window.setTimeout(runAutoScratch, AUTO_SCRATCH_IDLE_MS);
+    }
+
+    scheduleAutoScratch();
+
     canvas.addEventListener('pointerdown', (e) => {
+      cancelAutoScratch();
       scratching = true;
       lastPt = null;
       totalDragDist = 0;
@@ -253,15 +341,29 @@
       if (scratching) scratchAt(e.clientX, e.clientY);
     });
 
-    window.addEventListener('pointerup', () => {
+    function endPointerScratch() {
       if (!scratching) return;
       scratching = false;
       lastPt = null;
       // Reveal immediately after a quick swipe or simple tap
       if (currentStage === 1 && (totalDragDist < 8 || isEnoughScratched())) {
         goToWelcomeStage();
+      } else if (currentStage === 1) {
+        scheduleAutoScratch();
       }
-    });
+    }
+
+    window.addEventListener('pointerup', endPointerScratch);
+    window.addEventListener('pointercancel', endPointerScratch);
+
+    function handleStage1Activity(e) {
+      if (currentStage !== 1 || isAutoScratching || scratching) return;
+      if (e.target === canvas) return;
+      scheduleAutoScratch();
+    }
+
+    document.addEventListener('pointerdown', handleStage1Activity, { passive: true });
+    document.addEventListener('keydown', handleStage1Activity);
 
     fallbackBtn?.addEventListener('click', () => {
       triggerAudioOnGesture();
