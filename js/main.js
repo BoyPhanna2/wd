@@ -118,6 +118,72 @@
       }
     }
 
+    function spawnWelcomeFallingStars() {
+      const shower = document.getElementById('welcome-star-shower');
+      if (!shower || reduced) return;
+      shower.innerHTML = '';
+      shower.hidden = false;
+
+      const glow = document.createElement('span');
+      glow.className = 'welcome-star-shower-glow';
+      shower.appendChild(glow);
+
+      const shooterPresets = [
+        { left: '4%', top: '8%', angle: '28deg', len: '145px', dist: '380px', dur: '1150ms', delay: '40ms' },
+        { left: '26%', top: '4%', angle: '34deg', len: '165px', dist: '410px', dur: '1250ms', delay: '180ms' },
+        { left: '92%', top: '10%', angle: '148deg', len: '150px', dist: '390px', dur: '1200ms', delay: '110ms' },
+        { left: '72%', top: '6%', angle: '142deg', len: '160px', dist: '400px', dur: '1300ms', delay: '320ms' },
+        { left: '12%', top: '26%', angle: '24deg', len: '130px', dist: '350px', dur: '1180ms', delay: '460ms' },
+        { left: '84%', top: '28%', angle: '154deg', len: '135px', dist: '360px', dur: '1220ms', delay: '580ms' },
+        { left: '44%', top: '14%', angle: '36deg', len: '155px', dist: '390px', dur: '1260ms', delay: '720ms' },
+        { left: '58%', top: '18%', angle: '144deg', len: '140px', dist: '360px', dur: '1240ms', delay: '880ms' },
+      ];
+
+      shooterPresets.forEach((cfg) => {
+        const shooter = document.createElement('span');
+        shooter.className = 'welcome-shooter';
+        shooter.style.left = cfg.left;
+        shooter.style.top = cfg.top;
+        shooter.style.setProperty('--wshoot-angle', cfg.angle);
+
+        const streak = document.createElement('span');
+        streak.className = 'welcome-shooter-streak';
+        streak.style.setProperty('--wshoot-len', cfg.len);
+        streak.style.setProperty('--wshoot-dist', cfg.dist);
+        streak.style.setProperty('--wshoot-dur', cfg.dur);
+        streak.style.setProperty('--wshoot-delay', cfg.delay);
+
+        shooter.appendChild(streak);
+        shower.appendChild(shooter);
+      });
+
+      const starColors = ['#fff8dc', '#f3d98b', '#ffe8a3', '#e5c16c'];
+      const starCount = 24;
+      for (let i = 0; i < starCount; i += 1) {
+        const star = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        const size = 11 + (i % 4) * 4;
+        const isEightPoint = i % 3 === 0;
+        star.setAttribute('viewBox', '0 0 24 24');
+        star.setAttribute('class', 'welcome-falling-star');
+        star.style.width = `${size}px`;
+        star.style.height = `${size}px`;
+        star.style.left = `${(i * 13.7 + 4) % 94}%`;
+        star.style.color = starColors[i % starColors.length];
+        star.style.setProperty('--wfall-dur', `${1850 + (i % 5) * 260}ms`);
+        star.style.setProperty('--wfall-delay', `${(i % 8) * 145}ms`);
+        star.style.setProperty('--wfall-drift', `${(i % 2 === 0 ? 1 : -1) * (16 + (i % 4) * 10)}px`);
+        star.innerHTML = isEightPoint
+          ? '<path d="M12 1 L13.8 9.2 L22 12 L13.8 14.8 L12 23 L10.2 14.8 L2 12 L10.2 9.2 Z" fill="currentColor"/><path d="M5 5 L11 10.5 L19 5 L13.5 12 L19 19 L12 13.5 L5 19 L10.5 12 Z" fill="currentColor" opacity="0.7"/>'
+          : '<path d="M12 1 L14.5 9.5 L23 12 L14.5 14.5 L12 23 L9.5 14.5 L1 12 L9.5 9.5 Z" fill="currentColor"/>';
+        shower.appendChild(star);
+      }
+
+      window.setTimeout(() => {
+        shower.hidden = true;
+        shower.innerHTML = '';
+      }, 4200);
+    }
+
     if ('scrollRestoration' in window.history) {
       window.history.scrollRestoration = 'manual';
     }
@@ -153,6 +219,7 @@
         link.classList.toggle('is-active', link.dataset.section === 'main');
       });
       document.getElementById('main')?.classList.add('is-entering');
+      spawnWelcomeFallingStars();
       window.setTimeout(() => {
         stagePortrait.hidden = true;
       }, reduced ? 80 : 520);
@@ -170,6 +237,14 @@
 
       const slides = Array.from(document.querySelectorAll('#portrait-slides > *'));
       const dots = Array.from(document.querySelectorAll('#portrait-dots span'));
+      const floralTpl = document.getElementById('portrait-card-floral-tpl');
+      if (floralTpl && floralTpl.content) {
+        document.querySelectorAll('#portrait-slides .portrait-card-box').forEach((box) => {
+          if (!box.querySelector('.portrait-card-floral-frame')) {
+            box.appendChild(floralTpl.content.cloneNode(true));
+          }
+        });
+      }
       let slideIdx = 0;
 
       if (!reduced && slides.length > 1) {

@@ -457,18 +457,147 @@ body:not(.intro-locked) .invitation-shell::after,
   }
 }
 
-/* Stage 3 Couple Portrait Slideshow Scrim Entrance */
+/* Stage 3 Couple Portrait Splash Growing & Golden Vine Framing */
+#stage-portrait:not([hidden]) .portrait-stage-img.is-active {
+  animation: splash-hero-grow 2500ms var(--ease-elegant) forwards;
+}
+
+@keyframes splash-hero-grow {
+  0% {
+    transform: scale(0.92);
+    filter: brightness(0.96);
+  }
+  100% {
+    transform: scale(1.07);
+    filter: brightness(1.06);
+  }
+}
+
+#stage-portrait:not([hidden]) .portrait-stage-card.is-active {
+  animation: splash-card-grow 2300ms var(--ease-elegant) forwards;
+}
+
+@keyframes splash-card-grow {
+  0% {
+    transform: scale(0.84);
+  }
+  100% {
+    transform: scale(1.02);
+  }
+}
+
+#stage-portrait:not([hidden]) .portrait-stage-card.is-active img {
+  animation: splash-photo-bloom 2300ms var(--ease-elegant) forwards;
+}
+
+@keyframes splash-photo-bloom {
+  0% {
+    transform: scale(0.97);
+    box-shadow: 0 0 12px rgba(243, 217, 139, 0.25), 0 18px 42px rgba(0, 0, 0, 0.55);
+  }
+  55% {
+    box-shadow: 0 0 38px rgba(255, 240, 179, 0.65), 0 24px 60px rgba(0, 0, 0, 0.72);
+  }
+  100% {
+    transform: scale(1.03);
+    box-shadow: 0 0 26px rgba(243, 217, 139, 0.45), 0 24px 60px rgba(0, 0, 0, 0.68);
+  }
+}
+
+#stage-portrait:not([hidden]) .portrait-love-vines .love-vine-main,
+#stage-portrait:not([hidden]) .portrait-side-vines .love-vine-sub,
+#stage-portrait:not([hidden]) .portrait-side-vines .love-vine-curl,
+#stage-portrait:not([hidden]) .portrait-stage-card.is-active .portrait-card-floral-frame .love-vine-sub {
+  animation: love-vine-grow 1050ms cubic-bezier(0.22, 1, 0.36, 1) var(--vdelay, 0ms) forwards;
+}
+
+#stage-portrait:not([hidden]) .portrait-love-vines .love-vine-light,
+#stage-portrait:not([hidden]) .portrait-side-vines .love-vine-light,
+#stage-portrait:not([hidden]) .portrait-stage-card.is-active .portrait-card-floral-frame .love-vine-light {
+  animation: love-vine-lightning 1200ms ease-out 100ms forwards;
+}
+
+#stage-portrait:not([hidden]) .portrait-love-vines .love-flower-node,
+#stage-portrait:not([hidden]) .portrait-side-vines .love-flower-node,
+#stage-portrait:not([hidden]) .portrait-stage-card.is-active .portrait-card-floral-frame .love-flower-node {
+  animation: love-flower-bloom 620ms cubic-bezier(0.34, 1.56, 0.64, 1) var(--fdelay, 200ms) forwards;
+}
+
 #stage-portrait:not([hidden]) .portrait-stage-scrim > * {
   animation: stage-rise 600ms var(--ease-elegant) 140ms both;
 }
 
+/* Signature Falling Star Lighting Welcome to Home Page */
+.welcome-star-shower-glow {
+  animation: welcome-sky-flash 3100ms var(--ease-elegant) forwards;
+}
+
+@keyframes welcome-sky-flash {
+  0% {
+    opacity: 0;
+    transform: translateY(-24px) scaleY(0.8);
+  }
+  18% {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(18px) scaleY(1.08);
+  }
+}
+
+.welcome-falling-star {
+  animation: welcome-star-cascade var(--wfall-dur, 2400ms) cubic-bezier(0.2, 0.7, 0.35, 1) var(--wfall-delay, 0ms) forwards;
+}
+
+@keyframes welcome-star-cascade {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0) scale(0.4) rotate(0deg);
+  }
+  15% {
+    opacity: 1;
+    transform: translate3d(calc(var(--wfall-drift, 24px) * 0.18), 16vh, 0) scale(1.18) rotate(32deg);
+  }
+  72% {
+    opacity: 0.94;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--wfall-drift, 24px), 108vh, 0) scale(0.85) rotate(145deg);
+  }
+}
+
+.welcome-shooter-streak {
+  animation: welcome-shoot-flash var(--wshoot-dur, 1250ms) var(--ease-elegant) var(--wshoot-delay, 0ms) forwards;
+}
+
+@keyframes welcome-shoot-flash {
+  0% {
+    opacity: 0;
+    transform: translate3d(-40px, 0, 0) scaleX(0.35);
+  }
+  16% {
+    opacity: 1;
+    transform: translate3d(30px, 0, 0) scaleX(1.05);
+  }
+  75% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--wshoot-dist, 360px), 0, 0) scaleX(0.45);
+  }
+}
+
 /* Main Hero Entrance After Intro */
 #main.is-entering .hero-section > * {
-  animation: stage-rise 580ms var(--ease-elegant) both;
+  animation: stage-rise 680ms var(--ease-elegant) both;
 }
-#main.is-entering .hero-section > :nth-child(3) { animation-delay: 90ms; }
-#main.is-entering .hero-section > :nth-child(6) { animation-delay: 160ms; }
-#main.is-entering .hero-section > :nth-child(7) { animation-delay: 220ms; }
+#main.is-entering .hero-section > :nth-child(3) { animation-delay: 110ms; }
+#main.is-entering .hero-section > :nth-child(6) { animation-delay: 190ms; }
+#main.is-entering .hero-section > :nth-child(7) { animation-delay: 260ms; }
 
 /* Scroll Reveal */
 .reveal {
@@ -495,6 +624,7 @@ body:not(.intro-locked) .invitation-shell::after,
 
   .ambient-layer,
   .scratch-burst,
+  .welcome-star-shower,
   .love-vine-light,
   .love-flower-glow,
   .invitation-shell::after,
@@ -517,6 +647,8 @@ body:not(.intro-locked) .invitation-shell::after,
   .coverflow-photo-viewport img,
   #stage-welcome:not([hidden]) .welcome-card > *,
   #stage-portrait:not([hidden]) .portrait-stage-img,
+  #stage-portrait:not([hidden]) .portrait-stage-card,
+  #stage-portrait:not([hidden]) .portrait-stage-card img,
   #stage-portrait:not([hidden]) .portrait-stage-scrim > *,
   #main.is-entering .hero-section > *,
   .love-flower-wrap,
