@@ -1,25 +1,26 @@
 <!DOCTYPE html>
 <html lang="km">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>404 — សិរីមង្គលអាពាហ៍ពិពាហ៍</title>
+  <title>404 — សិរីសួស្ដីអាពាហ៍ពិពាហ៍</title>
   <meta name="robots" content="noindex" />
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Cormorant+Garamond:wght@600;700&family=Lora:wght@400;600&family=Moul&display=swap"
-    rel="stylesheet"
-  />
+    rel="stylesheet" />
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/patterns.css" />
 </head>
+
 <body>
   <div class="invitation-shell" style="display: grid; place-items: center; padding: 2rem;">
     <main style="text-align: center;">
-      <p class="section-subtitle" data-i18n="hero.eyebrow">សិរីមង្គលអាពាហ៍ពិពាហ៍</p>
+      <p class="section-subtitle" data-i18n="hero.eyebrow">សិរីសួស្ដីអាពាហ៍ពិពាហ៍</p>
       <h1 class="date-day-big glint-text" style="margin: 0.5rem 0;" data-i18n="notFound.code">៤០៤</h1>
       <div class="diamond-divider" aria-hidden="true"><span>◆</span></div>
       <h2 class="section-title" data-i18n="notFound.title">រកមិនឃើញទំព័រនេះទេ</h2>
@@ -27,7 +28,8 @@
         ទំព័រដែលលោកអ្នកកំពុងស្វែងរកប្រហែលជាត្រូវបានផ្លាស់ប្តូរ ឬមិនមានឡើយ។
       </p>
       <div style="display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap;">
-        <a class="glint-button glint-button--gold" href="index.html" data-i18n="notFound.homeBtn">ត្រឡប់ទៅទំព័រសំបុត្រការ</a>
+        <a class="glint-button glint-button--gold" href="index.html"
+          data-i18n="notFound.homeBtn">ត្រឡប់ទៅទំព័រសំបុត្រការ</a>
         <button type="button" id="notfound-lang-btn" class="glint-button" data-i18n="nav.langToggleAlt">EN</button>
       </div>
     </main>
@@ -37,7 +39,7 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       if (window.WeddingI18n) {
-        window.WeddingI18n.init().catch(() => {});
+        window.WeddingI18n.init().catch(() => { });
         document.getElementById('notfound-lang-btn')?.addEventListener('click', () => {
           window.WeddingI18n.toggle();
         });
@@ -45,4 +47,5 @@
     });
   </script>
 </body>
+
 </html>
