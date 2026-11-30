@@ -50,6 +50,7 @@
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const AUTO_SCRATCH_IDLE_MS = 6000;
     let currentStage = 1;
+    let revealTimer = null;
     let welcomeTimer = null;
     let portraitTimer = null;
     let portraitSlideInterval = null;
@@ -136,6 +137,7 @@
       if (currentStage >= 4) return;
       currentStage = 4;
       cancelAutoScratch();
+      window.clearTimeout(revealTimer);
       window.clearTimeout(welcomeTimer);
       window.clearTimeout(portraitTimer);
       window.clearInterval(portraitSlideInterval);
@@ -191,15 +193,15 @@
       stageScratch.classList.add('is-revealed');
       spawnScratchBurst();
 
-      window.setTimeout(() => {
+      revealTimer = window.setTimeout(() => {
+        if (currentStage !== 2) return;
         stageScratch.classList.add('is-exiting');
         stageWelcome.hidden = false;
         window.setTimeout(() => {
           stageScratch.hidden = true;
         }, reduced ? 60 : 420);
-      }, reduced ? 40 : 620);
-
-      welcomeTimer = window.setTimeout(goToPortraitStage, reduced ? 400 : 1750);
+        welcomeTimer = window.setTimeout(goToPortraitStage, reduced ? 400 : 1750);
+      }, reduced ? 40 : 1850);
     }
 
     paintGoldFoil();

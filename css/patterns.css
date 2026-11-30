@@ -176,6 +176,7 @@
   display: grid;
   place-items: center;
   padding: 1rem;
+  overflow: hidden;
   background-color: var(--color-navy);
   transition: opacity 550ms var(--ease-elegant), transform 550ms var(--ease-elegant);
 }
@@ -343,6 +344,89 @@
   left: 0;
   pointer-events: none;
   will-change: transform, opacity;
+}
+
+/* Post-Scratch Golden Love Flower Growing & Lighting Wreath */
+.love-flower-wrap {
+  position: absolute;
+  inset: -12% -13%;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.love-flower-glow {
+  position: absolute;
+  inset: 10%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 48%,
+    rgba(255, 244, 200, 0.34) 0%,
+    rgba(229, 193, 108, 0.22) 42%,
+    rgba(212, 175, 55, 0) 74%
+  );
+  opacity: 0;
+  transform: scale(0.65);
+}
+
+.love-flower-svg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter:
+    drop-shadow(0 0 8px rgba(255, 240, 179, 0.55))
+    drop-shadow(0 0 20px rgba(212, 175, 55, 0.38));
+}
+
+.love-vine-stem {
+  fill: none;
+  stroke: url(#gold-oval-grad);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+.love-vine-main {
+  stroke-width: 3.1;
+}
+
+.love-vine-sub {
+  stroke-width: 2;
+}
+
+.love-vine-curl {
+  stroke-width: 1.75;
+}
+
+.love-vine-light {
+  fill: none;
+  stroke: #fff9dc;
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  stroke-dasharray: 18 100;
+  stroke-dashoffset: 18;
+  opacity: 0;
+  filter: drop-shadow(0 0 6px #fff8d6);
+}
+
+.love-flower-node {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.15) rotate(-26deg);
+}
+
+.welcome-love-vine {
+  display: block;
+  width: min(280px, 84vw);
+  height: auto;
+  margin: 0 auto 0.25rem;
+  overflow: visible;
+  filter:
+    drop-shadow(0 0 7px rgba(255, 240, 179, 0.5))
+    drop-shadow(0 0 16px rgba(212, 175, 55, 0.32));
 }
 
 .scratch-fallback-btn {

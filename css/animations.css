@@ -331,6 +331,111 @@ body:not(.intro-locked) .invitation-shell::after,
   }
 }
 
+/* Golden Love Flower Growing & Lighting Animations (Stage 1 Reveal & Stage 2) */
+#stage-scratch.is-revealed .love-flower-wrap {
+  animation: love-wrap-reveal 1650ms var(--ease-elegant) forwards;
+}
+
+@keyframes love-wrap-reveal {
+  0% {
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+    filter: brightness(1.18);
+  }
+  100% {
+    opacity: 1;
+    filter: brightness(1.06);
+  }
+}
+
+#stage-scratch.is-revealed .love-flower-glow {
+  animation: love-aura-pulse 1600ms var(--ease-elegant) forwards;
+}
+
+@keyframes love-aura-pulse {
+  0% {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+  45% {
+    opacity: 0.95;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 0.55;
+    transform: scale(1.22);
+  }
+}
+
+#stage-scratch.is-revealed .love-vine-main,
+#stage-welcome:not([hidden]) .welcome-love-vine .love-vine-main {
+  animation: love-vine-grow 1050ms cubic-bezier(0.22, 1, 0.36, 1) var(--vdelay, 0ms) forwards;
+}
+
+#stage-scratch.is-revealed .love-vine-sub,
+#stage-scratch.is-revealed .love-vine-curl {
+  animation: love-vine-grow 720ms cubic-bezier(0.22, 1, 0.36, 1) var(--vdelay, 220ms) forwards;
+}
+
+@keyframes love-vine-grow {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+#stage-scratch.is-revealed .love-vine-light,
+#stage-welcome:not([hidden]) .welcome-love-vine .love-vine-light {
+  animation: love-vine-lightning 1180ms ease-out 80ms forwards;
+}
+
+@keyframes love-vine-lightning {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 18;
+  }
+  18% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -102;
+  }
+}
+
+#stage-scratch.is-revealed .love-flower-node,
+#stage-welcome:not([hidden]) .welcome-love-vine .love-flower-node {
+  animation: love-flower-bloom 620ms cubic-bezier(0.34, 1.56, 0.64, 1) var(--fdelay, 200ms) forwards;
+}
+
+@keyframes love-flower-bloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.12) rotate(-28deg);
+    filter: brightness(1.4);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.16) rotate(4deg);
+    filter: brightness(1.35) drop-shadow(0 0 10px rgba(255, 244, 200, 0.85));
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+    filter: brightness(1.05);
+  }
+}
+
 /* Staggered Stage 2 Welcome Entrance */
 #stage-welcome:not([hidden]) .welcome-card > * {
   animation: stage-rise 520ms var(--ease-elegant) both;
@@ -390,6 +495,8 @@ body:not(.intro-locked) .invitation-shell::after,
 
   .ambient-layer,
   .scratch-burst,
+  .love-vine-light,
+  .love-flower-glow,
   .invitation-shell::after,
   .intro-kbach-bg::after,
   .glint-button::after,
@@ -412,10 +519,14 @@ body:not(.intro-locked) .invitation-shell::after,
   #stage-portrait:not([hidden]) .portrait-stage-img,
   #stage-portrait:not([hidden]) .portrait-stage-scrim > *,
   #main.is-entering .hero-section > *,
+  .love-flower-wrap,
+  .love-vine-stem,
+  .love-flower-node,
   .reveal {
     animation: none !important;
     transition: none !important;
     opacity: 1 !important;
     transform: none !important;
+    stroke-dashoffset: 0 !important;
   }
 }
